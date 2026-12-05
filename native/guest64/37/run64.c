@@ -2329,6 +2329,13 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         // 17: SO_ANDROID_DROP_REASON is answered by netd's cgroup getsockopt program, which is not attached here, and
         // netd aborts unless a fresh socket reads "no drops" into 8 bytes and is refused a shorter buffer
         if (a[1] == 1 && a[2] == 0x0AD01D01) {
+            static int dr_probe_log;
+            if (dr_probe_log < 8) {
+                dr_probe_log++;
+                say("aemu64: SO_ANDROID_DROP_REASON probe len=");
+                hex(a[4] ? *(u32 *)a[4] : 0);
+                say(a[3] ? " optval=valid\\n" : " optval=null\\n");
+            }
             if (!a[3] || !a[4]) return -22;
             if (*(u32 *)a[4] < 8) return drop_reason_short();
             *(u64 *)a[3] = 0; *(u32 *)a[4] = 8;
