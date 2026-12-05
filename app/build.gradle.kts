@@ -35,20 +35,27 @@ val packEngines = tasks.register("packEngines") {
         o.deleteRecursively()
         File(o, "blobs").mkdirs()
         val idx = StringBuilder()
-        // dot files (.gitkeep in the still empty engines/*-x86 directories) are placeholders, not engine files
-        engineSrc.walkTopDown().filter { it.isFile && !it.name.startsWith(".") }.sortedBy { it.invariantSeparatorsPath }.forEach { f ->
-            val rel = f.relativeTo(engineSrc).path.replace('\\', '/')
-            // Android 18 audio HAL's libeffectsconfig expects the newer TinyXML2 ABI.
-            // Keep the VNDK lookup path ABI-compatible with the copy shipped beside the audio HAL.
-            val payload = if (rel == "vendor#lib64#aemu-vndk#libtinyxml2.so") {
-                engineSrc.resolve("vendor#lib64#aemu-audio#libtinyxml2.so").readBytes()
-            } else {
-                f.readBytes()
-            }
+        fun addAsset(rel: String, payload: ByteArray) {
             val sha = MessageDigest.getInstance("SHA-1").digest(payload).joinToString("") { "%02x".format(it) }
-            val b = File(o, "blobs/$sha")
-            if (!b.exists()) b.writeBytes(payload)
+            val blob = File(o, "blobs/$sha")
+            if (!blob.exists()) blob.writeBytes(payload)
             idx.append("engines/$rel\t$sha\t${payload.size}\n")
+        }
+        // Dot files (.gitkeep in the still empty engines/*-x86 directories) are placeholders, not engine files.
+        engineSrc.walkTopDown().filter { it.isFile && !it.name.startsWith(".") }.sortedBy { it.invariantSeparatorsPath }.forEach { f ->
+            val rel = f.relativeTo(engineSrc).path.replace('\\\\', '/')
+            addAsset(rel, f.readBytes())
+        }
+        // Android 17/16 audio HAL's private library path is searched before the VNDK path
+        // (aemu-audio:aemu-vndk). The system's libtinyxml2.so is picked there otherwise,
+        // but lacks the XMLPrinter(FILE*, bool, int) ABI required by libeffectsconfig.so.
+        // Add the engine's matching VNDK build beside libeffectsconfig.so so it wins lookup.
+        listOf("36", "37").forEach { tag ->
+            val sourceRel = "n64-$tag-own/vendor#lib64#aemu-vndk#libtinyxml2.so"
+            val audioRel = "n64-$tag-own/vendor#lib64#aemu-audio#libtinyxml2.so"
+            val source = engineSrc.resolve(sourceRel)
+            val audio = engineSrc.resolve(audioRel)
+            if (source.isFile && !audio.exists()) addAsset(audioRel, source.readBytes())
         }
         File(o, "engines.idx").writeText(idx.toString())
     }
@@ -65,8 +72,8 @@ android {
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
-        versionCode = 322
-        versionName = "0.0.0.3.22" // <AEmulator base>.<Plus release>
+        versionCode = 323
+        versionName = "0.0.0.3.23" // <AEmulator base>.<Plus release>
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
