@@ -2324,36 +2324,65 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         return r;
     }
     case NR_getsockopt: {
-        // Handle Android's private option before the synthetic-netlink fast path:
-        // netd's startup self-test must get the same 8-byte/short-buffer semantics
-        // even if its descriptor is represented by the emulated netlink layer.
+        // Android's private SOL_SOCKET option is handled before the synthetic-netlink fast path.
+        // Capture every netd getsockopt while diagnosing Android 18's remaining errno=EINVAL.
+        static int netd_getopt_log;
+        if (seq(g_exe, "/system/bin/netd") && netd_getopt_log < 32) {
+            netd_getopt_log++;
+            say("aemu64: netd getsockopt fd=");
+            hex(a[0]);
+            say(" level=");
+            hex(a[1]);
+            say(" opt=");
+            hex(a[2]);
+            say(" optlen=");
+            hex(a[4] ? *(u32 *)a[4] : 0);
+            say("\\n");
+        }
         if (a[1] == 1 && a[2] == 0x0AD01D01) {
             static int dr_probe_log;
-            if (dr_probe_log < 8) {
+            u32 requested = a[4] ? *(u32 *)a[4] : 0;
+            int log_this = dr_probe_log < 32;
+            if (log_this) {
                 dr_probe_log++;
-                say("aemu64: SO_ANDROID_DROP_REASON probe len=");
-                hex(a[4] ? *(u32 *)a[4] : 0);
-                say(a[3] ? " optval=valid\\n" : " optval=null\\n");
+                say("aemu64: SO_ANDROID_DROP_REASON request fd=");
+                hex(a[0]);
+                say(" len=");
+                hex(requested);
+                say(" optval=");
+                hex(a[3]);
+                say(" optlenp=");
+                hex(a[4]);
+                say("\\n");
             }
-            if (!a[3] || !a[4]) return -EFAULT;
+            if (!a[3] || !a[4]) {
+                if (log_this) say("aemu64: SO_ANDROID_DROP_REASON result=EFAULT\\n");
+                return -EFAULT;
+            }
+            if (requested == 4) {
+                // A 4-byte caller receives the low 32 bits of ANDROID_DROP_REASON_NONE.
+                const u32 no_drops = 0;
+                memcpy((void *)a[3], &no_drops, sizeof no_drops);
+                *(u32 *)a[4] = 4;
+                if (log_this) say("aemu64: SO_ANDROID_DROP_REASON branch=prefix32 rc=0 outlen=4\\n");
+                return 0;
+            }
+            if (requested < 8) {
+                long r = drop_reason_short();
+                if (log_this) {
+                    say("aemu64: SO_ANDROID_DROP_REASON branch=short rc=");
+                    hex((u64)r);
+                    say("\\n");
+                }
+                return r;
+            }
             {
-                u32 requested = *(u32 *)a[4];
-                if (requested == 4) {
-                    // Android 18's netd probes the 32-bit prefix first.
-                    // Return the low 32 bits of ANDROID_DROP_REASON_NONE.
-                    const u32 no_drops = 0;
-                    memcpy((void *)a[3], &no_drops, sizeof no_drops);
-                    *(u32 *)a[4] = 4;
-                    return 0;
-                }
-                if (requested < 8) return drop_reason_short();
-                {
-                    const u64 no_drops = 0;
-                    const u32 result_len = 8;
-                    memcpy((void *)a[3], &no_drops, sizeof no_drops);
-                    memcpy((void *)a[4], &result_len, sizeof result_len);
-                }
+                const u64 no_drops = 0;
+                const u32 result_len = 8;
+                memcpy((void *)a[3], &no_drops, sizeof no_drops);
+                memcpy((void *)a[4], &result_len, sizeof result_len);
             }
+            if (log_this) say("aemu64: SO_ANDROID_DROP_REASON branch=wide rc=0 outlen=8\\n");
             return 0;
         }
         if (is_nl_fd((int)a[0])) return 0;
