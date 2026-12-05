@@ -5,7 +5,9 @@ on:
   push:
     paths:
       - "app/src/main/java/app/aemu/core/GuestVm.kt"
+      - "app/build.gradle.kts"
       - "native/guest64/37/run64.c"
+      - "native/guest64/build.sh"
       - ".github/workflows/build-dev-classpath.yml"
 
 permissions:
@@ -32,16 +34,29 @@ jobs:
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
           sh native/guest64/build.sh 37
-      - name: Build debug APK
+      - name: Clean and build debug APK
         run: |
           sh gradlew --no-daemon \
             "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8" \
             -Pkotlin.compiler.execution.strategy=in-process \
-            --max-workers=2 assembleDebug
-      - name: Upload APK
+            --max-workers=2 clean assembleDebug
+      - name: Verify native runner payload and rename APK
+        run: |
+          set -eu
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          mkdir -p /tmp/aemu-fix-004
+          unzip -p "$APK" lib/arm64-v8a/libaemu64_37.so > /tmp/aemu-fix-004/libaemu64_37.so
+          test -s /tmp/aemu-fix-004/libaemu64_37.so
+          echo "APK SHA-256:"
+          sha256sum "$APK"
+          echo "Packaged libaemu64_37.so SHA-256:"
+          sha256sum /tmp/aemu-fix-004/libaemu64_37.so
+          cp "$APK" app/build/outputs/apk/debug/AEmulator-fix-004.apk
+      - name: Upload uniquely named APK
         uses: actions/upload-artifact@v4
         with:
-          name: AEmulator-Plus-DEV-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: AEmulator-fix-004-APK
+          path: app/build/outputs/apk/debug/AEmulator-fix-004.apk
           if-no-files-found: error
           retention-days: 7
