@@ -2324,10 +2324,9 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
         return r;
     }
     case NR_getsockopt: {
-        if (is_nl_fd((int)a[0])) return 0;
-        if (g_vm && a[1] == 1 && a[2] == 31 /* SO_PEERSEC */) return vm_peersec(a[0], (char *)a[3], (u32 *)a[4]);   // Added for AEmulator Plus (2026-11-21): Zygisk, see vmount.h
-        // 17: SO_ANDROID_DROP_REASON is answered by netd's cgroup getsockopt program, which is not attached here, and
-        // netd aborts unless a fresh socket reads "no drops" into 8 bytes and is refused a shorter buffer
+        // Handle Android's private option before the synthetic-netlink fast path:
+        // netd's startup self-test must get the same 8-byte/short-buffer semantics
+        // even if its descriptor is represented by the emulated netlink layer.
         if (a[1] == 1 && a[2] == 0x0AD01D01) {
             static int dr_probe_log;
             if (dr_probe_log < 8) {
@@ -2336,11 +2335,18 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
                 hex(a[4] ? *(u32 *)a[4] : 0);
                 say(a[3] ? " optval=valid\\n" : " optval=null\\n");
             }
-            if (!a[3] || !a[4]) return -22;
+            if (!a[3] || !a[4]) return -EFAULT;
             if (*(u32 *)a[4] < 8) return drop_reason_short();
-            *(u64 *)a[3] = 0; *(u32 *)a[4] = 8;
+            {
+                const u64 no_drops = 0;
+                const u32 result_len = 8;
+                memcpy((void *)a[3], &no_drops, sizeof no_drops);
+                memcpy((void *)a[4], &result_len, sizeof result_len);
+            }
             return 0;
         }
+        if (is_nl_fd((int)a[0])) return 0;
+        if (g_vm && a[1] == 1 && a[2] == 31 /* SO_PEERSEC */) return vm_peersec(a[0], (char *)a[3], (u32 *)a[4]);   // Added for AEmulator Plus (2026-11-21): Zygisk, see vmount.h
         if (a[1] == 6 && a[2] == 0x0AD01D01) {      // TCP_ANDROID_L4S, see setsockopt
             if (!a[3] || !a[4] || *(u32 *)a[4] < 1) return -22;
             u8 on = 1;
