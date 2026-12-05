@@ -1700,7 +1700,7 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
             // fragments' own "Baklava" requirement is switched off: its protobuf tag is changed to an unused field number
             // (same length, nothing else moves), so derive_classpath reads the jar as having no minimum. (Rewriting the value
             // to "0000000" was tried: derive_classpath aborts with "negative version".)
-            val codename = props.get("ro.build.version.codename").trim()
+            val codename = (props.get("ro.build.version.codename") ?: "").trim()
             val previewMarkers = setOf("Baklava", "0000000", codename).filter { it.isNotBlank() && it != "REL" }.toSet()
             val previewJars = previewClasspathJars(previewMarkers)
             val fixed = if (previewJars.isEmpty()) 0 else patchPreviewClasspathFragments(previewMarkers)
