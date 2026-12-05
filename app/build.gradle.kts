@@ -43,7 +43,7 @@ val packEngines = tasks.register("packEngines") {
         }
         // Dot files (.gitkeep in the still empty engines/*-x86 directories) are placeholders, not engine files.
         engineSrc.walkTopDown().filter { it.isFile && !it.name.startsWith(".") }.sortedBy { it.invariantSeparatorsPath }.forEach { f ->
-            val rel = f.relativeTo(engineSrc).path.replace('\\\\', '/')
+            val rel = f.relativeTo(engineSrc).path.replace('\\', '/')
             addAsset(rel, f.readBytes())
         }
         // Android 17/16 audio HAL's private library path is searched before the VNDK path
