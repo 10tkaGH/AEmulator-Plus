@@ -3,6 +3,7 @@
  * Modified for AEmulator Sunset through 2026-10-03: motion and boot-media bridges,
  * live library status; 2026-10-04: native boot of framework-less MMI/FTM builds.
  * GPL-3.0; upstream attribution retained in NOTICE.md. */
+// Keep the DEV preview classpath and native guest runner diagnostics in sync.
 package app.aemu.core
 
 import app.aemu.R
