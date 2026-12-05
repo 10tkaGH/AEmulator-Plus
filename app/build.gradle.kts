@@ -37,11 +37,18 @@ val packEngines = tasks.register("packEngines") {
         val idx = StringBuilder()
         // dot files (.gitkeep in the still empty engines/*-x86 directories) are placeholders, not engine files
         engineSrc.walkTopDown().filter { it.isFile && !it.name.startsWith(".") }.sortedBy { it.invariantSeparatorsPath }.forEach { f ->
-            val sha = MessageDigest.getInstance("SHA-1").digest(f.readBytes()).joinToString("") { "%02x".format(it) }
-            val b = File(o, "blobs/$sha")
-            if (!b.exists()) f.copyTo(b)
             val rel = f.relativeTo(engineSrc).path.replace('\\', '/')
-            idx.append("engines/$rel\t$sha\t${f.length()}\n")
+            // Android 18 audio HAL's libeffectsconfig expects the newer TinyXML2 ABI.
+            // Keep the VNDK lookup path ABI-compatible with the copy shipped beside the audio HAL.
+            val payload = if (rel == "vendor#lib64#aemu-vndk#libtinyxml2.so") {
+                engineSrc.resolve("vendor#lib64#aemu-audio#libtinyxml2.so").readBytes()
+            } else {
+                f.readBytes()
+            }
+            val sha = MessageDigest.getInstance("SHA-1").digest(payload).joinToString("") { "%02x".format(it) }
+            val b = File(o, "blobs/$sha")
+            if (!b.exists()) b.writeBytes(payload)
+            idx.append("engines/$rel\t$sha\t${payload.size}\n")
         }
         File(o, "engines.idx").writeText(idx.toString())
     }
@@ -58,8 +65,8 @@ android {
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
-        versionCode = 321
-        versionName = "0.0.0.3.21" // <AEmulator base>.<Plus release>
+        versionCode = 322
+        versionName = "0.0.0.3.22" // <AEmulator base>.<Plus release>
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
