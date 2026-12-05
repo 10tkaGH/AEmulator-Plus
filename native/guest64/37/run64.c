@@ -2337,7 +2337,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
             hex(a[2]);
             say(" optlen=");
             hex(a[4] ? *(u32 *)a[4] : 0);
-            say("\\n");
+            say("\n");
         }
         if (a[1] == 1 && a[2] == 0x0AD01D01) {
             static int dr_probe_log;
@@ -2353,10 +2353,10 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
                 hex(a[3]);
                 say(" optlenp=");
                 hex(a[4]);
-                say("\\n");
+                say("\n");
             }
             if (!a[3] || !a[4]) {
-                if (log_this) say("aemu64: SO_ANDROID_DROP_REASON result=EFAULT\\n");
+                if (log_this) say("aemu64: SO_ANDROID_DROP_REASON result=EFAULT\n");
                 return -EFAULT;
             }
             if (requested == 4) {
@@ -2364,7 +2364,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
                 const u32 no_drops = 0;
                 memcpy((void *)a[3], &no_drops, sizeof no_drops);
                 *(u32 *)a[4] = 4;
-                if (log_this) say("aemu64: SO_ANDROID_DROP_REASON branch=prefix32 rc=0 outlen=4\\n");
+                if (log_this) say("aemu64: SO_ANDROID_DROP_REASON branch=prefix32 rc=0 outlen=4\n");
                 return 0;
             }
             if (requested < 8) {
@@ -2372,7 +2372,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
                 if (log_this) {
                     say("aemu64: SO_ANDROID_DROP_REASON branch=short rc=");
                     hex((u64)r);
-                    say("\\n");
+                    say("\n");
                 }
                 return r;
             }
@@ -2382,7 +2382,7 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
                 memcpy((void *)a[3], &no_drops, sizeof no_drops);
                 memcpy((void *)a[4], &result_len, sizeof result_len);
             }
-            if (log_this) say("aemu64: SO_ANDROID_DROP_REASON branch=wide rc=0 outlen=8\\n");
+            if (log_this) say("aemu64: SO_ANDROID_DROP_REASON branch=wide rc=0 outlen=8\n");
             return 0;
         }
         if (is_nl_fd((int)a[0])) return 0;
