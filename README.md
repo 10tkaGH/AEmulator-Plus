@@ -1,4 +1,4 @@
-Android firmware emulator for ARM64 phones. Maintained by "@10tkaGH" (https://github.com/10tkaGH), based on work by "@somerandomusername2" (https://github.com/somerandomusernam2), "@drel4" (https://github.com/drel4) and "@uxazu" (https://github.com/uxazu). Original engine by "@istratiit_ech" (https://t.me/istratiit_ech). Experimental Android 18 Beta 1 support.
+ Experimental Android 18 Beta 1 support.
 
 ## Credits
 
