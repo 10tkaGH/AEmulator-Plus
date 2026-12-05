@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "app/src/main/java/app/aemu/core/GuestVm.kt"
+      - "native/guest64/37/run64.c"
       - ".github/workflows/build-dev-classpath.yml"
 
 permissions:
@@ -26,7 +27,11 @@ jobs:
         with:
           packages: platform-tools
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
+      - name: Rebuild Android 17 guest runner
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          sh native/guest64/build.sh 37
       - name: Build debug APK
         run: |
           sh gradlew --no-daemon \
