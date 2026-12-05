@@ -1700,18 +1700,20 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
             // fragments' own "Baklava" requirement is switched off: its protobuf tag is changed to an unused field number
             // (same length, nothing else moves), so derive_classpath reads the jar as having no minimum. (Rewriting the value
             // to "0000000" was tried: derive_classpath aborts with "negative version".)
-            val baklavaJars = baklavaClasspathJars()
-            val fixed = if (baklavaJars.isEmpty()) 0 else patchBaklavaFragments()
-            log("derive_classpath: sdk=${props.get("ro.build.version.sdk")} codename=${props.get("ro.build.version.codename")}, " +
-                "${baklavaJars.size} jar(s) required Baklava in the fragments, $fixed requirement(s) rewritten")
+            val codename = props.get("ro.build.version.codename").trim()
+            val previewMarkers = setOf("Baklava", "0000000", codename).filter { it.isNotBlank() && it != "REL" }.toSet()
+            val previewJars = previewClasspathJars(previewMarkers)
+            val fixed = if (previewJars.isEmpty()) 0 else patchPreviewClasspathFragments(previewMarkers)
+            log("derive_classpath: sdk=${props.get("ro.build.version.sdk")} codename=$codename, " +
+                "${previewJars.size} jar(s) required preview markers in the fragments, $fixed requirement(s) rewritten")
             val (code, msg) = r.run(listOf("/apex/com.android.sdkext/bin/derive_classpath", "/data/system/environ/classpath"), 30_000)
             if (code != 0 || !out.isFile) log("derive_classpath: exit $code ${msg.trim().takeLast(300)}")
             else r.derivedExports = out.readLines().mapNotNull { l -> l.trim().split(' ', limit = 3).takeIf { it.size == 3 && it[0] == "export" }?.let { it[1] to it[2] } }.toMap()
             // proof: every jar that was held back and is on disk must now be in one of the class paths
             val exported = r.derivedExports.values.joinToString(":")
-            val left = baklavaJars.filter { File(paths.root, it.removePrefix("/")).isFile && it !in exported }
-            if (baklavaJars.isNotEmpty())
-                log(if (left.isEmpty()) "derive_classpath: all ${baklavaJars.size} held-back jars are in the class paths"
+            val left = previewJars.filter { File(paths.root, it.removePrefix("/")).isFile && it !in exported }
+            if (previewJars.isNotEmpty())
+                log(if (left.isEmpty()) "derive_classpath: all ${previewJars.size} held-back jars are in the class paths"
                     else "✖ derive_classpath: still left out: ${left.joinToString()}; zygote will fail in SystemServiceRegistry")
         }.onFailure { log("✖ derive_classpath: ${it.javaClass.simpleName}: ${it.message}") }
 
@@ -2902,28 +2904,28 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
             File(paths.root, "apex").listFiles().orEmpty().map { File(it, "etc/classpaths") })
             .flatMap { d -> d.listFiles().orEmpty().filter { it.isFile && it.name.endsWith(".pb") } }
 
-    private fun baklavaClasspathJars(): List<String> {
+    private fun previewClasspathJars(markers: Set<String>): List<String> {
         val out = LinkedHashSet<String>()
         for (f in classpathFragments()) {
             val b = runCatching { f.readBytes() }.getOrNull() ?: continue
-            collectBaklavaJars(b, 0, b.size, 0, out, null)
+            collectPreviewJars(b, 0, b.size, 0, out, null, markers)
         }
         return out.toList()
     }
 
-    /** Turns every min_sdk_version "Baklava" (or the "0000000" an earlier build wrote) into an unknown protobuf field; returns how many were changed. */
-    private fun patchBaklavaFragments(): Int {
+    /** Turns preview min_sdk_version markers into an unknown protobuf field without changing message lengths. */
+    private fun patchPreviewClasspathFragments(markers: Set<String>): Int {
         var n = 0
         for (f in classpathFragments()) {
             val b = runCatching { f.readBytes() }.getOrNull() ?: continue
             val fixed = IntArray(1)
-            collectBaklavaJars(b, 0, b.size, 0, LinkedHashSet(), fixed)
+            collectPreviewJars(b, 0, b.size, 0, LinkedHashSet(), fixed, markers)
             if (fixed[0] > 0 && runCatching { f.writeBytes(b) }.isSuccess) n += fixed[0]
         }
         return n
     }
 
-    private fun collectBaklavaJars(b: ByteArray, from: Int, to: Int, depth: Int, out: MutableSet<String>, fixed: IntArray?) {
+    private fun collectPreviewJars(b: ByteArray, from: Int, to: Int, depth: Int, out: MutableSet<String>, fixed: IntArray?, markers: Set<String>) {
         var i = from
         fun varint(): Long {
             var v = 0L; var sh = 0
@@ -2943,7 +2945,7 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
             }
         }
         val strings = fields.map { String(b, it[0], it[1] - it[0], Charsets.ISO_8859_1) }
-        val marked = strings.indices.filter { strings[it] == "Baklava" || strings[it] == "0000000" }
+        val marked = strings.indices.filter { strings[it] in markers }
         if (marked.isNotEmpty()) {
             strings.filter { it.startsWith("/") && it.endsWith(".jar") }.forEach { out.add(it) }
             if (fixed != null) for (k in marked) {
@@ -2953,7 +2955,7 @@ class GuestVm(val ctx: Context, val img: GuestImage, val lowPowerBoot: Boolean =
                 b[at] = UNUSED_FIELD_TAG.toByte(); fixed[0]++
             }
         }
-        if (depth < 3) for (fl in fields) if (fl[1] > fl[0]) collectBaklavaJars(b, fl[0], fl[1], depth + 1, out, fixed)
+        if (depth < 3) for (fl in fields) if (fl[1] > fl[0]) collectPreviewJars(b, fl[0], fl[1], depth + 1, out, fixed, markers)
     }
 
     /**
