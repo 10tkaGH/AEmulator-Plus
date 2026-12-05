@@ -2336,12 +2336,23 @@ static long trap2_base(long nr, long *a, void *uc, char **pbp) {
                 say(a[3] ? " optval=valid\\n" : " optval=null\\n");
             }
             if (!a[3] || !a[4]) return -EFAULT;
-            if (*(u32 *)a[4] < 8) return drop_reason_short();
             {
-                const u64 no_drops = 0;
-                const u32 result_len = 8;
-                memcpy((void *)a[3], &no_drops, sizeof no_drops);
-                memcpy((void *)a[4], &result_len, sizeof result_len);
+                u32 requested = *(u32 *)a[4];
+                if (requested == 4) {
+                    // Android 18's netd probes the 32-bit prefix first.
+                    // Return the low 32 bits of ANDROID_DROP_REASON_NONE.
+                    const u32 no_drops = 0;
+                    memcpy((void *)a[3], &no_drops, sizeof no_drops);
+                    *(u32 *)a[4] = 4;
+                    return 0;
+                }
+                if (requested < 8) return drop_reason_short();
+                {
+                    const u64 no_drops = 0;
+                    const u32 result_len = 8;
+                    memcpy((void *)a[3], &no_drops, sizeof no_drops);
+                    memcpy((void *)a[4], &result_len, sizeof result_len);
+                }
             }
             return 0;
         }
