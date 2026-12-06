@@ -10,7 +10,9 @@
   ·
   <a href="https://github.com/10tkaGH/AEmulator-Plus/releases"><strong>All releases</strong></a>
   ·
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/issues"><strong>Report an issue</strong></a>
+  <a href="https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml"><strong>Report a bug</strong></a>
+  ·
+  <a href="https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
 </p>
 
 ---
@@ -49,6 +51,14 @@ Get the experimental APK from the GitHub release:
 **[AEmulator Plus — Android 18 Beta 1 Experimental](https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental)**
 
 The release contains `AEmulator-Android18-Experimental-15T.apk`.
+
+### Community and contributing
+
+- [Report a bug](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml) — provide device details, steps to reproduce, and logs.
+- [Request a feature](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml) — describe the use case and proposed improvement.
+- [Firmware compatibility report](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=firmware_report.yml) — share how a firmware image behaves.
+- [Contributing guidelines](CONTRIBUTING.md) — learn how to propose code changes.
+- [All issues](https://github.com/10tkaGH/AEmulator-Plus/issues) — browse existing reports and discussions.
 
 ### About AEmulator Plus
 
