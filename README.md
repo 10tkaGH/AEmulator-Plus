@@ -1,3 +1,15 @@
+# ⚠️ IMPORTANT: READ BEFORE DOWNLOADING
+
+<h1 align="center">THIS IS THE EMULATOR APP ONLY</h1>
+
+<p align="center"><strong>YOU ARE NOT DOWNLOADING ANDROID 18.</strong></p>
+
+<p align="center">The APK is <strong>AEmulator Plus — an emulator application</strong>. It does <strong>NOT</strong> include a ready-made Android 18 ROM, firmware image, or preinstalled Android 18 system.</p>
+
+<p align="center">Android 18 Beta 1 was only used as a guest system in an experimental demonstration.</p>
+
+---
+
 # AEmulator Plus
 
 <p align="center">
