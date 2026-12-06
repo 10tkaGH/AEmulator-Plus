@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        IMPORTANT: AEmulator Plus APK is the emulator application only. It is NOT a ready-made Android 18 build or bundled Android 18 firmware image. Android 18 Beta 1 was used as a guest system in a demonstration.
+        IMPORTANT: AEmulator Plus APK is the emulator application only. It is NOT a ready-made Android 18 build or bundled Android 18 firmware image. Android 18 Beta 1 was used as a guest system in a demonstration. The APK does not include it. To download the demonstrated guest GSI separately, follow the Termux command in the README section 'Download the Android 18 Beta 1 guest system separately'.
         Before submitting, please check whether the issue has already been reported.
         Do not include passwords, account tokens, private keys, or other sensitive data in logs.
   - type: input
