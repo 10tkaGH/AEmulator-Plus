@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a reproducible problem with AEmulator Plus
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before submitting, please check whether the issue has already been reported.
+        Do not include passwords, account tokens, private keys, or other sensitive data in logs.
+  - type: input
+    id: version
+    attributes:
+      label: AEmulator Plus version
+      description: Include the release version or build identifier.
+      placeholder: "3.23 (fix-007)"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Host device
+      description: Device model and chipset, if known.
+      placeholder: "Xiaomi 15T — Dimensity 8400 Ultra"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Host Android version
+      placeholder: "Android 16 / HyperOS 3"
+    validations:
+      required: true
+  - type: input
+    id: guest
+    attributes:
+      label: Guest firmware / Android version
+      placeholder: "Android 18 Beta 1, build DP21.261120.006"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps that consistently trigger the problem.
+      placeholder: |
+        1. Open AEmulator Plus
+        2. Select the firmware
+        3. Start the guest system
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: What happened instead? Include any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: Attach relevant logs or screenshots. Remove personal or sensitive information first.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked for an existing report of this issue.
+          required: true
+        - label: I included the information needed to reproduce the issue.
+          required: true
