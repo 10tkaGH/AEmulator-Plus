@@ -4,6 +4,16 @@ Thanks for your interest in improving AEmulator Plus!
 
 > **Project scope:** AEmulator Plus is an emulator application. The downloadable APK is the emulator app itself; it is **not** a ready-made Android 18 build, ROM, or bundled Android 18 firmware image. Android 18 Beta 1 was used as a guest system in an experimental demonstration.
 
+## Android 18 Beta 1 guest image
+
+The AEmulator Plus APK is the emulator application only. It does not bundle Android 18. To download the same Android 18 Beta 1 guest GSI used in the demonstration, run this in Termux:
+
+```bash
+curl -L --fail --progress-bar "https://dl.google.com/developers/android/daifuku/images/gsi/gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip" -o "/sdcard/Download/gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip"
+```
+
+The image is saved in `/sdcard/Download/`. The guest image is a separate download; it is not included in the emulator APK.
+
 ## Before you start
 
 - Check existing [issues](https://github.com/10tkaGH/AEmulator-Plus/issues) and pull requests to avoid duplicate work.
