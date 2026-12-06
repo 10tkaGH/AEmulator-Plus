@@ -48,6 +48,18 @@ AEmulator Plus was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 
 | Kernel | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` |
 | Kernel build date | May 28, 2026 |
 
+### Download the Android 18 Beta 1 guest system separately
+
+**The APK above is only the AEmulator Plus app. It does not contain Android 18.** If you want to reproduce the Android 18 Beta 1 demonstration, download the guest GSI separately in Termux using the command below.
+
+The URL below uses the Google download directory that returned **HTTP 200** in the maintainer's check.
+
+```bash
+curl -L --fail --progress-bar "https://dl.google.com/developers/android/daifuku/images/gsi/gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip" -o "/sdcard/Download/gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip"
+```
+
+This saves the guest image to `/sdcard/Download/`. You need the emulator APK **and** the separately downloaded guest image; downloading the APK alone does not install or include Android 18.
+
 ### Test device
 
 | Component | Specification |
