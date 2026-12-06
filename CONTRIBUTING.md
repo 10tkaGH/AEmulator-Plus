@@ -2,6 +2,8 @@
 
 Thanks for your interest in improving AEmulator Plus!
 
+> **Project scope:** AEmulator Plus is an emulator application. The downloadable APK is the emulator app itself; it is **not** a ready-made Android 18 build, ROM, or bundled Android 18 firmware image. Android 18 Beta 1 was used as a guest system in an experimental demonstration.
+
 ## Before you start
 
 - Check existing [issues](https://github.com/10tkaGH/AEmulator-Plus/issues) and pull requests to avoid duplicate work.
@@ -10,12 +12,12 @@ Thanks for your interest in improving AEmulator Plus!
 
 ## Reporting bugs
 
-Use the [Bug report](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml) form.
+Use the [Bug report](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml) form to report problems with the emulator application.
 
 Please include:
-- AEmulator Plus version or build identifier;
+- AEmulator Plus app version or build identifier;
 - host device, chipset (if known), and Android version;
-- guest firmware and build;
+- guest firmware used, if applicable (firmware is not bundled as a ready-made Android 18 system in the APK);
 - reproducible steps, expected behavior, and actual behavior;
 - relevant logs or screenshots, with private information removed.
 
@@ -23,7 +25,7 @@ For firmware compatibility results, use the existing **Firmware report** issue f
 
 ## Suggesting features
 
-Use the [Feature request](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml) form. Describe the use case and the problem the feature would solve.
+Use the [Feature request](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml) form. Describe the use case and the problem the feature would solve in the emulator app.
 
 ## Pull requests
 
