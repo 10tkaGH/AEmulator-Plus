@@ -1,12 +1,12 @@
 # AEmulator Plus
 
 <p align="center">
-  <strong>Experimental Android 18 Beta 1 boot support</strong><br>
+  <strong>An Android firmware emulator for Android devices</strong><br>
   A community-maintained fork of AEmulator Plus.
 </p>
 
 <p align="center">
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental"><strong>Download experimental APK</strong></a>
+  <a href="https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental"><strong>Download experimental emulator APK</strong></a>
   ·
   <a href="https://github.com/10tkaGH/AEmulator-Plus/releases"><strong>All releases</strong></a>
   ·
@@ -15,15 +15,17 @@
   <a href="https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
 </p>
 
+> **IMPORTANT — PLEASE READ:** The downloadable APK is **AEmulator Plus, the emulator application**. It is **not** a ready-made Android 18 build, Android 18 firmware image, or preconfigured Android 18 system. You are downloading the emulator app only. Android 18 Beta 1 was used as a guest system in the demonstration; it is not being advertised as a bundled, ready-to-run OS image.
+
 ---
 
-## Android 18 Beta 1 — boot confirmed
+## Android 18 Beta 1 — experimental boot demonstration
 
-Android 18 Beta 1 has successfully booted as a guest system in AEmulator Plus on a **Xiaomi 15T**. The guest reaches the Android version screen and exposes its build information.
+AEmulator Plus was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 15T**. This demonstrates an experimental emulator setup; it does not mean this APK is an Android 18 ROM or a complete Android 18 distribution.
 
-> **Experimental status:** this is a proof-of-concept development build. A successful boot on the test device does not imply full functionality, stability, or compatibility with other devices. It is not intended for daily use.
+> **Experimental status:** this is an emulator application/development build. A successful boot in the demonstrated setup does not imply full functionality, stability, or compatibility with other devices. It is not intended for daily use.
 
-### Verified guest build
+### Demonstrated guest build
 
 | Item | Value |
 |---|---|
@@ -44,13 +46,13 @@ Android 18 Beta 1 has successfully booted as a guest system in AEmulator Plus on
 | Host OS | Android 16 |
 | System | HyperOS 3.0.302.0 RU |
 
-### Download
+### Download the emulator application
 
-Get the experimental APK from the GitHub release:
+The APK below is **AEmulator Plus itself — not an Android 18 firmware image or preinstalled Android 18 system**:
 
-**[AEmulator Plus — Android 18 Beta 1 Experimental](https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental)**
+**[AEmulator Plus — Experimental Emulator APK](https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental)**
 
-The release contains `AEmulator-Android18-Experimental-15T.apk`.
+APK filename: `AEmulator-Android18-Experimental-15T.apk`.
 
 ### Community and contributing
 
