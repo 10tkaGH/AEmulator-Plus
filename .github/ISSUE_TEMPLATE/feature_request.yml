@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        AEmulator Plus is an emulator application. Its APK is not a ready-made Android 18 build or bundled Android 18 firmware image.
+        AEmulator Plus is an emulator application. Its APK is not a ready-made Android 18 build or bundled Android 18 firmware image. The Android 18 Beta 1 guest GSI is downloaded separately; see the README section 'Download the Android 18 Beta 1 guest system separately' for the Termux command.
   - type: textarea
     id: problem
     attributes:
