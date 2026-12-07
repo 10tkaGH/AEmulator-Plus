@@ -15,6 +15,7 @@ import app.aemu.core.VmPaths
 import java.io.File
 import app.aemu.core.VmSettings
 import app.aemu.core.WifiEmu
+import app.aemu.importer.Analyzer
 import app.aemu.importer.Importer
 import app.aemu.importer.PartitionChooser
 import app.aemu.importer.PartitionPrompt
@@ -56,7 +57,10 @@ class LibraryModel(app: Application) : AndroidViewModel(app) {
 
     fun refresh() {
         viewModelScope.launch {
-            _images.value = withContext(Dispatchers.IO) { ImageStore.list(getApplication()) }
+            _images.value = withContext(Dispatchers.IO) {
+                val ctx = getApplication<Application>()
+                ImageStore.list(ctx).map { Analyzer.refresh(ctx, it) }
+            }
         }
     }
 

@@ -2867,6 +2867,21 @@ static const char *env_get(char **envp, const char *k) {
     return 0;
 }
 
+// Host extcon nodes are not guest accessories. Some host kernels expose /sys/class/extcon
+// entries whose canonical path does not contain "/devices"; Android's ExtconInfo.getDevicePath()
+// assumes that marker exists and crashes system_server with substring(-1). An empty directory
+// in the guest tree shadows the host-only class. A real extcon directory from the image is kept.
+static void isolate_host_extcon_class(void) {
+    static const char suffix[] = "/sys/class/extcon";
+    char path[640];
+    if (g_rootlen + sizeof suffix > sizeof path) return;
+    memcpy(path, g_root, g_rootlen);
+    memcpy(path + g_rootlen, suffix, sizeof suffix);
+    long r = S3(NR_mkdirat, AT_FDCWD, path, 0755);
+    if (r == 0) say("aemu64: extcon sysfs: isolated host-only class entries\n");
+    else if (r != -17) { say("aemu64: extcon sysfs: could not isolate class, "); hex((u64)r); say("\n"); }
+}
+
 void aemu_main(u64 *sp) {
     long argc = (long)sp[0];
     char **argv = (char **)(sp + 1), **envp = argv + argc + 1;
@@ -2876,6 +2891,7 @@ void aemu_main(u64 *sp) {
     const char *r = env_get(envp, "AEMU64_ROOT");
     if (!r || !r[0] || slen(r) >= sizeof g_root) die("AEMU64_ROOT is not set", "");
     memcpy(g_root, r, slen(r) + 1); g_rootlen = slen(g_root);
+    isolate_host_extcon_class();                                // keep host-only extcon nodes out of the guest
     vm_init();                                                   // (vmount.h)
     if ((r = env_get(envp, "AEMU64_PROPS")) && slen(r) < sizeof g_props) memcpy(g_props, r, slen(r) + 1);
     g_crash = env_get(envp, "AEMU64_CRASH") != 0;

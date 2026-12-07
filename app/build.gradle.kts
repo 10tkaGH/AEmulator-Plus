@@ -67,13 +67,13 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.aemu.plus" // Modified for AEmulator Plus, 2026-10-04: single variant, no clone
+        applicationId = "app.aemu.plus" // Keep the existing ID so this release updates existing installations.
         minSdk = 26
         // 28: гостевые бинарники запускаются из каталога данных приложения (W^X для targetSdk>=29)
         //noinspection ExpiredTargetSdkVersion
         targetSdk = 28
-        versionCode = 323
-        versionName = "0.0.0.3.23" // <AEmulator base>.<Plus release>
+        versionCode = 324
+        versionName = "0.0.0.3.24" // AemuCold release
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
@@ -155,7 +155,7 @@ tasks.register<Copy>("copyReleaseApks") {
     val v = android.defaultConfig.versionName
     from(layout.buildDirectory.dir("outputs/apk/release")) {
         include("*.apk")
-        rename { "AEmulator-Plus-app.aemu.plus.apk" }
+        rename { "AemuCold-0.0.0.3.24.apk" }
     }
     into(rootProject.layout.projectDirectory.dir("release-apks/$v"))
 }

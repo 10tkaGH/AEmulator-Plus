@@ -11,6 +11,17 @@ class EffectiveApiTest {
 
     @Test fun nougatMr1PreviewIsApi25() = assertEquals(25, Analyzer.effectiveApi(24, "NMR1", "NMR1"))
 
+    @Test fun android18DaifukuPreviewIsApi38EvenWhenSdkReports37() {
+        assertEquals(38, Analyzer.effectiveApi(37, "Daifuku", "18"))
+        assertEquals(38, Analyzer.effectiveApi(null, "DAIFUKU", null))
+        assertEquals(38, Analyzer.guessApi("18"))
+    }
+
+    @Test fun android18DaifukuIsDisplayedAsRelease18() {
+        assertEquals("18", Analyzer.effectiveRelease("17", "Daifuku", 38))
+        assertEquals("17", Analyzer.effectiveRelease("17", "REL", 37))
+    }
+
     @Test fun releaseBuildsKeepTheirSdk() {
         assertEquals(23, Analyzer.effectiveApi(23, "REL", "6.0.1"))
         assertEquals(24, Analyzer.effectiveApi(24, "REL", "7.0"))

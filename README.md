@@ -4,36 +4,36 @@
 
 <p align="center"><strong>YOU ARE NOT DOWNLOADING ANDROID 18.</strong></p>
 
-<p align="center">The APK is <strong>AEmulator Plus — an emulator application</strong>. It does <strong>NOT</strong> include a ready-made Android 18 ROM, firmware image, or preinstalled Android 18 system.</p>
+<p align="center">The APK is <strong>AemuCold — an emulator application</strong>. It does <strong>NOT</strong> include a ready-made Android 18 ROM, firmware image, or preinstalled Android 18 system.</p>
 
 <p align="center">Android 18 Beta 1 was only used as a guest system in an experimental demonstration.</p>
 
 ---
 
-# AEmulator Plus
+# AemuCold
 
 <p align="center">
   <strong>An Android firmware emulator for Android devices</strong><br>
-  A community-maintained fork of AEmulator Plus.
+  A community-maintained continuation of the AEmulator project.
 </p>
 
 <p align="center">
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental"><strong>Download experimental emulator APK</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/releases"><strong>Download experimental emulator APK</strong></a>
   ·
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/releases"><strong>All releases</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/releases"><strong>All releases</strong></a>
   ·
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml"><strong>Report a bug</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/issues/new?template=bug_report.yml"><strong>Report a bug</strong></a>
   ·
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
 </p>
 
-> **IMPORTANT — PLEASE READ:** The downloadable APK is **AEmulator Plus, the emulator application**. It is **not** a ready-made Android 18 build, Android 18 firmware image, or preconfigured Android 18 system. You are downloading the emulator app only. Android 18 Beta 1 was used as a guest system in the demonstration; it is not being advertised as a bundled, ready-to-run OS image.
+> **IMPORTANT — PLEASE READ:** The downloadable APK is **AemuCold, the emulator application**. It is **not** a ready-made Android 18 build, Android 18 firmware image, or preconfigured Android 18 system. You are downloading the emulator app only. Android 18 Beta 1 was used as a guest system in the demonstration; it is not being advertised as a bundled, ready-to-run OS image.
 
 ---
 
 ## Android 18 Beta 1 — experimental boot demonstration
 
-AEmulator Plus was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 15T**. This demonstrates an experimental emulator setup; it does not mean this APK is an Android 18 ROM or a complete Android 18 distribution.
+AemuCold was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 15T**. This demonstrates an experimental emulator setup; it does not mean this APK is an Android 18 ROM or a complete Android 18 distribution.
 
 > **Experimental status:** this is an emulator application/development build. A successful boot in the demonstrated setup does not imply full functionality, stability, or compatibility with other devices. It is not intended for daily use.
 
@@ -50,7 +50,7 @@ AEmulator Plus was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 
 
 ### Download the Android 18 Beta 1 guest system separately
 
-**The APK above is only the AEmulator Plus app. It does not contain Android 18.** If you want to reproduce the Android 18 Beta 1 demonstration, download the guest GSI separately in Termux using the command below.
+**The APK above is only the AemuCold app. It does not contain Android 18.** If you want to reproduce the Android 18 Beta 1 demonstration, download the guest GSI separately in Termux using the command below.
 
 The URL below uses the Google download directory that returned **HTTP 200** in the maintainer's check.
 
@@ -59,6 +59,11 @@ curl -L --fail --progress-bar "https://dl.google.com/developers/android/daifuku/
 ```
 
 This saves the guest image to `/sdcard/Download/`. You need the emulator APK **and** the separately downloaded guest image; downloading the APK alone does not install or include Android 18.
+
+
+### Android version and API detection
+
+When importing a firmware image, AemuCold reads its Android build properties and determines the guest API level. Android 18 preview images that report SDK 37 while identifying the preview codename as `Daifuku` are recognised as **API 38**. The app keeps the firmware's reported Android release/build information while displaying the detected API level.
 
 ### Test device
 
@@ -72,23 +77,23 @@ This saves the guest image to `/sdcard/Download/`. You need the emulator APK **a
 
 ### Download the emulator application
 
-The APK below is **AEmulator Plus itself — not an Android 18 firmware image or preinstalled Android 18 system**:
+The APK below is **AemuCold itself — not an Android 18 firmware image or preinstalled Android 18 system**:
 
-**[AEmulator Plus — Experimental Emulator APK](https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental)**
+**[AemuCold — Experimental Emulator APK](https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental)**
 
-APK filename: `AEmulator-Android18-Experimental-15T.apk`.
+APK filename: `AemuCold-Android18-Experimental-15T.apk`.
 
 ### Community and contributing
 
-- [Report a bug](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml) — provide device details, steps to reproduce, and logs.
-- [Request a feature](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml) — describe the use case and proposed improvement.
-- [Firmware compatibility report](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=firmware_report.yml) — share how a firmware image behaves.
+- [Report a bug](https://github.com/10tkaGH/AemuCold/issues/new?template=bug_report.yml) — provide device details, steps to reproduce, and logs.
+- [Request a feature](https://github.com/10tkaGH/AemuCold/issues/new?template=feature_request.yml) — describe the use case and proposed improvement.
+- [Firmware compatibility report](https://github.com/10tkaGH/AemuCold/issues/new?template=firmware_report.yml) — share how a firmware image behaves.
 - [Contributing guidelines](CONTRIBUTING.md) — learn how to propose code changes.
-- [All issues](https://github.com/10tkaGH/AEmulator-Plus/issues) — browse existing reports and discussions.
+- [All issues](https://github.com/10tkaGH/AemuCold/issues) — browse existing reports and discussions.
 
-### About AEmulator Plus
+### About AemuCold
 
-AEmulator Plus is a fork of the AEmulator project. It aims to run Android firmware images on modern Android devices, using an emulation layer and compatibility components.
+AemuCold is a community-maintained continuation of the AEmulator project. It aims to run Android firmware images on modern Android devices, using an emulation layer and compatibility components.
 
 ### Credits
 
