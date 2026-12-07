@@ -1,39 +1,41 @@
 # ⚠️ IMPORTANT: READ BEFORE DOWNLOADING
 
+**Language:** [Русская версия ниже](#russian)
+
 <h1 align="center">THIS IS THE EMULATOR APP ONLY</h1>
 
 <p align="center"><strong>YOU ARE NOT DOWNLOADING ANDROID 18.</strong></p>
 
-<p align="center">The APK is <strong>AEmulator Plus — an emulator application</strong>. It does <strong>NOT</strong> include a ready-made Android 18 ROM, firmware image, or preinstalled Android 18 system.</p>
+<p align="center">The APK is <strong>AemuCold — an emulator application</strong>. It does <strong>NOT</strong> include a ready-made Android 18 ROM, firmware image, or preinstalled Android 18 system.</p>
 
 <p align="center">Android 18 Beta 1 was only used as a guest system in an experimental demonstration.</p>
 
 ---
 
-# AEmulator Plus
+# 🥶 AemuCold
 
 <p align="center">
   <strong>An Android firmware emulator for Android devices</strong><br>
-  A community-maintained fork of AEmulator Plus.
+  A community-maintained AemuCold build based on the AEmulator project.
 </p>
 
 <p align="center">
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental"><strong>Download experimental emulator APK</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental"><strong>Download experimental emulator APK</strong></a>
   ·
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/releases"><strong>All releases</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/releases"><strong>All releases</strong></a>
   ·
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml"><strong>Report a bug</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/issues/new?template=bug_report.yml"><strong>Report a bug</strong></a>
   ·
-  <a href="https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
+  <a href="https://github.com/10tkaGH/AemuCold/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
 </p>
 
-> **IMPORTANT — PLEASE READ:** The downloadable APK is **AEmulator Plus, the emulator application**. It is **not** a ready-made Android 18 build, Android 18 firmware image, or preconfigured Android 18 system. You are downloading the emulator app only. Android 18 Beta 1 was used as a guest system in the demonstration; it is not being advertised as a bundled, ready-to-run OS image.
+> **IMPORTANT — PLEASE READ:** The downloadable APK is **AemuCold, the emulator application**. It is **not** a ready-made Android 18 build, Android 18 firmware image, or preconfigured Android 18 system. You are downloading the emulator app only. Android 18 Beta 1 was used as a guest system in the demonstration; it is not being advertised as a bundled, ready-to-run OS image.
 
 ---
 
 ## Android 18 Beta 1 — experimental boot demonstration
 
-AEmulator Plus was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 15T**. This demonstrates an experimental emulator setup; it does not mean this APK is an Android 18 ROM or a complete Android 18 distribution.
+AemuCold was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 15T**. This demonstrates an experimental emulator setup; it does not mean this APK is an Android 18 ROM or a complete Android 18 distribution.
 
 > **Experimental status:** this is an emulator application/development build. A successful boot in the demonstrated setup does not imply full functionality, stability, or compatibility with other devices. It is not intended for daily use.
 
@@ -50,7 +52,7 @@ AEmulator Plus was used to boot an Android 18 Beta 1 guest system on a **Xiaomi 
 
 ### Download the Android 18 Beta 1 guest system separately
 
-**The APK above is only the AEmulator Plus app. It does not contain Android 18.** If you want to reproduce the Android 18 Beta 1 demonstration, download the guest GSI separately in Termux using the command below.
+**The APK above is only the AemuCold app. It does not contain Android 18.** If you want to reproduce the Android 18 Beta 1 demonstration, download the guest GSI separately in Termux using the command below.
 
 The URL below uses the Google download directory that returned **HTTP 200** in the maintainer's check.
 
@@ -72,23 +74,29 @@ This saves the guest image to `/sdcard/Download/`. You need the emulator APK **a
 
 ### Download the emulator application
 
-The APK below is **AEmulator Plus itself — not an Android 18 firmware image or preinstalled Android 18 system**:
+The APK below is **AemuCold itself — not an Android 18 firmware image or preinstalled Android 18 system**:
 
-**[AEmulator Plus — Experimental Emulator APK](https://github.com/10tkaGH/AEmulator-Plus/releases/tag/android-18-beta1-experimental)**
+**[AemuCold — Experimental Emulator APK](https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental)**
 
 APK filename: `AEmulator-Android18-Experimental-15T.apk`.
 
 ### Community and contributing
 
-- [Report a bug](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=bug_report.yml) — provide device details, steps to reproduce, and logs.
-- [Request a feature](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=feature_request.yml) — describe the use case and proposed improvement.
-- [Firmware compatibility report](https://github.com/10tkaGH/AEmulator-Plus/issues/new?template=firmware_report.yml) — share how a firmware image behaves.
+- [Report a bug](https://github.com/10tkaGH/AemuCold/issues/new?template=bug_report.yml) — provide device details, steps to reproduce, and logs.
+- [Request a feature](https://github.com/10tkaGH/AemuCold/issues/new?template=feature_request.yml) — describe the use case and proposed improvement.
+- [Firmware compatibility report](https://github.com/10tkaGH/AemuCold/issues/new?template=firmware_report.yml) — share how a firmware image behaves.
 - [Contributing guidelines](CONTRIBUTING.md) — learn how to propose code changes.
-- [All issues](https://github.com/10tkaGH/AEmulator-Plus/issues) — browse existing reports and discussions.
+- [All issues](https://github.com/10tkaGH/AemuCold/issues) — browse existing reports and discussions.
 
-### About AEmulator Plus
+### Social media
 
-AEmulator Plus is a fork of the AEmulator project. It aims to run Android firmware images on modern Android devices, using an emulation layer and compatibility components.
+- [YouTube — @10tkaYT](https://www.youtube.com/@10tkaYT)
+- [TikTok — @10tka](https://www.tiktok.com/@10tka)
+- [Reddit — u/10tkaRD](https://www.reddit.com/user/10tkaRD/)
+
+### About AemuCold
+
+AemuCold is a community-maintained build based on the AEmulator project. It aims to run Android firmware images on modern Android devices, using an emulation layer and compatibility components.
 
 ### Credits
 
@@ -96,7 +104,7 @@ AEmulator Plus is a fork of the AEmulator project. It aims to run Android firmwa
 - [@10tkaGH](https://github.com/10tkaGH) — current maintainer of this fork; Android 18 Beta 1 bring-up and ongoing development.
 
 **Previous authors and contributors**
-- [@somerandomusername2](https://github.com/somerandomusernam2) — previous AEmulator Plus maintainer.
+- [@somerandomusernam2](https://github.com/somerandomusernam2) — previous AemuCold maintainer.
 - [@uxazu](https://github.com/uxazu) — original AEmulator project.
 - [@drel4](https://github.com/drel4) — AEmulator-Sunset and additional features.
 - [@RYuhMine](https://github.com/RYuhMine) — ZTE MMI images support, Wear SDK build fixes, and `ro.hardware` value changer.
@@ -114,3 +122,132 @@ Android is a trademark of Google LLC. This project is independent and is not aff
 ---
 
 **License:** GPL-3.0. See [LICENSE](LICENSE) and the project notices for details.
+
+
+---
+
+<a id="russian"></a>
+# Русская версия
+
+# ⚠️ ВАЖНО: ПРОЧИТАЙТЕ ПЕРЕД СКАЧИВАНИЕМ
+
+<h1 align="center">ЭТО ТОЛЬКО ПРИЛОЖЕНИЕ-ЭМУЛЯТОР</h1>
+
+<p align="center"><strong>ВЫ НЕ СКАЧИВАЕТЕ ANDROID 18.</strong></p>
+
+<p align="center">APK — это <strong>AemuCold, приложение-эмулятор</strong>. В него <strong>НЕ</strong> входит готовая ROM, прошивка или предустановленная система Android 18.</p>
+
+<p align="center">Android 18 Beta 1 использовалась только как гостевая система в экспериментальной демонстрации.</p>
+
+---
+
+# 🥶 AemuCold
+
+<p align="center">
+  <strong>Эмулятор Android-прошивок для Android-устройств</strong><br>
+  Поддерживаемая сообществом сборка AemuCold на основе проекта AEmulator.
+</p>
+
+<p align="center">
+  <a href="https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental"><strong>Скачать экспериментальный APK</strong></a>
+  ·
+  <a href="https://github.com/10tkaGH/AemuCold/releases"><strong>Все релизы</strong></a>
+  ·
+  <a href="https://github.com/10tkaGH/AemuCold/issues/new?template=bug_report.yml"><strong>Сообщить об ошибке</strong></a>
+  ·
+  <a href="https://github.com/10tkaGH/AemuCold/issues/new?template=feature_request.yml"><strong>Предложить улучшение</strong></a>
+</p>
+
+> **ВАЖНО:** Скачиваемый APK — это только приложение-эмулятор AemuCold. Это не готовая сборка Android 18, не образ прошивки Android 18 и не предварительно настроенная система Android 18. Android 18 Beta 1 использовалась как гостевая система в демонстрации и не распространяется вместе с APK.
+
+---
+
+## Экспериментальная демонстрация загрузки Android 18 Beta 1
+
+С помощью AemuCold удалось загрузить гостевую систему Android 18 Beta 1 на **Xiaomi 15T**. Это демонстрация экспериментальной конфигурации эмулятора, а не готовая ROM или полноценный дистрибутив Android 18.
+
+> **Экспериментальный статус:** это приложение-эмулятор / тестовая сборка для разработки. Успешная загрузка в показанной конфигурации не гарантирует полной функциональности, стабильности или совместимости с другими устройствами. Сборка не предназначена для повседневного использования.
+
+### Информация о продемонстрированной гостевой сборке
+
+| Параметр | Значение |
+|---|---|
+| Метка версии Android | DEV |
+| Номер сборки | `DP21.261120.006` |
+| Обновление безопасности Android | 5 ноября 2026 |
+| Baseband | `1.00.37.23` |
+| Ядро | `6.6.118-android15-8-ge56cf6b09cca-ab15511674-4k` |
+| Дата сборки ядра | 28 мая 2026 |
+
+### Отдельная загрузка гостевой системы Android 18 Beta 1
+
+**APK выше — только приложение AemuCold. Android 18 в него не входит.** Чтобы повторить демонстрацию Android 18 Beta 1, необходимо отдельно скачать гостевой GSI через Termux командой ниже.
+
+Указанный URL использует каталог загрузок Google, который проверялся сопровождающим проекта и вернул **HTTP 200**.
+
+```bash
+curl -L --fail --progress-bar "https://dl.google.com/developers/android/daifuku/images/gsi/gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip" -o "/sdcard/Download/gsi_gms_arm64-exp-DP21.261120.006-17058340-09c1e9a4.zip"
+```
+
+Файл будет сохранён в `/sdcard/Download/`. Для повторения демонстрации нужны и APK эмулятора, и отдельно загруженный гостевой образ. Сам по себе APK не устанавливает и не содержит Android 18.
+
+### Тестовое устройство
+
+| Компонент | Характеристика |
+|---|---|
+| Устройство | Xiaomi 15T |
+| SoC | MediaTek Dimensity 8400 Ultra (MT6899) |
+| GPU | ARM Mali-G720 MC7 |
+| Основная ОС | Android 16 |
+| Система | HyperOS 3.0.302.0 RU |
+
+### Скачать приложение-эмулятор
+
+APK ниже — это **сам AemuCold, а не образ прошивки Android 18 и не предустановленная система Android 18**:
+
+**[AemuCold — экспериментальный APK эмулятора](https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental)**
+
+Имя APK-файла: `AEmulator-Android18-Experimental-15T.apk`.
+
+### Сообщество и участие в разработке
+
+- [Сообщить об ошибке](https://github.com/10tkaGH/AemuCold/issues/new?template=bug_report.yml) — укажите устройство, шаги для воспроизведения и логи.
+- [Предложить улучшение](https://github.com/10tkaGH/AemuCold/issues/new?template=feature_request.yml) — опишите сценарий использования и предлагаемое улучшение.
+- [Отчёт о совместимости прошивки](https://github.com/10tkaGH/AemuCold/issues/new?template=firmware_report.yml) — расскажите, как ведёт себя образ прошивки.
+- [Правила участия в разработке](CONTRIBUTING.md) — как предложить изменения кода.
+- [Все Issues](https://github.com/10tkaGH/AemuCold/issues) — существующие сообщения об ошибках и обсуждения.
+
+### Социальные сети
+
+- [YouTube — @10tkaYT](https://www.youtube.com/@10tkaYT)
+- [TikTok — @10tka](https://www.tiktok.com/@10tka)
+- [Reddit — u/10tkaRD](https://www.reddit.com/user/10tkaRD/)
+
+### О проекте AemuCold
+
+AemuCold — поддерживаемая сообществом сборка на основе проекта AEmulator. Цель проекта — запускать образы прошивок Android на современных Android-устройствах с помощью слоя эмуляции и компонентов совместимости.
+
+### Благодарности
+
+**Текущий сопровождающий**
+- [@10tkaGH](https://github.com/10tkaGH) — текущий сопровождающий этого форка; запуск Android 18 Beta 1 и дальнейшая разработка.
+
+**Предыдущие авторы и участники**
+- [@somerandomusernam2](https://github.com/somerandomusernam2) — предыдущий сопровождающий AemuCold.
+- [@uxazu](https://github.com/uxazu) — оригинальный проект AEmulator.
+- [@drel4](https://github.com/drel4) — AEmulator-Sunset и дополнительные функции.
+- [@RYuhMine](https://github.com/RYuhMine) — поддержка образов ZTE MMI, исправления сборки Wear SDK и изменение значения `ro.hardware`.
+- [@afonsocarolas](https://github.com/afonsocarolas) — функции SIM/Wi-Fi, переводы, импортёры, улучшения камеры, 3D-интерфейс и скины устройств.
+- [@felipevidal640-hue](https://github.com/felipevidal640-hue) — поддержка микрофона.
+- [@power690](https://github.com/power690) — передача уровня заряда хост-устройства, настройки разрешения и исправления нативного движка.
+- [@TwrpGuy](https://github.com/TwrpGuy) — обслуживание каталога ROM и загрузка образов.
+- RVM в [Telegram](https://t.me/) — улучшения Mali GPU и исправления для Samsung Behold II.
+- [Автор оригинального движка](https://t.me/istratiit_ech) — движок эмулятора HTC Desire HD и HTC One M7.
+
+### Отказ от ответственности
+
+Android является товарным знаком Google LLC. Проект независим и не связан с Google или Xiaomi и не одобрен ими. Образы прошивок и товарные знаки остаются собственностью соответствующих правообладателей.
+
+---
+
+**Лицензия:** GPL-3.0. Подробности — в файлах [LICENSE](LICENSE) и уведомлениях проекта.

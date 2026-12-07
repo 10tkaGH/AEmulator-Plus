@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- создано app/l10n/gen.py, правьте langs/*.py -->
 <resources>
-    <string name="app_name" translatable="false">AEmulator Plus</string>
+    <string name="app_name" translatable="false">AemuCold</string>
     <string name="channel_vm">Running system</string>
     <string name="vm_running">%1$s is running</string>
     <string name="vm_running_hint">Tap to return to the system screen</string>
@@ -67,6 +67,9 @@
     <string name="vm_booting_short">Booting · %1$d s</string>
     <string name="menu">Menu</string>
     <string name="log">Log</string>
+    <string name="live_stats_enable">Enable live stats</string>
+    <string name="live_stats_disable">Disable live stats</string>
+    <string name="live_stats_line">RAM %1$.0f MB · CPU %2$.0f%% · FPS %3$.1f</string>
     <string name="vol_up">Volume +</string>
     <string name="vol_down">Volume −</string>
     <string name="power">Power button</string>
@@ -102,7 +105,7 @@
     <string name="as_orig_sub">Creator of the Desire HD and One M7 emulators this project grew from</string>
     <string name="as_github">Source code on GitHub</string>
     <string name="as_version">Version %1$s</string>
-    <string name="as_about">AEmulator Plus runs classic Android firmware on modern phones. Free and open source.</string>
+    <string name="as_about">AemuCold runs classic Android firmware on modern phones. Free and open source.</string>
     <string name="vs_memory_mode">Memory management</string>
     <string name="vs_memory_light">Light</string>
     <string name="vs_memory_medium">Medium</string>
@@ -305,9 +308,9 @@
     <string name="update_download_error">Download failed: %1$s</string>
     <string name="update_open_github">View on GitHub</string>
     <string name="vs_camera">Host camera (experimental)</string>
-    <string name="vs_camera_sub">HAL1 ROMs: 640×480 preview and photos, rear/front camera. Requires permission and a full VM restart. Camera closes when AEmulator Plus is backgrounded; reopen the guest camera app. Video is recorded at 640×480.</string>
+    <string name="vs_camera_sub">HAL1 ROMs: 640×480 preview and photos, rear/front camera. Requires permission and a full VM restart. Camera closes when AemuCold is backgrounded; reopen the guest camera app. Video is recorded at 640×480.</string>
     <string name="vs_microphone">Host microphone (experimental)</string>
-    <string name="vs_microphone_sub">Guest apps record from the phone microphone (voice recorder, notes). Requires permission and a full VM restart. Recording stops when AEmulator Plus is backgrounded; reopen the guest recorder app. 4.x ROMs only.</string>
+    <string name="vs_microphone_sub">Guest apps record from the phone microphone (voice recorder, notes). Requires permission and a full VM restart. Recording stops when AemuCold is backgrounded; reopen the guest recorder app. 4.x ROMs only.</string>
     <string name="microphone_permission_denied">Microphone permission denied. Guest apps will record silence; grant permission in Android app settings and fully restart the VM to retry.</string>
     <string name="vs_sim_title">SIM cards</string>
     <string name="vs_sim_present">SIM card inserted</string>

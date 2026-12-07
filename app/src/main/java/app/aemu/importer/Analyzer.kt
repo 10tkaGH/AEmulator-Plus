@@ -41,8 +41,12 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
             ?.let { PropArea.parseProps(it.readText()) } ?: LinkedHashMap()
         val all = LinkedHashMap<String, String>().apply { putAll(deflt); build.forEach { (k, v) -> if (!(k.startsWith("ro.") && containsKey(k))) put(k, v) } }
 
-        val api = effectiveApi(all["ro.build.version.sdk"]?.toIntOrNull(), all["ro.build.version.codename"], all["ro.build.version.release"])
-        val release = all["ro.build.version.release"] ?: "?"
+        val reportedRelease = all["ro.build.version.release"] ?: "?"
+        val codename = all["ro.build.version.codename"]
+        val api = effectiveApi(all["ro.build.version.sdk"]?.toIntOrNull(), codename, reportedRelease)
+        // Android 18 Beta 1 Daifuku images can still identify themselves as release 17.
+        // Show the actual guest release alongside the corrected API level.
+        val release = effectiveRelease(reportedRelease, codename, api)
         // who made it: a generic system image (10+, "missi" of Xiaomi) leaves the brand, the model and the skin's
         // version to the product, vendor and odm partitions. Only for the name shown; the rest reads what init reads.
         val ident = LinkedHashMap(all)
@@ -172,7 +176,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
     }
 
     companion object {
-        const val VERSION = 23   // 23: the storage list is read from every res/xml*/storage_list.xml of framework-res.apk (a Rockchip tablet image was stored with sdcardPath /mnt/sdcard and no volumes, MountService then died on the unknown path), images imported earlier are re-analysed once; 22: the property area follows the x86 guest libc's legacy record layout (LibcPropLayout), images imported earlier are re-analysed once; 21: a firmware of release 12+ whose sdk is one level behind (ColorOS 11.3 / Android 12 with sdk 30) is re-analysed as the release says; 20: an x86-64 firmware is recognised (GuestArch.X86_64, translated on the native engine), images imported earlier as "ARM" are re-analysed once; 19: "Desktop" tag from ro.product.system.device=desktop; 18: ICS developer builds (sdk 13, codename IceCreamSandwich) are API 14; 17: guest architecture (GuestArch) detected from the ELF files
+        const val VERSION = 24   // 24: re-analyse imported Android 18 Daifuku profiles; 23: the storage list is read from every res/xml*/storage_list.xml of framework-res.apk (a Rockchip tablet image was stored with sdcardPath /mnt/sdcard and no volumes, MountService then died on the unknown path), images imported earlier are re-analysed once; 22: the property area follows the x86 guest libc's legacy record layout (LibcPropLayout), images imported earlier are re-analysed once; 21: a firmware of release 12+ whose sdk is one level behind (ColorOS 11.3 / Android 12 with sdk 30) is re-analysed as the release says; 20: an x86-64 firmware is recognised (GuestArch.X86_64, translated on the native engine), images imported earlier as "ARM" are re-analysed once; 19: "Desktop" tag from ro.product.system.device=desktop; 18: ICS developer builds (sdk 13, codename IceCreamSandwich) are API 14; 17: guest architecture (GuestArch) detected from the ELF files
 
         /**
          * Form-factor tag from ro.build.characteristics: if the line contains "tv" it is Google TV below API 18 and
@@ -243,6 +247,8 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
                 code == "TIRAMISU" -> 33
                 code == "UPSIDEDOWNCAKE" -> 34
                 code == "VANILLAICECREAM" -> 35
+                // Android 18 Beta 1 GSI (Daifuku) still reports the previous SDK during preview builds.
+                code == "DAIFUKU" -> 38
                 code == "ICECREAMSANDWICH" || rel == "ICECREAMSANDWICH" -> 14
                 else -> null
             }
@@ -260,6 +266,11 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
             return if (plain && byRelease >= 31 && byRelease == sdk + 1) byRelease else sdk
         }
 
+        internal fun effectiveRelease(release: String?, codename: String?, api: Int): String {
+            return if (codename?.trim()?.equals("Daifuku", ignoreCase = true) == true && api >= 38) "18"
+            else release ?: "?"
+        }
+
         fun guessApi(rel: String?): Int = when {
             rel == null -> 19
             rel.startsWith("0.") -> 1   // pre-1.0 builds (0.9)
@@ -272,7 +283,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
             rel.startsWith("8.0") -> 26; rel.startsWith("8.1") -> 27; rel.startsWith("8") -> 26
             rel.startsWith("9") -> 28; rel.startsWith("10") -> 29; rel.startsWith("11") -> 30
             rel.startsWith("12") -> 31; rel.startsWith("13") -> 33; rel.startsWith("14") -> 34
-            rel.startsWith("15") -> 35; rel.startsWith("16") -> 36; rel.startsWith("17") -> 37
+            rel.startsWith("15") -> 35; rel.startsWith("16") -> 36; rel.startsWith("17") -> 37; rel.startsWith("18") -> 38
             else -> 19
         }
 

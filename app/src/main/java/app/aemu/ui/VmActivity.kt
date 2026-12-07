@@ -193,11 +193,20 @@ import app.aemu.core.TabRegistry
 import app.aemu.core.VmSlots
 import app.aemu.core.Keeper
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.concurrent.thread
 import app.aemu.core.DisplayGeometry
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.AspectRatio
+
+private data class LiveStatsSample(
+    val ramMb: Float,
+    val cpuPercent: Float,
+    val cpuTimeMs: Long,
+    val elapsedMs: Long,
+)
 
 /** Каждый процесс :vm / :vmN держит ровно одну машину (у каждой машины свой процесс, см. VmSlots). */
 object VmHost {
@@ -1780,6 +1789,39 @@ open class VmActivity : ComponentActivity() {
         val apkPicker = rememberSingleFilePicker { uri -> if (uri != null) installApk(uri) }
         // recovery is "running" too, but has no Android behind am/pm/settings
         val running = state == GuestVm.State.RUNNING && !vm.recoveryMode
+        var liveStatsEnabled by remember(vm.img.id) {
+            mutableStateOf(getSharedPreferences("vm_ui", Context.MODE_PRIVATE)
+                .getBoolean("live_stats_${vm.img.id}", false))
+        }
+        var liveRamMb by remember(vm) { mutableStateOf(0f) }
+        var liveCpuPercent by remember(vm) { mutableStateOf(0f) }
+        LaunchedEffect(vm, liveStatsEnabled) {
+            if (liveStatsEnabled) {
+                var previousCpuMs = android.os.Process.getElapsedCpuTime()
+                var previousElapsedMs = SystemClock.elapsedRealtime()
+                while (true) {
+                    delay(1000)
+                    val sample = withContext(Dispatchers.IO) {
+                        val elapsedMs = SystemClock.elapsedRealtime()
+                        val cpuTimeMs = android.os.Process.getElapsedCpuTime()
+                        val wallDelta = (elapsedMs - previousElapsedMs).coerceAtLeast(1L)
+                        val cpuDelta = (cpuTimeMs - previousCpuMs).coerceAtLeast(0L)
+                        val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
+                        val cpuPercent = (cpuDelta * 100f / wallDelta / cores).coerceIn(0f, 100f)
+                        LiveStatsSample(
+                            ramMb = android.os.Debug.getPss() / 1024f,
+                            cpuPercent = cpuPercent,
+                            cpuTimeMs = cpuTimeMs,
+                            elapsedMs = elapsedMs,
+                        )
+                    }
+                    liveRamMb = sample.ramMb
+                    liveCpuPercent = sample.cpuPercent
+                    previousCpuMs = sample.cpuTimeMs
+                    previousElapsedMs = sample.elapsedMs
+                }
+            }
+        }
         // shell and adb only need the guest's adbd, which is up long before the boot is over
         val adbReady = app.aemu.core.VmUiPolicy.adbAvailable(state.name, adbdUp, vm.recoveryMode)
         // screenshots and recordings only read the frame that is on the screen (fb0 or the GL surface): they need no booted Android,
@@ -1884,6 +1926,19 @@ open class VmActivity : ComponentActivity() {
         val gamepadLookShown = skinKeys.any { (a, _) -> a is SkinAction.Pad && a.group == PadGroup.GAMEPAD }
         LaunchedEffect(skinGamepad, gamepadLookShown, extraPlay) { if (skinGamepad && extraPlay) sliderOut = gamepadLookShown }
         Box(Modifier.fillMaxSize()) {
+            if (liveStatsEnabled && !showLog) {
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.9f),
+                    modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(start = 12.dp, top = 8.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.live_stats_line, liveRamMb, liveCpuPercent, guest.fps),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
+                }
+            }
             led?.takeIf { it.lit && showLed }?.let { l ->
                 // on a device skin the LED sits where the skin puts it; otherwise it stays above the screen, top centre
                 val spot = skinLayout?.led
@@ -1977,6 +2032,15 @@ open class VmActivity : ComponentActivity() {
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.log)) }, leadingIcon = { Icon(Icons.Rounded.Terminal, null) },
                         onClick = { menu = false; showLog = true })
+                    DropdownMenuItem(
+                        text = { Text(stringResource(if (liveStatsEnabled) R.string.live_stats_disable else R.string.live_stats_enable)) },
+                        leadingIcon = { Icon(Icons.Rounded.Tune, null) },
+                        onClick = {
+                            menu = false
+                            liveStatsEnabled = !liveStatsEnabled
+                            getSharedPreferences("vm_ui", Context.MODE_PRIVATE).edit()
+                                .putBoolean("live_stats_${vm.img.id}", liveStatsEnabled).apply()
+                        })
                     if (tabBarHidden && panePos != 'B') DropdownMenuItem(text = { Text(stringResource(R.string.m_multitask)) }, leadingIcon = { Icon(Icons.Rounded.Apps, null) },
                         onClick = { menu = false; foldTabBar(false) })
                     // the Android button bar no longer folds away on every tap: fold it (and bring it back) from here
