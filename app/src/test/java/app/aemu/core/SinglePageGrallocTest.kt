@@ -17,12 +17,25 @@ class SinglePageGrallocTest {
     private val engines = File("src/main/assets/engines")
     private fun bytes(path: String) = File(engines, path).readBytes()
 
-    /** [s] replaced by [with] (same length) at its first occurrence */
+    /** [s] replaced by [with] at every occurrence (same length), so no duplicate string can keep a probe positive. */
     private fun swap(d: ByteArray, s: String, with: String): ByteArray {
         require(s.length == with.length)
-        val a = s.toByteArray(Charsets.ISO_8859_1); val b = with.toByteArray(Charsets.ISO_8859_1)
-        val at = (0..d.size - a.size).first { i -> a.indices.all { d[i + it] == a[it] } }
-        return d.copyOf().also { b.copyInto(it, at) }
+        val out = d.copyOf()
+        val a = s.toByteArray(Charsets.ISO_8859_1)
+        val b = with.toByteArray(Charsets.ISO_8859_1)
+        var i = 0
+        var found = false
+        while (i <= out.size - a.size) {
+            if (a.indices.all { out[i + it] == a[it] }) {
+                b.copyInto(out, i)
+                found = true
+                i += a.size
+            } else {
+                i++
+            }
+        }
+        check(found) { "Fixture does not contain $s" }
+        return out
     }
 
     @Test fun pmemModuleUnderTheMutexDeadlocks() {

@@ -123,6 +123,7 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     lint { abortOnError = false; checkReleaseBuilds = false }
+    testOptions { unitTests.all { it.maxHeapSize = "2g" } }
 }
 
 dependencies {
@@ -147,6 +148,7 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
     testImplementation(kotlin("test"))
+    testImplementation("org.json:json:20250517")
 }
 
 tasks.named("preBuild") { dependsOn(copyLegalNotices) }

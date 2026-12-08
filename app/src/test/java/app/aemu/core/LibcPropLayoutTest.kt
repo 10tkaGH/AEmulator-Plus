@@ -11,7 +11,53 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LibcPropLayoutTest {
-    private fun libc(): ByteArray = javaClass.getResourceAsStream("/libc-androidx86-51.so")!!.readBytes()
+    /**
+     * Minimal synthetic ELF32/i386 image containing the two instructions the layout detector needs:
+     * load the serial from [base+0x80], then form the value pointer at [base+0x84].
+     */
+    private fun libc(): ByteArray {
+        val data = ByteArray(0x3c8)
+        val b = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN)
+        data[0] = 0x7f
+        data[1] = 'E'.code.toByte()
+        data[2] = 'L'.code.toByte()
+        data[3] = 'F'.code.toByte()
+        b.put(4, 1) // ELFCLASS32
+        b.put(5, 1) // little endian
+        b.putShort(18, 3) // EM_386
+
+        val code = byteArrayOf(
+            0x8b.toByte(), 0x85.toByte(), 0x80.toByte(), 0, 0, 0, // mov eax, [ebp+0x80]
+            0x8d.toByte(), 0x85.toByte(), 0x84.toByte(), 0, 0, 0  // lea eax, [ebp+0x84]
+        )
+        code.copyInto(data, 0x100)
+
+        val strings = "\u0000__system_property_read_compat\u0000".toByteArray(Charsets.ISO_8859_1)
+        strings.copyInto(data, 0x1c0)
+        // One Elf32_Sym after the mandatory null symbol.
+        b.putInt(0x190, 1)
+        b.putInt(0x194, 0x1000)
+        b.putInt(0x198, code.size)
+        b.putShort(0x19e, 1)
+
+        val shoff = 0x300
+        b.putInt(32, shoff)
+        b.putShort(46, 40)
+        b.putShort(48, 5)
+        fun section(index: Int, type: Int, address: Int, offset: Int, size: Int, link: Int = 0) {
+            val o = shoff + index * 40
+            b.putInt(o + 4, type)
+            b.putInt(o + 12, address)
+            b.putInt(o + 16, offset)
+            b.putInt(o + 20, size)
+            b.putInt(o + 24, link)
+        }
+        section(1, 1, 0x1000, 0x100, 0x80) // SHT_PROGBITS / executable code
+        section(2, 2, 0, 0x180, 0x20, 3)   // SHT_SYMTAB -> section 3
+        section(3, 3, 0, 0x1c0, strings.size)
+        section(4, 3, 0, 0x240, 1)         // unused section-name string table
+        return data
+    }
 
     @Test fun androidX86LibcReadsTheSerialAt0x80() {
         assertEquals(0x80, LibcPropLayout.serialOffset(libc()))

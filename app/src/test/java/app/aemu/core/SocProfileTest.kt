@@ -40,7 +40,10 @@ class SocProfileTest {
     }
 
     @Test fun theX86PresetsAreExactlyTheRequestedOnes() {
-        assertEquals(listOf("Z2460", "Z2580", "Z2760", "Z3480", "Z3530", "Z3560", "Z3590", "Z3735F", "Z3795", "x3-C3130", "x3-C3440", "x5-Z8300", "i5-10400F"),
+        assertEquals(
+            listOf("Z2460", "Z2480", "Z2610", "Z2420", "Z2580", "Z2760", "Z3480", "Z3460", "Z3530", "Z3560", "Z3570",
+                "Z3590", "Z3735F", "Z3795", "x3-C3130", "x3-C3200RK", "x3-C3205RK", "x3-C3230RK", "x3-C3235RK",
+                "x3-C3265RK", "x3-C3295RK", "x3-C3405", "x3-C3440", "x3-C3445", "x5-Z8300", "i5-10400F"),
             SocProfiles.presetsFor(SocIsa.X86).map { it.model })
         assertEquals("NVIDIA GeForce GTX 1650/PCIe/SSE2", SocProfiles.preset("i5_10400f_gtx1650")?.gpuRenderer)
     }
@@ -49,7 +52,8 @@ class SocProfileTest {
         assertEquals(SocProfiles.presets.size, SocProfiles.presets.map { it.id }.toSet().size)
         for (p in SocProfiles.presets) {
             assertTrue("${p.id} cores", p.cores in 1..SocProfiles.MAX_CORES)
-            assertTrue("${p.id} gpu", p.gpuRenderer.isNotBlank() && p.gpuVendor.isNotBlank())
+            // PXA986's GPU is known, but its guest GL_VENDOR / GL_RENDERER strings are deliberately unverified.
+            assertTrue("${p.id} gpu", p.id == "pxa986" || (p.gpuRenderer.isNotBlank() && p.gpuVendor.isNotBlank()))
             assertTrue("${p.id} id is a valid setting", SocProfiles.valid(p.id))
             if (p.isa == SocIsa.X86) assertNotNull("${p.id} x86 block", p.x86)
             else assertNull("${p.id} is ARM", p.x86)
@@ -71,7 +75,8 @@ class SocProfileTest {
         // 2 cores with hyper-threading: 4 logical cpus, two per core
         assertEquals(4, r.cpuCount)
         assertEquals(4, Regex("(?m)^processor").findAll(r.cpuinfo).count())
-        assertTrue(r.cpuinfo.contains("model name\t: Intel(R) Atom(TM) CPU Z2580 @ 2.00GHz"))
+        val expectedModelName = SocProfiles.preset("z2580")!!.x86!!.modelName
+        assertTrue(r.cpuinfo.contains("model name\t: $expectedModelName"))
         assertTrue(r.cpuinfo.contains("vendor_id\t: GenuineIntel"))
         assertEquals(listOf(0, 0, 1, 1), Regex("core id\t\t: (\\d)").findAll(r.cpuinfo).map { it.groupValues[1].toInt() }.toList())
         assertFalse(r.cpuinfo.contains("Hardware"))

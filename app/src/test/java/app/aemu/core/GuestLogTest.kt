@@ -38,7 +38,12 @@ class GuestLogTest {
         File(logs, "main").writeBytes("junk\u0005Tag\u0000valid message\u0000\u0007Abort\u0000unfinished".toByteArray())
         val out = StringWriter()
         GuestLog.writeExport(root, run, out)
-        assertTrue(out.toString().contains("W Tag: valid message\n"))
-        assertFalse(out.toString().contains("unfinished"))
+        val exported = out.toString()
+        assertTrue(exported.contains("W Tag: valid message\n"))
+        // The structured record parser must ignore the incomplete final record. The separate raw-tail
+        // section is intentionally lossless and may contain its printable bytes.
+        val structured = exported.substringBefore("\n=== raw tail")
+        assertFalse(structured.contains("unfinished"))
+        assertTrue(exported.contains("=== raw tail of dev/log/main"))
     }
 }

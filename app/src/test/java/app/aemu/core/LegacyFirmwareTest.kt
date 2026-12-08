@@ -192,8 +192,9 @@ class LegacyFirmwareTest {
         legacySystem(root)
         File(root, "android").mkdirs()
         Files.createSymbolicLink(File(root, "android/x").toPath(), java.nio.file.Paths.get("nowhere"))
-        assertTrue(LegacyFirmware.ensureLayout(root).isEmpty())
+        assertEquals(listOf("system/framework -> javalib"), LegacyFirmware.ensureLayout(root))
         assertFalse(Files.isSymbolicLink(File(root, "android").toPath()))
+        assertTrue(Files.isSymbolicLink(File(root, "android/x").toPath()))
     }
 
     @Test fun anEmptyAndroidDirectoryOfAModernTreeIsLeftAlone() = tree { root ->
