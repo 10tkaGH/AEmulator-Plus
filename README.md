@@ -72,6 +72,18 @@ This saves the guest image to `/sdcard/Download/`. You need the emulator APK **a
 | Host OS | Android 16 |
 | System | HyperOS 3.0.302.0 RU |
 
+### VirusTotal scan and antivirus detections
+
+A VirusTotal scan of the experimental APK showed **2 detections out of 63 security vendors** at the time of the scan (December 8, 2026):
+
+- **Google:** Detected
+- **Ikarus:** `Trojan.Linux.Mirai`
+- **61 of 63 vendors:** no detection in that scan
+
+These results are **not proof that the APK is malicious**, but they also do not establish that the detections are false positives. AemuCold includes native ELF components, including its guest runner; this may be relevant to heuristic detections, but the exact cause has not been independently confirmed. Antivirus results can change after re-analysis.
+
+Download only from this repository's official Releases. If you are unsure about the file, do not install it until you have reviewed the scan and verified that it is the expected release APK.
+
 ### Download the emulator application
 
 The APK below is **AemuCold itself — not an Android 18 firmware image or preinstalled Android 18 system**:
@@ -200,6 +212,18 @@ curl -L --fail --progress-bar "https://dl.google.com/developers/android/daifuku/
 | GPU | ARM Mali-G720 MC7 |
 | Основная ОС | Android 16 |
 | Система | HyperOS 3.0.302.0 RU |
+
+### Проверка VirusTotal и срабатывания антивирусов
+
+На момент проверки (8 декабря 2026 года) VirusTotal показал **2 срабатывания из 63 антивирусных движков** для экспериментального APK:
+
+- **Google:** Detected
+- **Ikarus:** `Trojan.Linux.Mirai`
+- **61 из 63 движков:** не обнаружили угроз в этой проверке
+
+Эти результаты **не доказывают, что APK является вредоносным**, но и не подтверждают автоматически, что оба срабатывания — ложные. AemuCold содержит нативные ELF-компоненты, включая гостевой runner; это может иметь отношение к эвристическим срабатываниям, однако точная причина независимо не подтверждена. Результаты антивирусной проверки могут измениться после повторного анализа.
+
+Скачивайте APK только из официального раздела Releases этого репозитория. Если вы сомневаетесь в файле, не устанавливайте его, пока не проверите результаты анализа и не убедитесь, что это ожидаемая версия APK.
 
 ### Скачать приложение-эмулятор
 
