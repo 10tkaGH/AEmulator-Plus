@@ -72,17 +72,19 @@ This saves the guest image to `/sdcard/Download/`. You need the emulator APK **a
 | Host OS | Android 16 |
 | System | HyperOS 3.0.302.0 RU |
 
-### VirusTotal scan and antivirus detections
+### VirusTotal detections — assessed as false positives
 
-A VirusTotal scan of the experimental APK showed **2 detections out of 63 security vendors** at the time of the scan (December 8, 2026):
+A VirusTotal scan of the experimental APK showed **2 detections out of 63 engines** on December 8, 2026:
 
-- **Google:** Detected
+- **Google:** generic detection
 - **Ikarus:** `Trojan.Linux.Mirai`
-- **61 of 63 vendors:** no detection in that scan
+- **61 of 63 engines:** no detection in that scan
 
-These results are **not proof that the APK is malicious**, but they also do not establish that the detections are false positives. AemuCold includes native ELF components, including its guest runner; this may be relevant to heuristic detections, but the exact cause has not been independently confirmed. Antivirus results can change after re-analysis.
+The project maintainer assesses these two results as **false positives**. AemuCold is an Android firmware emulator, and its native guest runner necessarily contains low-level Linux/Android process, filesystem and networking code. The app also has an optional, user-controlled ADB-over-LAN feature for connecting to the emulated guest. Those capabilities are part of the emulator's documented functionality; they are not evidence of Mirai botnet behavior.
 
-Download only from this repository's official Releases. If you are unsure about the file, do not install it until you have reviewed the scan and verified that it is the expected release APK.
+A review of the relevant public source paths (guest runner, native runner build/source, ADB and DNS/network components, app manifest and build configuration) found no Mirai command-and-control, botnet propagation or DDoS functionality in the inspected code. This is a maintainer source review, not a formal independent security audit; the APK also contains native/prebuilt components that should be assessed against the exact scanned file.
+
+The scan result is specific to the file and timestamp above and may change after re-analysis. Download builds only from this repository's official Releases and compare the file hash when verifying a copy.
 
 ### Download the emulator application
 
@@ -213,17 +215,19 @@ curl -L --fail --progress-bar "https://dl.google.com/developers/android/daifuku/
 | Основная ОС | Android 16 |
 | Система | HyperOS 3.0.302.0 RU |
 
-### Проверка VirusTotal и срабатывания антивирусов
+### VirusTotal — срабатывания оценены сопровождающим как ложные
 
-На момент проверки (8 декабря 2026 года) VirusTotal показал **2 срабатывания из 63 антивирусных движков** для экспериментального APK:
+При проверке экспериментального APK в VirusTotal 8 декабря 2026 года **2 из 63 движков** выдали срабатывания:
 
-- **Google:** Detected
+- **Google:** общее обнаружение без конкретного семейства
 - **Ikarus:** `Trojan.Linux.Mirai`
-- **61 из 63 движков:** не обнаружили угроз в этой проверке
+- **61 из 63 движков:** угроз не обнаружили
 
-Эти результаты **не доказывают, что APK является вредоносным**, но и не подтверждают автоматически, что оба срабатывания — ложные. AemuCold содержит нативные ELF-компоненты, включая гостевой runner; это может иметь отношение к эвристическим срабатываниям, однако точная причина независимо не подтверждена. Результаты антивирусной проверки могут измениться после повторного анализа.
+Сопровождающий проекта оценивает эти два срабатывания как **ложные срабатывания (false positives)**. AemuCold — эмулятор Android-прошивок, поэтому его нативный гостевой runner содержит низкоуровневый код для работы с процессами, файловой системой и сетью Linux/Android. В приложении также есть необязательная функция ADB по локальной сети, которую пользователь включает сам для подключения к гостевой системе. Это части заявленной функциональности эмулятора, а не доказательство поведения Mirai-ботнета.
 
-Скачивайте APK только из официального раздела Releases этого репозитория. Если вы сомневаетесь в файле, не устанавливайте его, пока не проверите результаты анализа и не убедитесь, что это ожидаемая версия APK.
+При проверке связанных открытых исходников (гостевой runner, исходники и скрипт сборки нативного runner, компоненты ADB/DNS/сети, манифест и конфигурация сборки) в просмотренном коде не обнаружены функции управления Mirai-ботнетом, распространения ботнета или DDoS-атак. Это проверка исходников сопровождающим проекта, а не формальный независимый аудит безопасности; APK также содержит нативные и предварительно собранные компоненты, которые следует сверять именно с проверенным файлом.
+
+Результат относится к конкретному файлу и времени проверки и может измениться при повторном анализе. Скачивайте сборки только из официального раздела Releases этого репозитория и сверяйте хеш файла при проверке копии.
 
 ### Скачать приложение-эмулятор
 
