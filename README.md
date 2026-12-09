@@ -19,6 +19,9 @@
   A community-maintained AemuCold build based on the AEmulator project.
 </p>
 
+<p align="center"><strong>❤️ Thank you for the amazing community activity and support!</strong><br>
+Every view, download, issue, suggestion, and contribution helps AemuCold keep moving forward. We truly appreciate everyone following the project and testing it.</p>
+
 <p align="center">
   <a href="https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental"><strong>Download experimental emulator APK</strong></a>
   ·
@@ -161,6 +164,9 @@ Android is a trademark of Google LLC. This project is independent and is not aff
   <strong>Эмулятор Android-прошивок для Android-устройств</strong><br>
   Поддерживаемая сообществом сборка AemuCold на основе проекта AEmulator.
 </p>
+
+<p align="center"><strong>❤️ Спасибо за такую активность и поддержку проекта!</strong><br>
+Каждый просмотр, скачивание, issue, предложение и вклад помогают AemuCold развиваться. Мы очень ценим всех, кто следит за проектом и тестирует его.</p>
 
 <p align="center">
   <a href="https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental"><strong>Скачать экспериментальный APK</strong></a>
