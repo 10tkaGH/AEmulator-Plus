@@ -19,7 +19,13 @@
   A community-maintained AemuCold build based on the AEmulator project.
 </p>
 
-<p align="center"><strong>❤️ Thank you for 650 clones and 2 stars!</strong></p>
+<p align="center"><strong>❤️ Thank you for supporting AemuCold!</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/stars/10tkaGH/AemuCold?style=for-the-badge" alt="GitHub stars">
+  <img src="https://img.shields.io/github/forks/10tkaGH/AemuCold?style=for-the-badge" alt="GitHub forks">
+  <img src="https://img.shields.io/github/v/release/10tkaGH/AemuCold?style=for-the-badge" alt="Latest release">
+</p>
 
 <p align="center">
   <a href="https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental"><strong>Download experimental emulator APK</strong></a>
@@ -164,7 +170,13 @@ Android is a trademark of Google LLC. This project is independent and is not aff
   Поддерживаемая сообществом сборка AemuCold на основе проекта AEmulator.
 </p>
 
-<p align="center"><strong>❤️ Спасибо за 650 клонов и 2 звезды!</strong></p>
+<p align="center"><strong>❤️ Спасибо за поддержку AemuCold!</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/stars/10tkaGH/AemuCold?style=for-the-badge" alt="GitHub stars">
+  <img src="https://img.shields.io/github/forks/10tkaGH/AemuCold?style=for-the-badge" alt="GitHub forks">
+  <img src="https://img.shields.io/github/v/release/10tkaGH/AemuCold?style=for-the-badge" alt="Latest release">
+</p>
 
 <p align="center">
   <a href="https://github.com/10tkaGH/AemuCold/releases/tag/android-18-beta1-experimental"><strong>Скачать экспериментальный APK</strong></a>
