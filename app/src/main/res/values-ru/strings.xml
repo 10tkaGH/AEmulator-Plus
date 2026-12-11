@@ -15,7 +15,7 @@
     <string name="name">Название</string>
     <string name="save">Сохранить</string>
     <string name="storage_title">Общая папка с системами</string>
-    <string name="storage_text">Разрешите доступ ко всем файлам — тогда «карта памяти» каждой системы будет лежать в папке AEmulator внутренней памяти, и туда удобно класть APK, музыку и фото.</string>
+    <string name="storage_text">Разрешите доступ ко всем файлам — тогда «карта памяти» каждой системы будет лежать в папке AemuCold внутренней памяти, и туда удобно класть APK, музыку и фото.</string>
     <string name="allow">Разрешить</string>
     <string name="empty_title">Пока нет ни одной системы</string>
     <string name="empty_text">Добавьте прошивку Android 2.3–6.0 для ARM: ZIP для рекавери, архив Odin (.tar.md5), system.img или factory-образ.</string>
@@ -582,7 +582,7 @@
     <string name="vs_gl_trace">Записывать вызовы GL (для отчётов об ошибках)</string>
     <string name="vs_gl_trace_sub">Хранит в памяти последние 16 000 вызовов GPU-моста вместе с ошибкой GL и состоянием каждой отрисовки и добавляет их в экспорт журнала как gl-trace.txt. Немного замедляет отрисовку, поэтому обычно держите выключенным. Откройте экран, который рисуется неправильно, затем экспортируйте журналы. Применяется при следующем запуске.</string>
     <string name="vs_folder_share">Общий доступ к папке</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/AemuColdPlus &lt;-&gt; /sdcard/AemuColdPlus</string>
     <string name="vs_boot_props">Дополнительные свойства загрузки</string>
     <string name="vs_boot_props_sub">Один key=value на строку, передаётся системе при загрузке, как это делает загрузчик телефона (MIUI по ним выбирает имя, регион, обои и предустановленные приложения). Скопируйте их с реального телефона через getprop, напр. ro.boot.hwc, ro.boot.hwversion и ro.boot.product.hardware.sku. Применяется при следующей загрузке.</string>
     <string name="vs_wifi_network_n">Сеть %1$d</string>
