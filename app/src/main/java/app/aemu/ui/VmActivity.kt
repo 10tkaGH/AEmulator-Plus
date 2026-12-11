@@ -1787,7 +1787,7 @@ open class VmActivity : ComponentActivity() {
         var menu by ::menuOpen
         var dialog by remember { mutableStateOf(Dlg.NONE) }
         var bootReportOpen by remember { mutableStateOf(false) }
-        var bootReportNow by remember { mutableLongStateOf(System.currentTimeMillis()) }
+        var bootReportNow by remember { mutableStateOf(System.currentTimeMillis()) }
         LaunchedEffect(bootReportOpen) {
             if (bootReportOpen) while (true) {
                 bootReportNow = System.currentTimeMillis()
