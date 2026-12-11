@@ -121,7 +121,33 @@ footer{border-color:var(--line);padding:34px 0}
  .demo{padding:18px;border-radius:26px;gap:24px}
  .demo-copy h2{font-size:27px}
 }
-\n</style>
+\n
+/* Pixel Launcher-style Android 18 home screen */
+.phone{background:
+ radial-gradient(ellipse at 78% 24%,#f4c9e6 0,transparent 35%),
+ radial-gradient(ellipse at 14% 72%,#9fb9ef 0,transparent 48%),
+ linear-gradient(145deg,#d9d2f3 0%,#b4c3eb 56%,#e9c5dd 100%);color:#292538;padding:11px 11px 7px}
+.phone-status{font-size:11px;color:#292538;font-weight:700;padding:0 7px}
+.glance{display:flex;align-items:center;justify-content:space-between;margin:35px 9px 23px;color:#302a3c;min-height:44px}
+.glance-date{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.glance-weather{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:650}
+.glance-weather small{font-size:11px;font-weight:500;opacity:.8;margin-left:2px}
+.sun{font-size:18px;color:#e69c37}
+.appgrid{margin:0 2px auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px 4px;align-content:start}
+.app{color:#302a3b;font-size:9px;font-weight:600;gap:5px;min-width:0}
+.appicon{width:43px;height:43px;border-radius:15px;background:#fff;color:#554b69;font-size:20px;box-shadow:0 1px 3px #34234a16}
+.appicon.google,.appicon.chrome{font-weight:800;color:#4285f4}
+.appicon.gmail{color:#d9534f}.appicon.maps{color:#299b70}.appicon.photos{color:#e0a13b}
+.appicon.play{color:#28a7a0}.appicon.youtube{color:#e34c45}.appicon.settingsicon{color:#6c6380}
+.appicon.cameraicon{color:#54617e}.appicon.androidicon{color:#4d9d78}.appicon.filesicon{color:#e0b34e}.appicon.messages{color:#4b9b8a}
+.launcher-bottom{margin-top:12px}
+.dock{background:#ffffff80;border:1px solid #ffffff8a;border-radius:25px;padding:8px 7px;backdrop-filter:blur(16px);justify-content:space-around}
+.dock button{width:42px;height:38px;border-radius:50%;background:#ffffffa8;color:#4b4260;font-size:19px}
+.google-search{height:39px;margin:9px 1px 0;border-radius:100px;background:#f7f4fa;color:#625d68;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:12px;box-shadow:0 1px 3px #30233b12}
+.google-g{font-size:17px;font-weight:800;color:#4285f4}.search-mic{margin-left:auto}.search-lens{font-size:14px}
+.phone-time,.phone-date,.search{display:none}
+
+</style>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="#">Aemu<b>Cold</b> 🥶</a><nav><a class="navlink" href="#features">Features</a><a class="navlink" href="#demo">Web demo</a><a href="https://github.com/10tkaGH/AemuCold" target="_blank" rel="noopener">GitHub ↗</a><button class="theme" id="theme" aria-label="Toggle color theme">☼</button></nav></header>
@@ -139,10 +165,14 @@ footer{border-color:var(--line);padding:34px 0}
 <article class="card"><div class="ico">⌘</div><h3>Open development</h3><p>Follow the actual project, source code and experimental releases on GitHub.</p></article>
 </div></section>
 <section id="demo"><div class="section-head"><h2>Try the web demo</h2><p>Tap the icons on the phone to explore the interface.</p></div><div class="demo">
-<div class="phone-shell"><div class="phone"><div class="phone-status"><span>9:41</span><span>◆ Wi-Fi ▰</span></div><div class="phone-time" id="clock">9:41</div><div class="phone-date">Friday · Android 18 concept</div><div class="search">⌕ &nbsp; Search</div>
+<div class="phone-shell"><div class="phone"><div class="phone-status"><span id="phoneClock">9:41</span><span>● ◔ ▰</span></div>
+<div class="glance"><div class="glance-date">Friday, December 11</div><div class="glance-weather"><span class="sun">☀</span><span>22°</span><small>Clear</small></div></div>
 <div class="appgrid">
-<button class="app" data-panel="settings"><span class="appicon">⚙</span>Settings</button><button class="app" data-panel="about"><span class="appicon">ⓘ</span>About</button><button class="app" data-panel="notifications"><span class="appicon">▤</span>Notifications</button><button class="app" data-panel="browser"><span class="appicon">◎</span>Browser</button><button class="app" data-panel="photos"><span class="appicon">▧</span>Photos</button><button class="app" data-panel="files"><span class="appicon">▰</span>Files</button><button class="app" data-panel="music"><span class="appicon">♫</span>Music</button><button class="app" data-panel="camera"><span class="appicon">◉</span>Camera</button>
-</div><div class="dock"><button data-panel="browser">◎</button><button data-panel="camera">◉</button><button data-panel="files">▰</button><button data-panel="settings">⚙</button></div><div class="gesture"></div>
+<button class="app" data-panel="browser"><span class="appicon google">G</span>Google</button><button class="app" data-panel="notifications"><span class="appicon gmail">✉</span>Gmail</button><button class="app" data-panel="browser"><span class="appicon maps">◆</span>Maps</button><button class="app" data-panel="photos"><span class="appicon photos">✿</span>Photos</button>
+<button class="app" data-panel="browser"><span class="appicon play">▶</span>Play Store</button><button class="app" data-panel="music"><span class="appicon youtube">▶</span>YouTube</button><button class="app" data-panel="settings"><span class="appicon settingsicon">⚙</span>Settings</button><button class="app" data-panel="camera"><span class="appicon cameraicon">◉</span>Camera</button>
+<button class="app" data-panel="browser"><span class="appicon chrome">◉</span>Chrome</button><button class="app" data-panel="about"><span class="appicon androidicon">●</span>Android</button><button class="app" data-panel="files"><span class="appicon filesicon">▰</span>Files</button><button class="app" data-panel="notifications"><span class="appicon messages">●</span>Messages</button>
+</div>
+<div class="launcher-bottom"><div class="dock"><button data-panel="browser" aria-label="Phone">☎</button><button data-panel="notifications" aria-label="Messages">●</button><button data-panel="browser" aria-label="Chrome">◉</button><button data-panel="camera" aria-label="Camera">▣</button></div><div class="google-search"><span class="google-g">G</span><span>Search</span><span class="search-mic">🎙</span><span class="search-lens">▣</span></div></div><div class="gesture"></div>
 <div class="screen-panel" id="settings"><div class="panelhead"><h3>Settings</h3><button class="close">✕</button></div><div class="row">Network & internet<small>Wi-Fi, mobile network</small></div><div class="row">Connected devices<small>Bluetooth and pairing</small></div><div class="row">Display<small>Wallpaper, brightness and theme</small></div><div class="row">Sound & vibration<small>Volume and notification sounds</small></div><div class="row">Storage<small>Device storage overview</small></div><div class="row">System<small>Languages, gestures and updates</small></div><div class="row" data-open="about">About phone<small>Android version and device information</small></div></div>
 <div class="screen-panel" id="about"><div class="panelhead"><h3>About phone</h3><button class="close">✕</button></div><div class="row">Device name<small>Xiaomi 15T · Demo profile</small></div><div class="row">Android version<small>Android 18 · Visual concept</small></div><div class="row">Build<small>AemuCold Web Experience</small></div><div class="row">Processor<small>Dimensity 8400 Ultra</small></div><div class="row">Graphics<small>Mali-G720 MC7</small></div></div>
 <div class="screen-panel" id="notifications"><div class="panelhead"><h3>Notifications</h3><button class="close">✕</button></div><div class="row">Welcome to AemuCold<small>Your visual demo is ready to explore.</small></div><div class="row">Demo mode<small>This is a browser-based interface simulation.</small></div></div>
@@ -165,7 +195,7 @@ function openPanel(id){closePanels();const p=document.getElementById(id);if(p)p.
 document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
 document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',closePanels));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open)));
-function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function tick(){const d=new Date();document.getElementById('phoneClock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
 tick();setInterval(tick,15000);
 </script>
 </body></html>
