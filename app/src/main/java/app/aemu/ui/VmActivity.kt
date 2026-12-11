@@ -1786,6 +1786,14 @@ open class VmActivity : ComponentActivity() {
     private fun Overlay() {
         var menu by ::menuOpen
         var dialog by remember { mutableStateOf(Dlg.NONE) }
+        var bootReportOpen by remember { mutableStateOf(false) }
+        var bootReportNow by remember { mutableLongStateOf(System.currentTimeMillis()) }
+        LaunchedEffect(bootReportOpen) {
+            if (bootReportOpen) while (true) {
+                bootReportNow = System.currentTimeMillis()
+                delay(500)
+            }
+        }
         val apkPicker = rememberSingleFilePicker { uri -> if (uri != null) installApk(uri) }
         // recovery is "running" too, but has no Android behind am/pm/settings
         val running = state == GuestVm.State.RUNNING && !vm.recoveryMode
@@ -2032,6 +2040,8 @@ open class VmActivity : ComponentActivity() {
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     DropdownMenuItem(text = { Text(stringResource(R.string.log)) }, leadingIcon = { Icon(Icons.Rounded.Terminal, null) },
                         onClick = { menu = false; showLog = true })
+                    DropdownMenuItem(text = { Text("Cold Boot Report") }, leadingIcon = { Icon(Icons.Rounded.History, null) },
+                        onClick = { menu = false; bootReportNow = System.currentTimeMillis(); bootReportOpen = true })
                     DropdownMenuItem(
                         text = { Text(stringResource(if (liveStatsEnabled) R.string.live_stats_disable else R.string.live_stats_enable)) },
                         leadingIcon = { Icon(Icons.Rounded.Tune, null) },
@@ -2147,6 +2157,49 @@ open class VmActivity : ComponentActivity() {
             }
 
             OtaInstallDialog()
+
+            if (bootReportOpen) {
+                val started = vm.bootAt
+                val screenUp = vm.screenUpAt
+                val completed = vm.bootDoneAt
+                val elapsed = if (started > 0L) ((if (completed > 0L) completed else bootReportNow) - started).coerceAtLeast(0L) else 0L
+                fun duration(ms: Long): String = "${ms / 1000}.${(ms % 1000) / 100}s"
+                val bootMode = when {
+                    vm.recoveryMode -> "Recovery"
+                    vm.lowPowerBoot -> "Offline charging"
+                    vm.nativeBoot -> "Native / MMI"
+                    else -> "Android"
+                }
+                AlertDialog(
+                    onDismissRequest = { bootReportOpen = false },
+                    title = { Text("Cold Boot Report") },
+                    text = {
+                        Column(Modifier.verticalScroll(rememberScrollState())) {
+                            Text("Image: ${vm.img.name}", style = MaterialTheme.typography.titleSmall)
+                            Text("Mode: $bootMode")
+                            Text("VM state: ${vm.state.name}")
+                            Spacer(Modifier.height(12.dp))
+                            Text("BOOT TIMELINE", style = MaterialTheme.typography.labelLarge)
+                            Spacer(Modifier.height(6.dp))
+                            Text(if (started > 0L) "● Boot sequence started" else "○ Boot sequence not started")
+                            Text(if (screenUp > 0L && started > 0L) "● Boot animation ended — ${duration(screenUp - started)}" else "○ Boot animation end not observed")
+                            Text(if (completed > 0L && started > 0L) "● Android reported boot complete — ${duration(completed - started)}" else "○ Android boot completion not reported")
+                            if (started > 0L) {
+                                Spacer(Modifier.height(12.dp))
+                                Text("Elapsed: ${duration(elapsed)}", style = MaterialTheme.typography.titleMedium)
+                            }
+                            vm.failure?.let {
+                                Spacer(Modifier.height(12.dp))
+                                Text("Failure", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.error)
+                                Text(it.text(androidx.compose.ui.platform.LocalContext.current), color = MaterialTheme.colorScheme.error)
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text("Only milestones reported by the VM are shown. Missing events are not estimated.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    },
+                    confirmButton = { TextButton(onClick = { bootReportOpen = false }) { Text(stringResource(R.string.close)) } },
+                )
+            }
 
             when (dialog) {
                 Dlg.SMS -> SmsDialog { dialog = Dlg.NONE }
