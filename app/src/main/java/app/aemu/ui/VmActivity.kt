@@ -2188,6 +2188,10 @@ open class VmActivity : ComponentActivity() {
                                 Spacer(Modifier.height(12.dp))
                                 Text("Elapsed: ${duration(elapsed)}", style = MaterialTheme.typography.titleMedium)
                             }
+                            Spacer(Modifier.height(12.dp))
+                            Text("BOOT HISTORY", style = MaterialTheme.typography.labelLarge)
+                            Text("Successful boots recorded: ${vm.img.bootCount}")
+                            Text(if (vm.img.lastBootMs > 0L) "Previous successful boot: ${duration(vm.img.lastBootMs)}" else "Previous successful boot: no record")
                             vm.failure?.let {
                                 Spacer(Modifier.height(12.dp))
                                 Text("Failure", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.error)
