@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <bitmap android:src="@drawable/ic_launcher_fg_base" android:gravity="fill" />
+    </item>
+    <item android:gravity="bottom|right" android:width="116dp" android:height="116dp">
+        <vector android:width="116dp" android:height="116dp" android:viewportWidth="116" android:viewportHeight="116">
+            <path android:fillColor="#3E5FF6" android:pathData="M58,4 A54,54 0,1 0,58 112 A54,54 0,1 0,58 4"/>
+            <path android:fillColor="#B9E8FF" android:pathData="M58,17 A41,41 0,1 0,58 99 A41,41 0,1 0,58 17"/>
+            <path android:fillColor="#193B70" android:pathData="M42,48a5,7 0,1 0,0.1 0 M74,48a5,7 0,1 0,0.1 0"/>
+            <path android:fillColor="#193B70" android:pathData="M43,68 Q58,83 73,68 Q68,91 58,91 Q48,91 43,68"/>
+            <path android:fillColor="#FFFFFF" android:pathData="M18,18 L22,28 L32,32 L22,36 L18,46 L14,36 L4,32 L14,28 Z M91,12 L94,20 L102,23 L94,26 L91,34 L88,26 L80,23 L88,20 Z"/>
+        </vector>
+    </item>
+</layer-list>
