@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f5f5">
+<title>AemuCold — Android 18 Web Experience</title>
+<meta name="description" content="Explore the AemuCold Android 18 visual experience in your browser.">
+<style>
+:root{color-scheme:light;--bg:#f5f5f5;--paper:#fff;--ink:#202124;--muted:#666970;--line:#e6e6e6;--accent:#6750a4;--accent-soft:#eee8ff;--shadow:0 12px 40px #20212412}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17171b;--paper:#222228;--ink:#f2eff7;--muted:#b9b4c2;--line:#393640;--accent:#d0bcff;--accent-soft:#393047;--shadow:0 12px 40px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Roboto,system-ui,-apple-system,sans-serif;transition:background .2s,color .2s}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.8px}.brand b{color:var(--accent)}
+nav{display:flex;align-items:center;gap:8px}nav a,.theme{padding:10px 13px;border-radius:22px;color:var(--muted);font-size:14px}nav a:hover,.theme:hover{background:var(--accent-soft);color:var(--ink)}.theme{border:0;background:transparent;cursor:pointer;font-size:19px}
+.hero{padding:88px 0 62px;text-align:center}.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:30px;padding:7px 13px;color:var(--muted);font-size:12px;letter-spacing:.5px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#56a66b}
+h1{font-size:clamp(43px,7vw,76px);line-height:1.02;letter-spacing:-4px;margin:22px 0 18px;font-weight:780}.grad{color:var(--accent)}
+.lead{max-width:660px;margin:0 auto;color:var(--muted);font-size:17px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:28px;border:1px solid var(--line);font-weight:650;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.secondary{background:var(--paper)}
+.preview{margin:18px auto 0;max-width:850px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:12px;box-shadow:var(--shadow)}
+.preview-top{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 14px;color:var(--muted);font-size:12px}.lights{display:flex;gap:5px}.lights i{width:7px;height:7px;background:var(--line);border-radius:50%}
+.device{min-height:320px;border-radius:19px;overflow:hidden;position:relative;color:#fff;background:radial-gradient(ellipse at 75% 15%,#d9b8e9 0,transparent 34%),radial-gradient(ellipse at 20% 85%,#8a8acb 0,transparent 45%),linear-gradient(135deg,#283b5d,#7771a9 55%,#c7a6bf);display:flex;flex-direction:column;justify-content:space-between;padding:18px 22px}
+.status{display:flex;justify-content:space-between;font-size:12px}.screen-clock{text-align:center;margin:auto}.screen-clock strong{display:block;font-size:68px;line-height:1;font-weight:350;letter-spacing:-4px}.screen-clock span{font-size:13px;opacity:.85}
+.widgets{display:flex;justify-content:center;gap:12px}.widget{background:#ffffff30;border:1px solid #ffffff38;backdrop-filter:blur(12px);padding:10px 16px;border-radius:18px;font-size:12px}
+section{padding:42px 0}.section-head{text-align:center;margin-bottom:24px}.section-head h2{font-size:30px;letter-spacing:-1.3px;margin:0 0 8px}.section-head p{margin:0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px}.ico{width:42px;height:42px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px;margin-bottom:15px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.demo{display:grid;grid-template-columns: minmax(0,1fr) 340px;gap:28px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:25px}
+.phone-shell{width:min(100%,290px);margin:auto;background:#111;border:6px solid #34343b;border-radius:37px;padding:8px;box-shadow:0 18px 45px #0003}.phone{height:510px;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(145deg,#293858,#716e9f 58%,#bca1c6);color:#fff;padding:12px;display:flex;flex-direction:column}
+.phone-status{display:flex;justify-content:space-between;font-size:10px;padding:0 5px}.phone-time{font-size:48px;line-height:1.1;font-weight:350;margin:30px 0 0 8px;letter-spacing:-2px}.phone-date{font-size:11px;margin-left:10px}.search{margin:22px 5px 0;background:#ffffffdf;color:#36323d;border-radius:22px;padding:9px 13px;font-size:11px}
+.appgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 7px;margin-top:auto;margin-bottom:18px}.app{border:0;background:none;color:white;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}.appicon{height:42px;width:42px;border-radius:14px;background:#ffffffdf;color:#383342;display:grid;place-items:center;font-size:19px}
+.dock{display:flex;justify-content:space-around;background:#ffffff35;border-radius:24px;padding:9px}.dock button{border:0;background:transparent;color:#fff;font-size:19px;cursor:pointer}.gesture{height:4px;width:75px;border-radius:4px;background:white;margin:13px auto 2px}
+.screen-panel{display:none;position:absolute;inset:0;background:#181820f5;backdrop-filter:blur(18px);padding:22px 17px;color:#f8f6ff;overflow:auto}.screen-panel.open{display:block}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.panelhead h3{margin:0;font-size:23px}.close{border:0;border-radius:50%;width:32px;height:32px;background:#ffffff20;color:white;cursor:pointer}.row{padding:13px 0;border-bottom:1px solid #ffffff20;font-size:13px}.row small{display:block;color:#aaa;margin-top:3px}.demo-copy h2{font-size:28px;letter-spacing:-1px;margin:0 0 10px}.demo-copy p{color:var(--muted)}.demo-copy ul{padding-left:19px;color:var(--muted);font-size:14px}.demo-copy .btn{margin-top:8px}
+.disclaimer{font-size:12px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;margin-top:45px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.hero{padding:62px 0 38px}h1{letter-spacing:-2.5px}.cards{grid-template-columns:1fr}.demo{grid-template-columns:1fr;padding:18px}.demo-copy{order:-1}.navlink{display:none}.device{min-height:270px}.screen-clock strong{font-size:58px}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="#">Aemu<b>Cold</b> 🥶</a><nav><a class="navlink" href="#features">Features</a><a class="navlink" href="#demo">Web demo</a><a href="https://github.com/10tkaGH/AemuCold" target="_blank" rel="noopener">GitHub ↗</a><button class="theme" id="theme" aria-label="Toggle color theme">☼</button></nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="tag"><span class="dot"></span> Experimental open-source project</div>
+<h1>Android, <span class="grad">reimagined.</span></h1>
+<p class="lead">Discover AemuCold — an experimental Android emulation project. Explore a visual Android 18 experience right here in your browser.</p>
+<div class="actions"><a class="btn primary" href="#demo">Explore web demo ↓</a><a class="btn secondary" href="https://github.com/10tkaGH/AemuCold" target="_blank" rel="noopener">deployed_code &nbsp; View on GitHub</a></div>
+<div class="preview"><div class="preview-top"><span>AemuCold / Web Experience</span><span class="lights"><i></i><i></i><i></i></span></div><div class="device"><div class="status"><span>9:41</span><span>◆ &nbsp; Wi-Fi &nbsp; ▰</span></div><div class="screen-clock"><strong>9:41</strong><span>Friday · Android 18 concept</span></div><div class="widgets"><div class="widget">☀ &nbsp; 22° &nbsp; Clear</div><div class="widget">◉ &nbsp; AemuCold</div></div></div></div>
+</section>
+<section id="features"><div class="section-head"><h2>Explore the experience</h2><p>A small browser-based showcase of the Android interface.</p></div><div class="cards">
+<article class="card"><div class="ico">✦</div><h3>Android-inspired UI</h3><p>A clean mobile interface with a home screen, app icons and system-style panels.</p></article>
+<article class="card"><div class="ico">⚙</div><h3>Interactive controls</h3><p>Open the simulated Settings, notifications and device information screens.</p></article>
+<article class="card"><div class="ico">⌘</div><h3>Open development</h3><p>Follow the actual project, source code and experimental releases on GitHub.</p></article>
+</div></section>
+<section id="demo"><div class="section-head"><h2>Try the web demo</h2><p>Tap the icons on the phone to explore the interface.</p></div><div class="demo">
+<div class="phone-shell"><div class="phone"><div class="phone-status"><span>9:41</span><span>◆ Wi-Fi ▰</span></div><div class="phone-time" id="clock">9:41</div><div class="phone-date">Friday · Android 18 concept</div><div class="search">⌕ &nbsp; Search</div>
+<div class="appgrid">
+<button class="app" data-panel="settings"><span class="appicon">⚙</span>Settings</button><button class="app" data-panel="about"><span class="appicon">ⓘ</span>About</button><button class="app" data-panel="notifications"><span class="appicon">▤</span>Notifications</button><button class="app" data-panel="browser"><span class="appicon">◎</span>Browser</button><button class="app" data-panel="photos"><span class="appicon">▧</span>Photos</button><button class="app" data-panel="files"><span class="appicon">▰</span>Files</button><button class="app" data-panel="music"><span class="appicon">♫</span>Music</button><button class="app" data-panel="camera"><span class="appicon">◉</span>Camera</button>
+</div><div class="dock"><button data-panel="browser">◎</button><button data-panel="camera">◉</button><button data-panel="files">▰</button><button data-panel="settings">⚙</button></div><div class="gesture"></div>
+<div class="screen-panel" id="settings"><div class="panelhead"><h3>Settings</h3><button class="close">✕</button></div><div class="row">Network & internet<small>Wi-Fi, mobile network</small></div><div class="row">Connected devices<small>Bluetooth and pairing</small></div><div class="row">Display<small>Wallpaper, brightness and theme</small></div><div class="row">Sound & vibration<small>Volume and notification sounds</small></div><div class="row">Storage<small>Device storage overview</small></div><div class="row">System<small>Languages, gestures and updates</small></div><div class="row" data-open="about">About phone<small>Android version and device information</small></div></div>
+<div class="screen-panel" id="about"><div class="panelhead"><h3>About phone</h3><button class="close">✕</button></div><div class="row">Device name<small>Xiaomi 15T · Demo profile</small></div><div class="row">Android version<small>Android 18 · Visual concept</small></div><div class="row">Build<small>AemuCold Web Experience</small></div><div class="row">Processor<small>Dimensity 8400 Ultra</small></div><div class="row">Graphics<small>Mali-G720 MC7</small></div></div>
+<div class="screen-panel" id="notifications"><div class="panelhead"><h3>Notifications</h3><button class="close">✕</button></div><div class="row">Welcome to AemuCold<small>Your visual demo is ready to explore.</small></div><div class="row">Demo mode<small>This is a browser-based interface simulation.</small></div></div>
+<div class="screen-panel" id="browser"><div class="panelhead"><h3>Browser</h3><button class="close">✕</button></div><div class="row">Browser preview<small>External browsing is not implemented in this demo.</small></div></div>
+<div class="screen-panel" id="photos"><div class="panelhead"><h3>Photos</h3><button class="close">✕</button></div><div class="row">Gallery<small>Your demo gallery is empty.</small></div></div>
+<div class="screen-panel" id="files"><div class="panelhead"><h3>Files</h3><button class="close">✕</button></div><div class="row">Internal storage<small>No simulated files yet.</small></div></div>
+<div class="screen-panel" id="music"><div class="panelhead"><h3>Music</h3><button class="close">✕</button></div><div class="row">Now playing<small>Nothing is playing.</small></div></div>
+<div class="screen-panel" id="camera"><div class="panelhead"><h3>Camera</h3><button class="close">✕</button></div><div class="row">Camera preview<small>Camera access is not part of this visual demo.</small></div></div>
+</div></div>
+<div class="demo-copy"><h2>Your browser. The Android look.</h2><p>Tap any app icon on the device to open its simulated screen. This showcase is intentionally lightweight and works without downloading an Android system image.</p><ul><li>Responsive layout for desktop and mobile</li><li>Interactive simulated system panels</li><li>Light and dark website themes</li><li>No sign-in or extra dependencies</li></ul><a class="btn secondary" href="https://github.com/10tkaGH/AemuCold" target="_blank" rel="noopener">Explore the source ↗</a><p class="disclaimer">Important: this is a visual UI simulation, not a real Android virtual machine. It does not boot Android, run APKs, or access the phone's hardware. Device specifications shown are illustrative.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© AemuCold · Independent experimental project</span><span><a href="https://github.com/10tkaGH/AemuCold">GitHub</a> · Android is a trademark of Google LLC.</span></div></footer>
+<script>
+const root=document.documentElement;
+document.getElementById('theme').addEventListener('click',()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';document.querySelector('meta[name=theme-color]').content=dark?'#17171b':'#f5f5f5';document.getElementById('theme').textContent=dark?'☾':'☼'});
+const panels=[...document.querySelectorAll('.screen-panel')];
+function closePanels(){panels.forEach(p=>p.classList.remove('open'))}
+function openPanel(id){closePanels();const p=document.getElementById(id);if(p)p.classList.add('open')}
+document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
+document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',closePanels));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open)));
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,15000);
+</script>
+</body></html>
