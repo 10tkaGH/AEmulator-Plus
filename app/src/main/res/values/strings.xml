@@ -16,7 +16,7 @@
     <string name="name">Name</string>
     <string name="save">Save</string>
     <string name="storage_title">Shared folder for systems</string>
-    <string name="storage_text">Allow access to all files: then each system’s memory card lives in the AEmulator folder of internal storage — handy for APKs, music and photos.</string>
+    <string name="storage_text">Allow access to all files: then each system’s memory card lives in the AemuCold folder of internal storage — handy for APKs, music and photos.</string>
     <string name="allow">Allow</string>
     <string name="empty_title">No systems yet</string>
     <string name="empty_text">Add an ARM firmware for Android 2.3–6.0: a recovery ZIP, an Odin archive (.tar.md5), system.img or a factory image.</string>
@@ -652,7 +652,7 @@
         <item quantity="other">%1$d ROMs</item>
     </plurals>
     <string name="vs_folder_share">Folder sharing</string>
-    <string name="vs_folder_share_sub">/sdcard/AEmulatorPlus &lt;-&gt; /sdcard/AEmulatorPlus</string>
+    <string name="vs_folder_share_sub">/sdcard/AemuColdPlus &lt;-&gt; /sdcard/AemuColdPlus</string>
     <string name="vs_sec_emulation">Emulation</string>
     <string name="vs_sec_memory">Memory</string>
     <string name="vs_sec_os_behavior">OS behavior</string>
