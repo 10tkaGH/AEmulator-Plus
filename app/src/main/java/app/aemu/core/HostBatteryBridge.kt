@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-07. GPL-3.0. */
+/* AemuCold addition, 2026-10-07. GPL-3.0. */
 package app.aemu.core
 
 import android.content.BroadcastReceiver
@@ -19,7 +19,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 internal class HostBatteryBridge(private val ctx: Context, private val root: File,
     private val api: Int, defaultEnabled: Boolean, private val ready: () -> Boolean, private val generation: () -> Int,
     private val run: (String) -> Unit, private val log: (String) -> Unit,
-    /** Added for AEmulator Plus (2026-12-03): the cell's spoofed technology, temperature, voltage, capacity and cycles; null = none. */
+    /** Added for AemuCold (2026-12-03): the cell's spoofed technology, temperature, voltage, capacity and cycles; null = none. */
     private val spoof: BatterySpoof? = null) {
     @Volatile var following = defaultEnabled
         private set

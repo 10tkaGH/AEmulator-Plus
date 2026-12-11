@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition: delta OTA support. GPL-3.0; see LICENSE. */
+/* AemuCold addition: delta OTA support. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import java.util.regex.Pattern

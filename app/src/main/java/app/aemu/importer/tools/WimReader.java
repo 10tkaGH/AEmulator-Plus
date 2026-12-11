@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-15: Windows Imaging (WIM) reader for aow.wim of the MS_ProjectA (Windows 10 Mobile "Astoria") packages. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-15: Windows Imaging (WIM) reader for aow.wim of the MS_ProjectA (Windows 10 Mobile "Astoria") packages. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer.tools;
 
 import java.io.Closeable;

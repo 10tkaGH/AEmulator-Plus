@@ -49,7 +49,7 @@ object GuestPreload {
 
     /**
      * glibc dynamic loader in the tree and no bionic linker. ld-linux.so.3 is the ARM EABI loader (Marvell Berlin Google TV);
-     * ld-linux.so.2 is the x86-32 one (Logitech Revue / Intel CE4100 Google TV, glibc 2.7). Modified for AEmulator Plus,
+     * ld-linux.so.2 is the x86-32 one (Logitech Revue / Intel CE4100 Google TV, glibc 2.7). Modified for AemuCold,
      * 2026-10-27: the x86 name was missing, so an x86 glibc firmware got none of the glibc-only handling.
      */
     fun isGlibcFirmware(root: File): Boolean =

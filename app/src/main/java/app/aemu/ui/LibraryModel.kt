@@ -1,4 +1,4 @@
-/* Modified for AEmulator Sunset, 2026-10-03: preserve restored VM settings.
+/* Modified for AemuCold, 2026-10-03: preserve restored VM settings.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 

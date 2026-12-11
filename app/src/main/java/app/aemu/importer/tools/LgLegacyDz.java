@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-06: old LG KDZ import (RC4 + CAB + legacy DZ). GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-06: old LG KDZ import (RC4 + CAB + legacy DZ). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer.tools;
 
 import app.aemu.importer.tools.FirmwareToolset.Artifact;

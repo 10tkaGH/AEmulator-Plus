@@ -3,7 +3,7 @@ package app.aemu.core
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-10-25). The software keymaster of a 32-bit-only Treble firmware.
+ * Added for AemuCold (2026-10-25). The software keymaster of a 32-bit-only Treble firmware.
  *
  * The engine's keymaster@3.0 host (engines/n64-<api>/arm32) loads android.hardware.keymaster@3.0-impl.so, which names
  * libsoftkeymasterdevice.so, libkeymaster_portable.so, libkeymaster_messages.so, libkeymaster3device.so and

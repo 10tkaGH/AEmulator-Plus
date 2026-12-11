@@ -1,6 +1,6 @@
-/* Modified for AEmulator Sunset through 2026-10-03: rounded highlights, icon rotation,
+/* Modified for AemuCold through 2026-10-03: rounded highlights, icon rotation,
  * held guest keys.
- * Modified for AEmulator Super Plus, 2026-10-12: Holo (Android 4.x) style. Theme glyph sets (2.x-5.x), colours, size. GPL-3.0; original attribution is preserved in NOTICE.md. */
+ * Modified for AemuCold, 2026-10-12: Holo (Android 4.x) style. Theme glyph sets (2.x-5.x), colours, size. GPL-3.0; original attribution is preserved in NOTICE.md. */
 package app.aemu.ui
 
 import android.content.Context

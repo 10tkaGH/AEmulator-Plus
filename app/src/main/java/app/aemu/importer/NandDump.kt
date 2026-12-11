@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-10-14: raw NAND (mtd<N>.img) partition dumps. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-10-14: raw NAND (mtd<N>.img) partition dumps. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer
 
 import java.nio.ByteBuffer

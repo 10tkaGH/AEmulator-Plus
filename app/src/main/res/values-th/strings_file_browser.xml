@@ -9,7 +9,7 @@
     <string name="fb_removable">การ์ด SD / USB %1$d</string>
     <string name="fb_downloads">ดาวน์โหลด</string>
     <string name="fb_documents">เอกสาร</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">ชื่อ</string>
     <string name="fb_sort_date">วันที่</string>
     <string name="fb_sort_size">ขนาด</string>

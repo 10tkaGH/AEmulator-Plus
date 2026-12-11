@@ -9,7 +9,7 @@
     <string name="fb_removable">Kartu SD / USB %1$d</string>
     <string name="fb_downloads">Unduhan</string>
     <string name="fb_documents">Dokumen</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Nama</string>
     <string name="fb_sort_date">Tanggal</string>
     <string name="fb_sort_size">Ukuran</string>

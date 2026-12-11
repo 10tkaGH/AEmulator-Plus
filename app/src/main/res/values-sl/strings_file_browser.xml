@@ -9,7 +9,7 @@
     <string name="fb_removable">Kartica SD / USB %1$d</string>
     <string name="fb_downloads">Prenosi</string>
     <string name="fb_documents">Dokumenti</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Ime</string>
     <string name="fb_sort_date">Datum</string>
     <string name="fb_sort_size">Velikost</string>

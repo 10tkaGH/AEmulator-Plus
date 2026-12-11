@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-11-09: one Keeper per VM process (Keeper1..3 for the extra slots), its own notification,
+/* Modified for AemuCold, 2026-11-09: one Keeper per VM process (Keeper1..3 for the extra slots), its own notification,
  * and a SHUTDOWN command that works without the machine's window. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 

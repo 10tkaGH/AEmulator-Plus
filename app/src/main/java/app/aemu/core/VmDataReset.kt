@@ -1,4 +1,4 @@
-/* Modified for AEmulator Sunset, 2026-10-02: permanent reset without backups.
+/* Modified for AemuCold, 2026-10-02: permanent reset without backups.
  * GPL-3.0; see LICENSE. */
 package app.aemu.core
 

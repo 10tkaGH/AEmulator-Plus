@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-15: property_service protocol of the pre-1.0 libcutils (JamVM / Dalvik selection).
+/* Added for AemuCold, 2026-11-15: property_service protocol of the pre-1.0 libcutils (JamVM / Dalvik selection).
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 

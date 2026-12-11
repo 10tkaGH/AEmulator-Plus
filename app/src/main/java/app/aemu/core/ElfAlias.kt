@@ -5,7 +5,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * Added for AEmulator Plus, 2026-10-30.
+ * Added for AemuCold, 2026-10-30.
  *
  * The guest's stand-in libraries (the AOSP audio policy among them) are built for a newer bionic than some firmware
  * ships. Android 4.1's libc has no `__strlen_chk` (FORTIFY_SOURCE helpers arrived with 4.2), so its linker refuses

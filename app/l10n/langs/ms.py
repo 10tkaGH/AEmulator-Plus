@@ -13,7 +13,7 @@ S = {
     "name": "Nama",
     "save": "Simpan",
     "storage_title": "Folder kongsi untuk sistem",
-    "storage_text": "Benarkan akses kepada semua fail: kad memori setiap sistem akan berada dalam folder AEmulator pada storan dalaman — mudah untuk APK, muzik dan foto.",
+    "storage_text": "Benarkan akses kepada semua fail: kad memori setiap sistem akan berada dalam folder AemuColdpada storan dalaman — mudah untuk APK, muzik dan foto.",
     "allow": "Benarkan",
     "empty_title": "Belum ada sistem",
     "empty_text": "Tambah perisian tegar ARM untuk Android 2.2–6.0: ZIP pemulihan, arkib Odin (.tar.md5), system.img atau imej kilang.",
@@ -90,5 +90,5 @@ S = {
     "as_orig_sub": "Pencipta emulator Desire HD dan One M7 yang menjadi asas projek ini",
     "as_github": "Kod sumber di GitHub",
     "as_version": "Versi %1$s",
-    "as_about": "AEmulator Plus menjalankan perisian tegar Android klasik pada telefon moden. Percuma dan sumber terbuka.",
+    "as_about": "AemuCold menjalankan perisian tegar Android klasik pada telefon moden. Percuma dan sumber terbuka.",
 }

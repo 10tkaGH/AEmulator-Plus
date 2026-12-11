@@ -3,7 +3,7 @@ package app.aemu.core
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-11-03). The engine's 32-bit audio HAL host finds the HAL implementation by its bare name.
+ * Added for AemuCold (2026-11-03). The engine's 32-bit audio HAL host finds the HAL implementation by its bare name.
  *
  * The host (engines/n64-<api>/arm32, native/halhost/aemu-hal-host.c) does what the AOSP service main() does, but it
  * dlopen()s the implementation libraries by BARE name:

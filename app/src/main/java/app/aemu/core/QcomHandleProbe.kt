@@ -5,7 +5,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * Added for AEmulator Plus (2026-11-08). Qualcomm's SurfaceFlinger on Android 8.1 (sdm710) looks into every layer's buffer
+ * Added for AemuCold (2026-11-08). Qualcomm's SurfaceFlinger on Android 8.1 (sdm710) looks into every layer's buffer
  * handle: the 64-bit word at handle+0x48 is a pointer to the buffer's metadata (private_handle_t::base_metadata), which it
  * dereferences at once. The engine's Qualcomm-layout gralloc wrapper of 7.x (libgralloc_qcom.so) keeps the buffer's height
  * there, so such a SurfaceFlinger dies with SIGSEGV at the address equal to the height (0x320 for 800 px).

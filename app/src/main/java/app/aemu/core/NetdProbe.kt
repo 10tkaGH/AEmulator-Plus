@@ -6,7 +6,7 @@ import android.os.SystemClock
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-11-17), race fix: "BOOT FAILURE starting Connectivity Service" / zygote exit 137.
+ * Added for AemuCold (2026-11-17), race fix: "BOOT FAILURE starting Connectivity Service" / zygote exit 137.
  *
  * dhdrun binds AND listens on the netd command socket before it execs netd, so the socket file (the only thing the boot
  * sequence used to wait for) exists, and accepts connections into its backlog, long before netd runs its own listener. system_server's

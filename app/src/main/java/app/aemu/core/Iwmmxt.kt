@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-11-25: static iWMMXt/iWMMXt2 -> ARMv7 NEON translator.
+/* Modified for AemuCold, 2026-11-25: static iWMMXt/iWMMXt2 -> ARMv7 NEON translator.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 

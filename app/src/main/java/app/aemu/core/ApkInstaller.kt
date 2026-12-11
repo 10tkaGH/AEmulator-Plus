@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-29: installs what the person picked on the phone into the running guest: a plain APK,
+/* AemuCold addition, 2026-11-29: installs what the person picked on the phone into the running guest: a plain APK,
  * an app bundle (XAPK, APKS, APKM) or an app from the phone's own list together with its splits.
  * GPL-3.0; see LICENSE and NOTICE.md.
  *

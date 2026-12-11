@@ -1,4 +1,4 @@
-/* AEmulator Plus: a fling that cannot run away, for the classic library list. */
+/* AemuCold: a fling that cannot run away, for the classic library list. */
 package app.aemu.ui
 
 import androidx.compose.foundation.gestures.FlingBehavior

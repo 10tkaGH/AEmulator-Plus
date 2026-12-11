@@ -19,7 +19,7 @@ import kotlin.concurrent.thread
  * ADB over the network for a running VM: `adb connect <phone-ip>:5555` from a PC on the same LAN.
  * The firmware's own adbd needs USB gadget nodes and root drops, so the host speaks the ADB wire protocol itself
  * and serves shell/exec (guest sh under qemu), sync (push/pull straight on the image's files), reboot, root, remount.
- * Modified for AEmulator Plus (2026-11-15): streams are served from the moment the guest's adbd has initialized (GuestVm.adbdUp), not only after the boot has finished.
+ * Modified for AemuCold (2026-11-15): streams are served from the moment the guest's adbd has initialized (GuestVm.adbdUp), not only after the boot has finished.
  * No shell_v2 / stat_v2 features are announced, so any adb client falls back to the legacy services
  * (install = push to /data/local/tmp + pm install).
  */
@@ -206,7 +206,7 @@ class AdbServer(private val vm: GuestVm) {
                 vm.onPower?.invoke(true, if (reason == "recovery") "recovery" else "")
             }
             service.startsWith("root:") -> s.out.write("adbd is already running as root\n".toByteArray())
-            service.startsWith("unroot:") -> s.out.write("adbd cannot run as non-root in AEmulator\n".toByteArray())
+            service.startsWith("unroot:") -> s.out.write("adbd cannot run as non-root in AemuCold\n".toByteArray())
             service.startsWith("remount:") -> s.out.write("remount succeeded\n".toByteArray())
             else -> vm.log("adb: unsupported service $service")
         }

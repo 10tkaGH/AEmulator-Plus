@@ -34,11 +34,11 @@ object DiagExport {
         return where
     }
 
-    /** Modified for AEmulator Plus: the file name the save picker suggests */
+    /** Modified for AemuCold: the file name the save picker suggests */
     fun suggestedName(vm: GuestVm): String =
         "aemu-logs-${vm.img.id.take(24)}-${java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US).format(java.util.Date())}.zip"
 
-    /** Modified for AEmulator Plus: the same zip written to a stream the caller opened (the save picker's file). Closes [out]. Throws. */
+    /** Modified for AemuCold: the same zip written to a stream the caller opened (the save picker's file). Closes [out]. Throws. */
     fun exportTo(ctx: Context, vm: GuestVm, out: OutputStream) = writeZip(ctx, vm, out)
 
     private fun writeZip(ctx: Context, vm: GuestVm, out: OutputStream) {
@@ -50,7 +50,7 @@ object DiagExport {
                 }
                 entry(zip, "diag.txt") { it.write(diag(ctx, vm).toByteArray()) }
                 entry(zip, "guest-data-perms.txt") { it.write(runCatching { dataPerms(vm.paths.root, vm.paths.owners) }.getOrElse { "[failed: $it]" }.toByteArray()) }
-                // Added for AEmulator Plus (2026-11-11): the whole guest tree as a recursive file list (no contents)
+                // Added for AemuCold (2026-11-11): the whole guest tree as a recursive file list (no contents)
                 entry(zip, "guest-file-list.txt") { o -> guestFileList(vm.paths.root, o) }
                 // VM settings > Record GL calls: what the GPU bridge was asked to draw last (see GlHost.trace)
                 GlHost.traceDump()?.takeIf { it.lines().size > 3 }?.let { t -> entry(zip, "gl-trace.txt") { o -> o.write(t.toByteArray()) } }
@@ -128,7 +128,7 @@ object DiagExport {
                 // aemu-xattr.log is the runner's debug trace (failing /proc/self path calls, "proc-trace nr=N path ret=-errno")
                 listOf("dev/aemu_crash.log", "dev/.aemu_crash.log", "dev/.aemu-trace.log", "dev/aemu-xattr.log", "dev/aemu-enobufs.log").forEach { rel ->
                     val f = File(vm.paths.root, rel)
-                    // Modified for AEmulator Plus (2026-11-11): the syscall trace goes in whole up to 50 MiB (addFile would cut out
+                    // Modified for AemuCold (2026-11-11): the syscall trace goes in whole up to 50 MiB (addFile would cut out
                     // the middle, which is where hyos_spawner's lines are); bigger than that it is cut like any big file
                     if (f.isFile && rel == "dev/.aemu-trace.log" && f.length() <= (50L shl 20))
                         entry(zip, "guest/$rel") { o -> RandomAccessFile(f, "r").use { r -> copyRange(r, 0, f.length(), o) } }
@@ -210,11 +210,11 @@ object DiagExport {
         File("/proc").listFiles()?.forEach { d ->
             val pid = d.name.toIntOrNull() ?: return@forEach
             val cmd = runCatching { String(File(d, "cmdline").readBytes(), Charsets.ISO_8859_1) }.getOrNull() ?: return@forEach
-            // Modified for AEmulator Plus (2026-11-07): the native arm64 engine's command line is "<libaemu64_N.so> <guest path> <argv...>"
+            // Modified for AemuCold (2026-11-07): the native arm64 engine's command line is "<libaemu64_N.so> <guest path> <argv...>"
             // and has no image root in it, so the marker never matched: "SIGQUIT sent to 0 processes", no stack dump of a
             // system_server that hangs (Android 12 / 13 stop right after StartFontManagerService) and no word about it anywhere.
             val native = vm.engine == Engine.N64 && cmd.contains("libaemu64_")
-            // Modified for AEmulator Plus (2026-11-10): the zygote renames a forked system_server's command line to just
+            // Modified for AemuCold (2026-11-10): the zygote renames a forked system_server's command line to just
             // "system_server" (no app_process path, no image root), so the filter below never matched it: the dump went to the
             // secondary zygote only and a system_server hung in StartFontManagerService left no stack at all. Match it by name.
             val systemServer = cmd.substringBefore('\u0000') == "system_server"
@@ -572,7 +572,7 @@ object DiagExport {
             appendLine("system/framework/$jar: " + (if (f.isFile) "${f.length()} bytes, classes.dex inside=$hasDex" else "missing"))
         }
         appendLine()
-        // Modified for AEmulator Plus (2026-11-06): a Dalvik app_process that dies in libdvm (SIGSEGV addr 0x2c) is a class that the
+        // Modified for AemuCold (2026-11-06): a Dalvik app_process that dies in libdvm (SIGSEGV addr 0x2c) is a class that the
         // runtime registers but no boot jar defines; the list the VM gets and the jars it could have got are what tells which.
         appendLine("-- boot class path (Dalvik) --")
         runCatching {

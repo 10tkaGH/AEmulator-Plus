@@ -9,7 +9,7 @@
     <string name="fb_removable">Kartë SD / USB %1$d</string>
     <string name="fb_downloads">Shkarkimet</string>
     <string name="fb_documents">Dokumentet</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Emri</string>
     <string name="fb_sort_date">Data</string>
     <string name="fb_sort_size">Madhësia</string>

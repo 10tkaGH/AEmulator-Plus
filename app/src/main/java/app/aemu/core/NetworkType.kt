@@ -1,4 +1,4 @@
-/* Modified for AEmulator Super Plus, 2026-10-23: CDMA radio technologies. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Modified for AemuCold, 2026-10-23: CDMA radio technologies. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import android.telephony.TelephonyManager

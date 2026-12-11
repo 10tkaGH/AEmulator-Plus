@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-15: built-in file browser for imports. GPL-3.0; see NOTICE.md. */
+/* AemuCold addition, 2026-11-15: built-in file browser for imports. GPL-3.0; see NOTICE.md. */
 package app.aemu.ui
 
 import android.Manifest
@@ -272,7 +272,7 @@ private const val SEARCH_LIMIT = 2000
 private class SearchResult(val entries: List<Entry>, val done: Boolean, val truncated: Boolean)
 
 /**
- * Added for AEmulator Plus: every file and folder under [root] whose name contains [needle]. Results are handed over in batches while
+ * Added for AemuCold: every file and folder under [root] whose name contains [needle]. Results are handed over in batches while
  * the walk goes on ([publish]: list so far, finished, cut off at [SEARCH_LIMIT]). Links to folders are not followed (no loops), hidden
  * names are skipped unless [showHidden], and an unreadable folder is passed over. Stops at once when the calling coroutine is cancelled.
  */
@@ -317,7 +317,7 @@ private fun startDir(ctx: Context): File? {
  * Full-screen file browser on plain file access. A tap on a file picks it at once. With [multiple], press and hold starts
  * a selection (also across folders): further taps tick files and the button at the bottom hands them over. Files are returned as file: URIs.
  * [onSystemPicker]: the way out to the system's document picker (cloud providers, and no-access situations).
- * [saveName] non-null: save mode (Modified for AEmulator Plus). Pick a folder, type or tap a file name and press Save; the one file
+ * [saveName] non-null: save mode (Modified for AemuCold). Pick a folder, type or tap a file name and press Save; the one file
  * returned is a file: URI of a file that does not exist yet or that the person agreed to replace.
  */
 @Composable
@@ -552,7 +552,7 @@ private fun FolderList(
     LaunchedEffect(dir, needle) { state.scrollToItem(0) }
     val date = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
 
-    // Modified for AEmulator Plus: a search looks through every folder below the open one, not just the open folder
+    // Modified for AemuCold: a search looks through every folder below the open one, not just the open folder
     if (needle.isNotEmpty()) {
         val found by produceState(SearchResult(emptyList(), false, false), dir, needle, showHidden) {
             value = SearchResult(emptyList(), false, false)
@@ -703,7 +703,7 @@ class SaveFilePicker internal constructor(private val open: (String) -> Unit) {
 }
 
 /**
- * Added for AEmulator Plus: the save counterpart of [rememberFilePicker]. The built-in browser (default) lets the person pick a
+ * Added for AemuCold: the save counterpart of [rememberFilePicker]. The built-in browser (default) lets the person pick a
  * folder and a file name; with the browser turned off in the app settings, or through its "System picker" button, the system's
  * create-document picker is used. [onResult] gets a URI to write to (file: from the browser, content: from the system), or null when
  * the picker was dismissed. [mime] is only for the system picker.

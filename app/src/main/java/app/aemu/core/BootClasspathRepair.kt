@@ -5,7 +5,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.zip.ZipFile
 
 /**
- * Modified for AEmulator Plus (2026-11-06): a Dalvik guest (2.x-4.4) whose BOOTCLASSPATH leaves out a jar that its own
+ * Modified for AemuCold (2026-11-06): a Dalvik guest (2.x-4.4) whose BOOTCLASSPATH leaves out a jar that its own
  * libandroid_runtime.so registers classes from died in every app_process (zygote, aemu-bt, aemu-sensorhub) with the same
  * SIGSEGV, addr 0x2c, in libdvm right after the boot jars were optimised: a register_android_*() function calls
  * GetStaticMethodID/GetMethodID/GetFieldID with the jclass that its FindClass() returned for a class that is not on the boot
@@ -59,7 +59,7 @@ object BootClasspathRepair {
         }
 
     /**
-     * Added for AEmulator Plus (2026-11-19). A firmware of Android 11 whose mainline modules (com.android.art, .i18n, ...) were
+     * Added for AemuCold (2026-11-19). A firmware of Android 11 whose mainline modules (com.android.art, .i18n, ...) were
      * updated to newer builds keeps the class path of its own init.environ.rc, and that names jars where the old modules had
      * them: ColorOS 11.3 lists /apex/com.android.art/javalib/core-icu4j.jar, but the newer ART module no longer carries it and
      * com.android.i18n does. The VM skips the missing entry ("Skipping non-existent dex file"), com.android.icu.text.* is on no

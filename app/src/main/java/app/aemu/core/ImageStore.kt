@@ -18,7 +18,7 @@ class VmPaths(val ctx: Context, val id: String) {
     val propsTemplate: File get() = File(dir, "props.base")
     val fb: File get() = File(root, "dev/graphics/fb0")
     val binderSock: File get() = File(bin, "binder.sock")
-    // Added for AEmulator Plus (2026-11-28): the emulated TUN hub (native/tund). A per-VM setting (VmSettings.vpn, on by default);
+    // Added for AemuCold (2026-11-28): the emulated TUN hub (native/tund). A per-VM setting (VmSettings.vpn, on by default);
     // while a VPN app's tunnel is up it changes how every guest connection leaves (docs/emulated-vpn.md).
     val tundSock: File get() = File(bin, "tund.sock")
     val tundBin: File get() = nativeBin("libtund64.so")
@@ -67,7 +67,7 @@ class VmPaths(val ctx: Context, val id: String) {
 }
 
 object ImageStore {
-    // Modified for AEmulator Plus (2026-11-04): the canonical path. ctx.filesDir is /data/user/0/<pkg>/files, but the kernel
+    // Modified for AemuCold (2026-11-04): the canonical path. ctx.filesDir is /data/user/0/<pkg>/files, but the kernel
     // reports an open descriptor's target (readlink /proc/self/fd/N) as the real /data/data/<pkg>/files/... path. The guest
     // runner (run64) shows the guest only descriptors whose target is under AEMU64_ROOT and turns every other one into
     // /dev/null, so with the symlinked root every library the linker had opened looked like /dev/null: "library

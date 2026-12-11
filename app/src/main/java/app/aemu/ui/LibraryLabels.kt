@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-04. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold addition, 2026-10-04. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 /** Compact card label only; persisted ROM identity stays unchanged. */

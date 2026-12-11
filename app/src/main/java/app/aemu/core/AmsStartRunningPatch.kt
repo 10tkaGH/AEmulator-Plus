@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus (2026-11-17): pre-1.0 "m3" builds (m3-rc20 / m3-rc22 / m3-rc37), GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold (2026-11-17): pre-1.0 "m3" builds (m3-rc20 / m3-rc22 / m3-rc37), GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.io.File

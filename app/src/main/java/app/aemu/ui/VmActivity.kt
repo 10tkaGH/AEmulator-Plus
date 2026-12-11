@@ -1,11 +1,11 @@
-/* Modified for AEmulator Plus, 2026-11-25: Xperia Play slider button and gamepad window.
- * Modified for AEmulator Plus, 2026-11-09: two machines on one tab (split screen).
- * Modified for AEmulator Plus, 2026-11-09: several machines at once (one process slot each), one window with a tab bar.
- * Modified for AEmulator Sunset through 2026-10-03: natural-edge controls, cutout and
+/* Modified for AemuCold, 2026-11-25: Xperia Play slider button and gamepad window.
+ * Modified for AemuCold, 2026-11-09: two machines on one tab (split screen).
+ * Modified for AemuCold, 2026-11-09: several machines at once (one process slot each), one window with a tab bar.
+ * Modified for AemuCold through 2026-10-03: natural-edge controls, cutout and
  * compatibility and camera integration.
- * Modified for AEmulator Plus, 2026-10-12: VM screen themes, device skins (merged from Super Plus).
- * Modified for AEmulator Plus, 2026-11-24: system updates the guest asks its recovery to install are applied by the app (OtaRecovery).
- * Modified for AEmulator Plus, 2026-10-25: emulated wireless emergency alerts. GPL-3.0; see LICENSE and NOTICE.md. */
+ * Modified for AemuCold, 2026-10-12: VM screen themes, device skins (merged from Super Plus).
+ * Modified for AemuCold, 2026-11-24: system updates the guest asks its recovery to install are applied by the app (OtaRecovery).
+ * Modified for AemuCold, 2026-10-25: emulated wireless emergency alerts. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import app.aemu.R
@@ -287,7 +287,7 @@ open class VmActivity : ComponentActivity() {
     private var vmRoot: FrameLayout? = null
     /** the tab bar above the guest (the same bar is in the library and in every machine's window) */
     private var tabStripView: ComposeView? = null
-    /** Added for AEmulator Plus, 2026-11-12: the tab bar is folded away (full screen, the guest goes up under the camera cut-out) */
+    /** Added for AemuCold, 2026-11-12: the tab bar is folded away (full screen, the guest goes up under the camera cut-out) */
     private var tabBarHidden by mutableStateOf(false)
     /** true in the translucent windows (VmOverlayActivity*): the machine on top in a tab of two */
     protected open val overlayVariant: Boolean get() = false
@@ -424,7 +424,7 @@ open class VmActivity : ComponentActivity() {
         vmRoot = root
         box = FrameLayout(this)
         surfaceView = SurfaceView(this)
-        // Added for AEmulator Plus (2026-11-20): the phone's display is asked to run at the rate the guest ticks at (a guest at 90 Hz on a
+        // Added for AemuCold (2026-11-20): the phone's display is asked to run at the rate the guest ticks at (a guest at 90 Hz on a
         // phone that idles at 60), for the window and, from Android 11, for the guest's own surface.
         val refreshTick = app.aemu.core.RefreshRate.resolve(s.fbHz, app.aemu.core.RefreshRate.hostHz(this), s.gpu).tick
         val hostDisplay = windowManager.defaultDisplay
@@ -1116,7 +1116,7 @@ open class VmActivity : ComponentActivity() {
         }
     }
 
-    /** Modified for AEmulator Plus: the same zip as [saveLogs], written to the file the save picker returned. */
+    /** Modified for AemuCold: the same zip as [saveLogs], written to the file the save picker returned. */
     private fun saveLogsTo(uri: android.net.Uri) {
         toast(getString(R.string.m_save_logs_start))
         thread {
@@ -1392,7 +1392,7 @@ open class VmActivity : ComponentActivity() {
     }
 
     // APK, XAPK, APKS or APKM picked on the host: staged in the shared card folder, then installed by the guest's package
-    // manager (Modified for AEmulator Plus: bundles and split APKs, see ApkInstaller; the file comes from the built-in file
+    // manager (Modified for AemuCold: bundles and split APKs, see ApkInstaller; the file comes from the built-in file
     // browser, see rememberFilePicker in the overlay)
     private fun installApk(uri: android.net.Uri) {
         toast(getString(R.string.m_install_apk_start))
@@ -1854,7 +1854,7 @@ open class VmActivity : ComponentActivity() {
                     }
                     guest.passthrough = !want; guest.poke()
                 }
-                // Added for AEmulator Plus (2026-11-19): the screen starts out transparent for the in-app GPU bridge, but with a spoofed
+                // Added for AemuCold (2026-11-19): the screen starts out transparent for the in-app GPU bridge, but with a spoofed
                 // GPU (and on Mali) glUp runs the standalone glserverd, which writes fb0 and never draws into the SurfaceView: the
                 // screen stayed empty. Follow whether the in-app bridge is really running; otherwise show fb0 like the software path.
                 if (guest.bridgeMode && !onFb) {
@@ -2508,7 +2508,7 @@ open class VmActivity : ComponentActivity() {
     @Composable
     private fun LogPanel(onClose: () -> Unit) {
         var guestTab by remember { mutableStateOf(false) }
-        // Modified for AEmulator Plus: the save button writes the full DiagExport zip to a place the person picks in the built-in browser
+        // Modified for AemuCold: the save button writes the full DiagExport zip to a place the person picks in the built-in browser
         val saveZip = rememberSaveFilePicker("application/zip") { uri -> if (uri != null) saveLogsTo(uri) }
         val guestLines = remember { mutableStateListOf<String>() }
         LaunchedEffect(guestTab) {

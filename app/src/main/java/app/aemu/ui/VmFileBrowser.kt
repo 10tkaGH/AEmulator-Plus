@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-27: import host files into a VM. */
+/* AemuCold addition, 2026-11-27: import host files into a VM. */
 package app.aemu.ui
 
 import android.text.format.Formatter

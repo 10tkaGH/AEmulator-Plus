@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-15: Microsoft LZX decompression (CAB folders of Windows servicing packages). GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-15: Microsoft LZX decompression (CAB folders of Windows servicing packages). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer.tools;
 
 import java.io.IOException;

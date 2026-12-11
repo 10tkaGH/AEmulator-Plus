@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-14: guest ABI lists on the native arm64 engine. GPL-3.0; see NOTICE.md. */
+/* AemuCold addition, 2026-11-14: guest ABI lists on the native arm64 engine. GPL-3.0; see NOTICE.md. */
 package app.aemu.core
 
 /**

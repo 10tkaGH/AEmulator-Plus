@@ -1,5 +1,5 @@
 /*
- * Modified for AEmulator Plus, 2026-10-27: new file. SquashFS 3.1 reader (the Logitech Revue / Google TV 1.x boot.img).
+ * Modified for AemuCold, 2026-10-27: new file. SquashFS 3.1 reader (the Logitech Revue / Google TV 1.x boot.img).
  */
 package app.aemu.importer.tools;
 

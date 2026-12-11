@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-11-06: encrypted (RC4 + CAB) LG KDZ and legacy MSTXMETX DZ. */
+/* Modified for AemuCold, 2026-11-06: encrypted (RC4 + CAB) LG KDZ and legacy MSTXMETX DZ. */
 package app.aemu.importer.tools;
 
 import app.aemu.importer.tools.FirmwareToolset.Artifact;

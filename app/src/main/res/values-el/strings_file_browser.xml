@@ -9,7 +9,7 @@
     <string name="fb_removable">Κάρτα SD / USB %1$d</string>
     <string name="fb_downloads">Λήψεις</string>
     <string name="fb_documents">Έγγραφα</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Όνομα</string>
     <string name="fb_sort_date">Ημερομηνία</string>
     <string name="fb_sort_size">Μέγεθος</string>

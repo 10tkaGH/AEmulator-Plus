@@ -9,7 +9,7 @@
     <string name="fb_documents">Documents</string>
     <string name="fb_downloads">Téléchargements</string>
     <string name="fb_empty">Rien ici</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_hidden">Masqués</string>
     <string name="fb_import">Importer</string>
     <string name="fb_internal">Stockage interne</string>

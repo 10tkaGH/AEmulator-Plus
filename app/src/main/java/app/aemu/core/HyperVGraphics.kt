@@ -3,7 +3,7 @@ package app.aemu.core
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-11-30). Windows 10 Mobile "Project A" (ArcadiaArm / AoW, Android 4.4.4): its graphics stack is not
+ * Added for AemuCold (2026-11-30). Windows 10 Mobile "Project A" (ArcadiaArm / AoW, Android 4.4.4): its graphics stack is not
  * replaced by the engine's open bridge but kept: libEGL_hyperv.so, libGLESv1_CM_hyperv.so, libGLESv2_hyperv.so, gralloc.hyperv.so and
  * hwcomposer.hyperv.so all talk to libOpenglSystemCommonHyperv.so (HostConnection), whose "GLRender" channel the guest shim answers
  * (native/guestshim/adss_gl*.h, docs/project-a-gpu.md) and forwards to the same host renderer as the open bridge (/dev/socket/aemu_gl).

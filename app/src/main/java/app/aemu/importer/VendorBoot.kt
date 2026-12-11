@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-04: vendor_boot (header v3/v4) of Android 11+ GKI / Cuttlefish-style images. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-04: vendor_boot (header v3/v4) of Android 11+ GKI / Cuttlefish-style images. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer
 
 import java.nio.ByteBuffer

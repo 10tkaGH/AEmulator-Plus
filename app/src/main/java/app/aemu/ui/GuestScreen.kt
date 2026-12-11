@@ -33,7 +33,7 @@ class GuestScreen(ctx: Context, val w: Int, val h: Int) : View(ctx) {
     var hostRefreshRate: (() -> Float)? = null
     @Volatile var passthrough = false
         set(v) { field = v; postInvalidate() }
-    /** Added for AEmulator Plus (2026-11-19): the screen was set up for the in-app GPU bridge (KK engine, API < 21). The bridge is only
+    /** Added for AemuCold (2026-11-19): the screen was set up for the in-app GPU bridge (KK engine, API < 21). The bridge is only
      *  really there when GuestVm.glUp started it; when the standalone glserverd serves the guest instead (a VM that reports a GPU,
      *  Mali) nothing draws into the SurfaceView, so this view has to show fb0 itself (see VmActivity, the passthrough sync). */
     @Volatile var bridgeMode = false

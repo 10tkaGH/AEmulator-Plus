@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-02. Modified for AEmulator Plus, 2026-11-09: one lease per VM slot. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold addition, 2026-10-02. Modified for AemuCold, 2026-11-09: one lease per VM slot. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.io.File

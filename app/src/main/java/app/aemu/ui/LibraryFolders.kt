@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-01: folders in the library. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-01: folders in the library. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import androidx.compose.animation.core.animateFloatAsState

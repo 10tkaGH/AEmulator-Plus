@@ -4,7 +4,7 @@ import android.content.Context
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-12-01): the Vulkan bridge (native/vkbridge) for 64-bit guests of Android 7.0+ on the 64-bit engine; since 2026-12-03 also for the
+ * Added for AemuCold (2026-12-01): the Vulkan bridge (native/vkbridge) for 64-bit guests of Android 7.0+ on the 64-bit engine; since 2026-12-03 also for the
  * 32-bit side of a guest (arm32 for ARM firmware, x86 for x86 and x86-64 firmware), from Android 8.0 only (see [MIN_API_32]):
  * a Vulkan 1.0 driver in the guest (vulkan.default.so, found by the loader's hw_get_module("vulkan")) that sends every call over
  * /dev/socket/aemu_vk to [VkHost], which plays them on the phone's own Vulkan.

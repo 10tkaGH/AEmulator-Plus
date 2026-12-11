@@ -1,4 +1,4 @@
-/* AEmulator Plus, 2026-11-24: system updates the guest downloaded and asked its recovery to install. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-11-24: system updates the guest downloaded and asked its recovery to install. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.io.File

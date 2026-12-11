@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-15: the HTTP debugger. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-15: the HTTP debugger. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.netdebug
 
 import java.io.ByteArrayOutputStream

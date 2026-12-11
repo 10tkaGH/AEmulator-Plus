@@ -1,7 +1,7 @@
 package app.aemu.core
 
 /**
- * Added for AEmulator Plus (2026-11-09). How eagerly the host-side low memory killer ([GuestLmk]) stops cached guest
+ * Added for AemuCold (2026-11-09). How eagerly the host-side low memory killer ([GuestLmk]) stops cached guest
  * processes. It is independent of the "Low memory mode" switch (`ro.config.low_ram`), which stays as it was: that switch
  * only moves the thresholds below to their low-RAM column.
  *

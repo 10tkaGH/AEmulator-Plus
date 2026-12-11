@@ -1,4 +1,4 @@
-/* Modified for AEmulator Super Plus, 2026-10-11: Sony ELF boot images. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Modified for AemuCold, 2026-10-11: Sony ELF boot images. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer
 
 import app.aemu.core.LegacyFirmware

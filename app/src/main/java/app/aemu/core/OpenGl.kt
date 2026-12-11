@@ -4,7 +4,7 @@ import android.content.Context
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-11-25): the open GPU bridge (native/glbridge: libGLES_aemu.so in the guest, GlHost in the app) for ARM
+ * Added for AemuCold (2026-11-25): the open GPU bridge (native/glbridge: libGLES_aemu.so in the guest, GlHost in the app) for ARM
  * firmware on the 32-bit engines, instead of the engine's closed pair (libGLES.so / libGLES_dhd.so in the guest, libglserverd_* on the host).
  *
  * Why the closed pair goes: its drawing was never correct for hwui (artifacts, so hwui had to stay off), and its fb0 page flipping hangs

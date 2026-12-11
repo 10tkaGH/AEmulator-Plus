@@ -5,7 +5,7 @@ package app.aemu.core
  * the socket, one connection per drawing thread, and its commands are played in real GLES 3 contexts here.
  */
 object GlHost {
-    /** Added for AEmulator Plus (2026-11-19): why libaemugl.so did not load (blank when it did); the log used to say only "does not load" */
+    /** Added for AemuCold (2026-11-19): why libaemugl.so did not load (blank when it did); the log used to say only "does not load" */
     @Volatile var loadError: String = ""
         private set
     private val ok: Boolean = try { System.loadLibrary("aemugl"); true } catch (t: Throwable) { loadError = t.toString(); false }
@@ -14,7 +14,7 @@ object GlHost {
     val loaded: Boolean get() = ok
 
     /**
-     * Added for AEmulator Plus (2026-11-19). The GL_VENDOR / GL_RENDERER strings the guest's glGetString answers while the
+     * Added for AemuCold (2026-11-19). The GL_VENDOR / GL_RENDERER strings the guest's glGetString answers while the
      * phone's GPU renders (see [SocProfiles]); blank = the phone's real ones. Call before [start]. Returns false when
      * libaemugl.so predates this call (the guest then sees the real strings).
      */

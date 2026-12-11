@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-02. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold addition, 2026-10-02. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 /** UI-thread key ownership: a cancelled/disposed/backgrounded button cannot stay held. */

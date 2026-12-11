@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-19: GPU spoofing on the qemu engines. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-19: GPU spoofing on the qemu engines. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.io.File

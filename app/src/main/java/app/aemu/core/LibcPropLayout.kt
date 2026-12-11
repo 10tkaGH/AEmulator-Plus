@@ -13,7 +13,7 @@ import java.nio.ByteOrder
  * layout makes that libc read the next record's name as a length byte ("ro.k" = 0x6b = 107 bytes), property_get()
  * overflows its 92-byte buffer and the stack protector aborts zygote in set_process_name.
  *
- * Added for AEmulator Plus (2026-11-20). The layout is read from the code, not guessed from the Android version:
+ * Added for AemuCold (2026-11-20). The layout is read from the code, not guessed from the Android version:
  * [serialOffset] finds __system_property_read_compat (the .symtab symbol, or, when the library is stripped, the
  * callee of __system_property_read) and looks for the two displacements it must contain, "mov r,[r+S]" for the
  * serial and "add/lea r,S+4" for the start of the value. x86-32 only; null for anything it cannot confirm, and the

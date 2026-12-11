@@ -9,7 +9,7 @@
     <string name="fb_removable">SD kart / USB %1$d</string>
     <string name="fb_downloads">İndirilenler</string>
     <string name="fb_documents">Belgeler</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Ad</string>
     <string name="fb_sort_date">Tarih</string>
     <string name="fb_sort_size">Boyut</string>

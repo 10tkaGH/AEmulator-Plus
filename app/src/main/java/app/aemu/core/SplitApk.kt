@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-29: split-APK support. Reads the manifest of each APK of an app bundle (XAPK, APKS,
+/* AemuCold addition, 2026-11-29: split-APK support. Reads the manifest of each APK of an app bundle (XAPK, APKS,
  * APKM, or the splits of an app installed on the phone) and picks the splits that fit the guest.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core

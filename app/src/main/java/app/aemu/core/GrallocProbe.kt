@@ -93,7 +93,7 @@ object GrallocProbe {
         val start = openFunctionOffset(elf) ?: return null
         // str r0,[r4,#0x40]; mov r0,r5; add r3,pc; str r1,[r4,#0x44]; str r3,[r4,#0x3c]; str r4,[r6]; pop {r3-r7,pc}; nop
         val want = intArrayOf(0x6420, 0x4628, 0x447b, 0x6461, 0x63e3, 0x6034, 0xbdf8, 0xbf00)
-        // Fixed for AEmulator Plus (2026-11-05): libui builds that free through +0x48 (Samsung KitKat, SM-G900A) also call
+        // Fixed for AemuCold (2026-11-05): libui builds that free through +0x48 (Samsung KitKat, SM-G900A) also call
         // `alloc` through +0x44 (`ldr r6,[r0,#0x44]; mov r1..r3; blx r6`), the slot vacated by moving `free`, so the first
         // GraphicBuffer allocation called NULL (SurfaceFlinger SIGSEGV pc=0, lr libui+0x63a7, then a black screen forever).
         // The device now carries alloc at +0x40 AND +0x44 and free at +0x48: both layouts work. The stores need one more
@@ -122,7 +122,7 @@ object GrallocProbe {
     }
 
     /**
-     * Added for AEmulator Plus (2026-11-01): the alloc_device_t slot this firmware's libui frees buffers through, read from
+     * Added for AemuCold (2026-11-01): the alloc_device_t slot this firmware's libui frees buffers through, read from
      * its code: 0x44 (AOSP) or 0x48 (Sony 4.2.x), or null when it cannot be told. The call is `ldr r3,[rN,#slot]; blx r3`
      * (Thumb, 0x4798), which is how GraphicBufferAllocator::free and ::alloc dispatch (alloc is +0x40, so it does not mix
      * the two up). A firmware whose libui uses 0x44 must keep the engine gralloc as it is: the device size alone (a
@@ -148,7 +148,7 @@ object GrallocProbe {
     }
 
     /**
-     * Added for AEmulator Plus (2026-11-26): does this libui take the length of its framebuffer FIFO from the gralloc's fb0 device
+     * Added for AemuCold (2026-11-26): does this libui take the length of its framebuffer FIFO from the gralloc's fb0 device
      * (framebuffer_device_t.numFramebuffers, +0x68)? HTC's Gingerbread libui does and logs it, "FramebufferNativeWindow: mNumBuffers = %d";
      * AOSP's 2.3 libui has a constant there and no such message. The vendor's own gralloc fills the field in, the engine's (AOSP layout)
      * does not, and a window of 0 buffers never shows anything (every eglSwapBuffers fails with EGL_BAD_SURFACE, fb0 stays zero).
@@ -159,7 +159,7 @@ object GrallocProbe {
     val FB_COUNT_API = 8..13
 
     /**
-     * Added for AEmulator Plus (2026-11-28): Samsung TouchWiz Gingerbread (GT-S5830, 2.3.3) shows the same black screen as HTC's, but its libui
+     * Added for AemuCold (2026-11-28): Samsung TouchWiz Gingerbread (GT-S5830, 2.3.3) shows the same black screen as HTC's, but its libui
      * has no "mNumBuffers = " string to find: FramebufferNativeWindow's constructor still does `mNumBuffers = fbDev->reserved[0]`
      * (framebuffer_device_t +0x68, `ldr r3,[r1,#0x68]` at 0x1b004 in that libui) and creates that many buffers. The vendor gralloc
      * (gralloc.msm7k.so, parked) stores its numBuffers there in fb_device_open; the generic gralloc.default.so does not, so the window has 0 buffers.
@@ -206,7 +206,7 @@ object GrallocProbe {
     }
 
     /**
-     * Added for AEmulator Plus (2026-11-24). Does this firmware gralloc deadlock when fb0 offers a single page (the qemu fb0 always
+     * Added for AemuCold (2026-11-24). Does this firmware gralloc deadlock when fb0 offers a single page (the qemu fb0 always
      * does)? Stock AOSP gralloc (Eclair, Froyo, Gingerbread and the vendor trees derived from them) answers a single-page fb0 from
      * `gralloc_alloc_framebuffer_locked` with `gralloc_alloc_buffer(usage | GRALLOC_USAGE_HW_2D)`. HW_2D makes that call take the pmem
      * path, `init_pmem_area()` locks the module mutex, and the caller already holds it (the mutex is not recursive): SurfaceFlinger

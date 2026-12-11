@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition: block OTA support. GPL-3.0; see LICENSE. */
+/* AemuCold addition: block OTA support. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import app.aemu.R

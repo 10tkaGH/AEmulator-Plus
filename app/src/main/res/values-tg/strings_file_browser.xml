@@ -9,7 +9,7 @@
     <string name="fb_removable">Корти SD / USB %1$d</string>
     <string name="fb_downloads">Боргириҳо</string>
     <string name="fb_documents">Ҳуҷҷатҳо</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Ном</string>
     <string name="fb_sort_date">Сана</string>
     <string name="fb_sort_size">Андоза</string>

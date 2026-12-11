@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-09: the tab bar of the one-window multi-VM interface; a tab may hold two machines. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-09: the tab bar of the one-window multi-VM interface; a tab may hold two machines. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import android.app.Activity

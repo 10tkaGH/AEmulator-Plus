@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-27: install the APK of an app already installed on the phone into a VM.
+/* AemuCold addition, 2026-11-27: install the APK of an app already installed on the phone into a VM.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 

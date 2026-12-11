@@ -18,7 +18,7 @@ import java.util.concurrent.LinkedBlockingQueue
  * Frames come from [frame] as ARGB pixels of the guest's resolution ([srcW]x[srcH]), [FPS] times a second, and are drawn onto the
  * encoder's input surface; the encoder's output goes straight into the file.
  *
- * Sound (Added for AEmulator Plus, 2026-12-02): the PCM the guest's audio HAL writes (16 bit stereo, [AudioOut.rate]) is taken from
+ * Sound (Added for AemuCold, 2026-12-02): the PCM the guest's audio HAL writes (16 bit stereo, [AudioOut.rate]) is taken from
  * [AudioOut.audioCaptureHook] and encoded to AAC. Both tracks are stamped on one clock, System.nanoTime() (the same clock the
  * video encoder's surface uses for its frame times) relative to the moment of start(), so they cannot drift apart:
  *  - an audio chunk is stamped by its arrival time minus its own length, never by counting samples alone;

@@ -13,7 +13,7 @@ S = {
     "name": "Pangalan",
     "save": "I-save",
     "storage_title": "Nakabahaging folder para sa mga system",
-    "storage_text": "Payagan ang access sa lahat ng file: pagkatapos, ang memory card ng bawat system ay nasa folder na AEmulator ng internal storage — madaling gamitin para sa mga APK, musika at larawan.",
+    "storage_text": "Payagan ang access sa lahat ng file: pagkatapos, ang memory card ng bawat system ay nasa folder na AemuColdng internal storage — madaling gamitin para sa mga APK, musika at larawan.",
     "allow": "Payagan",
     "empty_title": "Wala pang mga system",
     "empty_text": "Magdagdag ng ARM firmware para sa Android 2.2–6.0: isang recovery ZIP, isang Odin archive (.tar.md5), system.img o factory image.",
@@ -90,5 +90,5 @@ S = {
     "as_orig_sub": "Gumawa ng mga emulator ng Desire HD at One M7 na pinagmulan ng proyektong ito",
     "as_github": "Source code sa GitHub",
     "as_version": "Bersyon %1$s",
-    "as_about": "Pinapatakbo ng AEmulator Plus ang mga klasikong Android firmware sa mga modernong telepono. Libre at open source.",
+    "as_about": "Pinapatakbo ng AemuCold ang mga klasikong Android firmware sa mga modernong telepono. Libre at open source.",
 }

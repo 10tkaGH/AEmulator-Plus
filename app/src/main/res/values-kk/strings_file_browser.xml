@@ -9,7 +9,7 @@
     <string name="fb_removable">SD картасы / USB %1$d</string>
     <string name="fb_downloads">Жүктеулер</string>
     <string name="fb_documents">Құжаттар</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Атауы</string>
     <string name="fb_sort_date">Күні</string>
     <string name="fb_sort_size">Өлшемі</string>

@@ -4,7 +4,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * Added for AEmulator Plus (2026-11-12): firmware whose `android_native_base_t` is one word longer than AOSP's.
+ * Added for AemuCold (2026-11-12): firmware whose `android_native_base_t` is one word longer than AOSP's.
  *
  * Measured on the Sprd GT-N9300 image (Spreadtrum MocorDroid, libui.so of 208088 bytes): the constructors of
  * FramebufferNativeWindow and of its NativeBuffer write an extra word at +0x20, right after incRef/decRef, so every window and

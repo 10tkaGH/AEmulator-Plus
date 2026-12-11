@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-11-25: Xperia Play input method (slider switch and gamepad keys). */
+/* Modified for AemuCold, 2026-11-25: Xperia Play input method (slider switch and gamepad keys). */
 package app.aemu.core
 
 import java.nio.ByteBuffer
@@ -134,7 +134,7 @@ object XperiaPlayPad {
 
     /** Lines for the emulated key layout (dhd-touch.kl): the scan codes the keys above need and the stock layout does not give a label. */
     fun keyLayout(): String = buildString {
-        append("# AEmulator: Xperia Play gamepad (input method \"Xperia Play\")\n")
+        append("# AemuCold: Xperia Play gamepad (input method \"Xperia Play\")\n")
         append("key $BTN_X BUTTON_X\nkey $BTN_Y BUTTON_Y\nkey $BTN_TL BUTTON_L1\nkey $BTN_TR BUTTON_R1\n")
         append("key $BTN_SELECT BUTTON_SELECT\nkey $BTN_START BUTTON_START\nkey $BTN_MODE BUTTON_MODE\n")
     }

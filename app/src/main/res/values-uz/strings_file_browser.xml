@@ -9,7 +9,7 @@
     <string name="fb_removable">SD karta / USB %1$d</string>
     <string name="fb_downloads">Yuklamalar</string>
     <string name="fb_documents">Hujjatlar</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Nomi</string>
     <string name="fb_sort_date">Sana</string>
     <string name="fb_sort_size">Hajmi</string>

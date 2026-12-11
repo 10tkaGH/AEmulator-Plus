@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-15: one "Import partition" for the VM settings (replaces the separate boot and OEM imports). GPL-3.0; see NOTICE.md. */
+/* AemuCold addition, 2026-11-15: one "Import partition" for the VM settings (replaces the separate boot and OEM imports). GPL-3.0; see NOTICE.md. */
 package app.aemu.core
 
 import android.content.Context

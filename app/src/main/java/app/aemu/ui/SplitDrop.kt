@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-09: dragging a tab onto the screen to put two machines on one tab. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-09: dragging a tab onto the screen to put two machines on one tab. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import android.content.ClipData

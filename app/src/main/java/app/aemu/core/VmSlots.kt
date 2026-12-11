@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-09: several VMs at once, one process per VM slot. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-09: several VMs at once, one process per VM slot. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import android.app.Activity

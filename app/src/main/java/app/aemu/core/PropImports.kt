@@ -1,4 +1,4 @@
-/* AEmulator Plus addition: `import` lines of build.prop files. GPL-3.0; see LICENSE. */
+/* AemuCold addition: `import` lines of build.prop files. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import java.io.File
@@ -22,7 +22,7 @@ object PropImports {
     class Inferred(val props: LinkedHashMap<String, String>, val notes: List<String>)
 
     /**
-     * Added for AEmulator Plus (2026-11-23): a Xiaomi image imports `build_${ro.boot.product.hardware.sku}.prop` and its overlays /
+     * Added for AemuCold (2026-11-23): a Xiaomi image imports `build_${ro.boot.product.hardware.sku}.prop` and its overlays /
      * preinstalled apps look at `ro.boot.hwc`; on the phone the boot loader supplies both, here nothing did, so the model, brand,
      * market name and `ro.miui.product.home` (Poco launcher) never reached the guest. When a `${ro.boot.*}` import has no value and
      * the tree holds files that fit its pattern, take the first one (all candidates are logged; the VM settings can choose another).

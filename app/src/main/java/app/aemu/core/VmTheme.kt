@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-12: VM screen themes; 2026-10-13: device skins (merged from Super Plus); 2026-11-02: three theme lists, bundled skin pack. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-12: VM screen themes; 2026-10-13: device skins (merged from Super Plus); 2026-11-02: three theme lists, bundled skin pack. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import app.aemu.R

@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-13: device skins for VM screen themes. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-13: device skins for VM screen themes. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import org.json.JSONArray

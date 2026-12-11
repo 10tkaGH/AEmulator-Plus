@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-15: the HTTP debugger. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-15: the HTTP debugger. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.netdebug
 
 import java.io.ByteArrayInputStream
@@ -85,7 +85,7 @@ class CertAuthority private constructor(
     }
 
     companion object {
-        const val CA_COMMON_NAME = "AEmulator HTTP Debugger CA"
+        const val CA_COMMON_NAME = "AemuCold HTTP Debugger CA"
 
         private const val DAY_MS = 24L * 60 * 60 * 1000
         private const val RENEW_AFTER_MS = 300 * DAY_MS
@@ -122,7 +122,7 @@ class CertAuthority private constructor(
             val gen = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }
             val caPair = gen.generateKeyPair()
             val leafPair = gen.generateKeyPair()
-            val name = Der.name(CA_COMMON_NAME, "AEmulator Plus")
+            val name = Der.name(CA_COMMON_NAME, "AemuCold")
             val spki = caPair.public.encoded
             val exts = Der.seq(
                 Der.ext("2.5.29.19", true, Der.seq(Der.bool(true))),                      // basicConstraints: CA

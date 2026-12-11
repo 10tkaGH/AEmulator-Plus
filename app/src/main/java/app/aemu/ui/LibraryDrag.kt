@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-01: press-and-hold drag to rearrange the library. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-01: press-and-hold drag to rearrange the library. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import androidx.compose.foundation.gestures.awaitEachGesture

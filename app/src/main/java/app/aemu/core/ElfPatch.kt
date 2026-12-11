@@ -280,7 +280,7 @@ object ElfPatch {
     }
 
     /**
-     * Added for AEmulator Plus (2026-11-18). [redirectNeeded] for a 64-bit little-endian ELF file (AArch64 or x86-64): rewrites
+     * Added for AemuCold (2026-11-18). [redirectNeeded] for a 64-bit little-endian ELF file (AArch64 or x86-64): rewrites
      * every DT_NEEDED entry named [from] to [to] in place ([to] must not be longer than [from]; the string is overwritten and
      * NUL-terminated, the bytes after it are left alone in case another string shares the tail). Returns the number of entries
      * changed.
@@ -658,7 +658,7 @@ object ElfPatch {
     }
 
     /**
-     * Modified for AEmulator Plus, 2026-11-12. An earlier build made 4.2 SurfaceFlinger's fake vsync thread run by turning
+     * Modified for AemuCold, 2026-11-12. An earlier build made 4.2 SurfaceFlinger's fake vsync thread run by turning
      * the "is this display allocated?" branch at the top of HWComposer::eventControl() into a nop
      * (`lsrs.w r2, r0, r1 ; tst r2, r3 ; beq return` -> `... ; nop`). That was a workaround for the missing hwcomposer
      * module; the engine now installs one (native/hwc1fb) and SurfaceFlinger's stock code runs unmodified. This undoes the
@@ -742,7 +742,7 @@ object ElfPatch {
     }
 
     /**
-     * Added for AEmulator Plus, 2026-11-20. Android 1.x..4.x libbinder (inside libutils.so before Android 2.0/2.2) asks the driver for BC_ATTEMPT_ACQUIRE whenever a
+     * Added for AemuCold, 2026-11-20. Android 1.x..4.x libbinder (inside libutils.so before Android 2.0/2.2) asks the driver for BC_ATTEMPT_ACQUIRE whenever a
      * weak reference to a REMOTE object is promoted (IPCThreadState::attemptIncStrongHandle, from BpBinder::onIncStrongAttempted),
      * and then waits for BR_ACQUIRE_RESULT. A kernel driver never supported the command (\"BC_ATTEMPT_ACQUIRE not supported\",
      * the ioctl fails with EINVAL) and AOSP later compiled the call out (HAS_BC_ATTEMPT_ACQUIRE 0, INVALID_OPERATION). The
@@ -774,7 +774,7 @@ object ElfPatch {
     }
 
     /**
-     * Added for AEmulator Plus, 2026-10-27. [returnZero] for the functions in [names] of an ELF32 file of either machine: ARM code
+     * Added for AemuCold, 2026-10-27. [returnZero] for the functions in [names] of an ELF32 file of either machine: ARM code
      * for an ARM file, `xor eax,eax ; ret` for an x86-32 file, 0 for anything else. Used for the glibc of a Google TV firmware
      * (ARM Berlin libc-2.12.2.so, x86 Revue libc-2.7.so). The other [returnZero] callers stay ARM-only on purpose.
      */

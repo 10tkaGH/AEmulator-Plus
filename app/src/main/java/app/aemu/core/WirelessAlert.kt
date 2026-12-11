@@ -1,4 +1,4 @@
-/* AEmulator Plus, 2026-10-25: emulated Wireless Emergency Alerts (CMAS) for the fake modem. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-25: emulated Wireless Emergency Alerts (CMAS) for the fake modem. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 /**

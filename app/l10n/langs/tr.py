@@ -13,7 +13,7 @@ S = {
     "name": "Ad",
     "save": "Kaydet",
     "storage_title": "Sistemler için ortak klasör",
-    "storage_text": "Tüm dosyalara erişime izin verin: her sistemin hafıza kartı dahili depolamadaki AEmulator klasöründe olur; APK, müzik ve fotoğraflar için kullanışlıdır.",
+    "storage_text": "Tüm dosyalara erişime izin verin: her sistemin hafıza kartı dahili depolamadaki AemuColdklasöründe olur; APK, müzik ve fotoğraflar için kullanışlıdır.",
     "allow": "İzin ver",
     "empty_title": "Henüz sistem yok",
     "empty_text": "Android 2.3–6.0 için bir ARM yazılımı ekleyin: recovery ZIP, Odin arşivi (.tar.md5), system.img veya fabrika imajı.",
@@ -90,5 +90,5 @@ S = {
     "as_orig_sub": "Projenin doğduğu Desire HD ve One M7 emülatörlerinin yaratıcısı",
     "as_github": "GitHub’da kaynak kod",
     "as_version": "Sürüm %1$s",
-    "as_about": "AEmulator Plus klasik Android yazılımlarını modern telefonlarda çalıştırır. Ücretsiz ve açık kaynak.",
+    "as_about": "AemuCold klasik Android yazılımlarını modern telefonlarda çalıştırır. Ücretsiz ve açık kaynak.",
 }

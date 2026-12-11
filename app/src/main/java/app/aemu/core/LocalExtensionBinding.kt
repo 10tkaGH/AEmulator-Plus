@@ -5,7 +5,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * Added for AEmulator Plus, 2026-11-17. Google TV 1.x (Logitech Revue, i386, glibc userland): system_server died with SIGSEGV
+ * Added for AemuCold, 2026-11-17. Google TV 1.x (Logitech Revue, i386, glibc userland): system_server died with SIGSEGV
  * a few seconds after "boot completion", at the first window of the first app, every start.
  *
  * Measured on the crash dump of image 6tmuxv against the Revue firmware (b54202): EIP = libopengl_bridge.so + 0x120a, the

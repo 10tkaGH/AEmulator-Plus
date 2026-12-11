@@ -13,7 +13,7 @@ S = {
     "name": "名前",
     "save": "保存",
     "storage_title": "システム用の共有フォルダー",
-    "storage_text": "すべてのファイルへのアクセスを許可すると、各システムのメモリーカードが内部ストレージの AEmulator フォルダーに置かれ、APK や音楽、写真を入れやすくなります。",
+    "storage_text": "すべてのファイルへのアクセスを許可すると、各システムのメモリーカードが内部ストレージの AemuColdフォルダーに置かれ、APK や音楽、写真を入れやすくなります。",
     "allow": "許可",
     "empty_title": "まだシステムがありません",
     "empty_text": "Android 2.3〜6.0 の ARM ファームウェアを追加してください：リカバリー用 ZIP、Odin アーカイブ（.tar.md5）、system.img、またはファクトリーイメージ。",
@@ -90,5 +90,5 @@ S = {
     "as_orig_sub": "本プロジェクトの原点となった Desire HD・One M7 エミュレーターの作者",
     "as_github": "GitHub のソースコード",
     "as_version": "バージョン %1$s",
-    "as_about": "AEmulator Plus は最新のスマホで懐かしの Android ファームウェアを動かします。無料でオープンソースです。",
+    "as_about": "AemuCold は最新のスマホで懐かしの Android ファームウェアを動かします。無料でオープンソースです。",
 }

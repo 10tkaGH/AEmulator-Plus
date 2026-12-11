@@ -13,7 +13,7 @@ S = {
     "name": "Nome",
     "save": "Salva",
     "storage_title": "Cartella condivisa dei sistemi",
-    "storage_text": "Consenti l’accesso a tutti i file: la scheda di memoria di ogni sistema starà nella cartella AEmulator della memoria interna, comoda per APK, musica e foto.",
+    "storage_text": "Consenti l’accesso a tutti i file: la scheda di memoria di ogni sistema starà nella cartella AemuColddella memoria interna, comoda per APK, musica e foto.",
     "allow": "Consenti",
     "empty_title": "Ancora nessun sistema",
     "empty_text": "Aggiungi un firmware ARM per Android 2.3–6.0: ZIP per recovery, archivio Odin (.tar.md5), system.img o immagine di fabbrica.",
@@ -90,5 +90,5 @@ S = {
     "as_orig_sub": "Creatore degli emulatori Desire HD e One M7 da cui è nato il progetto",
     "as_github": "Codice sorgente su GitHub",
     "as_version": "Versione %1$s",
-    "as_about": "AEmulator Plus esegue firmware Android classici sui telefoni moderni. Gratuito e open source.",
+    "as_about": "AemuCold esegue firmware Android classici sui telefoni moderni. Gratuito e open source.",
 }

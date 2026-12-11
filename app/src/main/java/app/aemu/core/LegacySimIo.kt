@@ -1,4 +1,4 @@
-/* Modified for AEmulator Super Plus, 2026-10-11: operator name, phone number and MNC length files. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Modified for AemuCold, 2026-10-11: operator name, phone number and MNC length files. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.nio.ByteBuffer

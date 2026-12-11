@@ -1,6 +1,6 @@
-/* Modified for AEmulator Super Plus, 2026-10-11: configurable SIM card, empty SIM slot.
- * Modified for AEmulator Super Plus, 2026-10-23: CDMA modem mode.
- * Modified for AEmulator Plus, 2026-10-25: wireless emergency alerts. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Modified for AemuCold, 2026-10-11: configurable SIM card, empty SIM slot.
+ * Modified for AemuCold, 2026-10-23: CDMA modem mode.
+ * Modified for AemuCold, 2026-10-25: wireless emergency alerts. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import android.net.LocalSocket
@@ -61,7 +61,7 @@ class RilStub(
     }
 
     /**
-     * Modified for AEmulator Plus, 2026-11-26: a custom RIL class (CyanogenMod's SamsungExynos4RIL, set by ro.telephony.ril_class)
+     * Modified for AemuCold, 2026-11-26: a custom RIL class (CyanogenMod's SamsungExynos4RIL, set by ro.telephony.ril_class)
      * parses the call list with the stock AOSP RIL.responseCallList, which has no Samsung call type int. With the extra int
      * every field after isVoicePrivacy shifted by one: the number was read as an empty string, the presentation came out as
      * the first characters of the real number ("illegal presentation 3211307") and GET_CURRENT_CALLS failed on every poll,
@@ -186,7 +186,7 @@ class RilStub(
     private val radioOnState: Int get() = onStates[onIdx % onStates.size]
 
     /**
-     * Modified for AEmulator Plus, 2026-11-17: the value is learned. MediaTek's 4.2 RIL.java (Gionee, MT6582) also throws
+     * Modified for AemuCold, 2026-11-17: the value is learned. MediaTek's 4.2 RIL.java (Gionee, MT6582) also throws
      * "Unrecognized RIL_RadioState: 10": telephony dropped the socket after every "radio on", reconnected five times in
      * three seconds and the modem fell back to "radio unavailable", after which the phone app polled the SIM state in a
      * loop. When the guest drops the connection right after the state was sent, the next candidate is used; the one that
@@ -1042,7 +1042,7 @@ class LogdSink(paths: VmPaths, private val log: (String) -> Unit) {
                     if (n < 0) break
                     if (n <= 12) continue
                     val id = buf[0].toInt() and 0xff
-                    // Modified for AEmulator Plus (2026-10-30): the other buffers (events 2, stats 5, security 6, kernel 7) were dropped
+                    // Modified for AemuCold (2026-10-30): the other buffers (events 2, stats 5, security 6, kernel 7) were dropped
                     // here; a record a dying process sends to one of them (liblog picks the buffer, not the caller) never
                     // reached the export. They go to files of their own now, the export's raw tail shows them.
                     val name = when (id) { 0 -> "main"; 1 -> "radio"; 2 -> "events"; 3 -> "system"; 4 -> "main"; 5 -> "stats"; 6 -> "security"; 7 -> "kernel"; else -> continue }

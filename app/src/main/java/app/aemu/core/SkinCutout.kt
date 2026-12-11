@@ -1,4 +1,4 @@
-/* AEmulator Plus, 2026-11-25: screen cutout overlays for device skins and default screen density per real device. GPL-3.0. */
+/* AemuCold, 2026-11-25: screen cutout overlays for device skins and default screen density per real device. GPL-3.0. */
 package app.aemu.core
 
 import android.graphics.Canvas

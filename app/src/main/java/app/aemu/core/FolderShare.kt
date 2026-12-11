@@ -22,6 +22,8 @@ internal class FolderShare(sdcard: File, private val stateFile: File, private va
 
     private val host = File(Environment.getExternalStorageDirectory(), DIR)
     private val guest = File(sdcard, DIR)
+    private val legacyHost = File(Environment.getExternalStorageDirectory(), LEGACY_DIR)
+    private val legacyGuest = File(sdcard, LEGACY_DIR)
     private val off = File(stateFile.parentFile ?: sdcard, SWITCH)
     private val running = AtomicBoolean(false)
     private val state = HashMap<String, Pair<St?, St?>>()
@@ -76,6 +78,8 @@ internal class FolderShare(sdcard: File, private val stateFile: File, private va
     }
 
     private fun ensureRoots(): Boolean {
+        moveLegacy(legacyHost, host)
+        moveLegacy(legacyGuest, guest)
         runCatching { host.mkdirs() }
         runCatching { guest.mkdirs() }
         val ha = lstat(host)
@@ -268,8 +272,28 @@ internal class FolderShare(sdcard: File, private val stateFile: File, private va
         d.writeLong(st.mtime)
     }
 
+    private fun moveLegacy(old: File, current: File) {
+        if (!old.isDirectory) return
+        runCatching {
+            if (!current.exists()) {
+                current.parentFile?.mkdirs()
+                Files.move(old.toPath(), current.toPath())
+            } else if (current.isDirectory) {
+                old.listFiles().orEmpty().forEach { source ->
+                    val destination = File(current, source.name)
+                    when {
+                        source.isDirectory && destination.isDirectory -> moveLegacy(source, destination)
+                        !destination.exists() -> Files.move(source.toPath(), destination.toPath())
+                    }
+                }
+                if (old.listFiles().isNullOrEmpty()) old.delete()
+            }
+        }.onFailure { log("folder share: preserving legacy folder ${old.absolutePath}") }
+    }
+
     companion object {
-        internal const val DIR = "AEmulatorPlus"
+        internal const val DIR = "AemuCold"
+        private const val LEGACY_DIR = "AEmulatorPlus"
         private const val POLL_MS = 1_000L
         private const val SWITCH = "folder-share.off"
 

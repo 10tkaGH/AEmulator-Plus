@@ -9,6 +9,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.file.Files
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -19,16 +20,40 @@ import java.util.zip.CRC32
 
 /**
  * Screenshot of the running guest from the raw framebuffer instead of `screencap`:
- *   adb pull /dev/graphics/fb0 /sdcard/Pictures/AEmulator/temp-<timestamp>-fb0.raw
+ *   adb pull /dev/graphics/fb0 /sdcard/Pictures/AemuCold/temp-<timestamp>-fb0.raw
  *   convert the raw pixels (RGB565 by default) to PNG, 320 dpi
- *   delete the temporary .raw, keep /sdcard/Pictures/AEmulator/<timestamp>-<VM id>.png
+ *   delete the temporary .raw, keep /sdcard/Pictures/AemuCold/<timestamp>-<VM id>.png
  */
 object Screenshot {
-    private const val PHONE_REL = "Pictures/AEmulator"
+    private const val PHONE_REL = "Pictures/AemuCold"
     private const val DPI = 320
 
-    /** /sdcard/Pictures/AEmulator on the phone */
-    fun phoneDir(): File = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "AEmulator")
+    /** /sdcard/Pictures/AemuCold on the phone; safely merge the old folder on upgrade. */
+    fun phoneDir(): File {
+        val pictures = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+        val current = File(pictures, "AemuCold")
+        val legacy = File(pictures, "AEmulator")
+        if (legacy.isDirectory) runCatching { mergeLegacyFolder(legacy, current) }
+        return current
+    }
+
+    private fun mergeLegacyFolder(old: File, current: File) {
+        if (!old.isDirectory) return
+        if (!current.exists()) {
+            current.parentFile?.mkdirs()
+            Files.move(old.toPath(), current.toPath())
+            return
+        }
+        if (!current.isDirectory) return
+        old.listFiles().orEmpty().forEach { source ->
+            val destination = File(current, source.name)
+            when {
+                source.isDirectory && destination.isDirectory -> mergeLegacyFolder(source, destination)
+                !destination.exists() -> Files.move(source.toPath(), destination.toPath())
+            }
+        }
+        if (old.listFiles().isNullOrEmpty()) old.delete()
+    }
 
     /**
      * Blocking. [fb] is the host file behind the guest's /dev/graphics/fb0, [w]×[h] the guest screen,

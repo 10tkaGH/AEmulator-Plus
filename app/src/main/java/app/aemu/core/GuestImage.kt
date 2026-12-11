@@ -1,8 +1,8 @@
-/* Modified for AEmulator Sunset, 2026-10-03: persisted motion and host-display options.
- * Modified for AEmulator Super Plus, 2026-10-11: fake SIM card slots, Wi-Fi signal and neighbours.
- * Modified for AEmulator Super Plus, 2026-10-23: CDMA modem option.
- * Modified for AEmulator Plus, 2026-10-28: Android 14+ system_server watchdog option.
- * Modified for AEmulator Plus, 2026-11-25: Xperia Play input method (slider and gamepad) setting.
+/* Modified for AemuCold, 2026-10-03: persisted motion and host-display options.
+ * Modified for AemuCold, 2026-10-11: fake SIM card slots, Wi-Fi signal and neighbours.
+ * Modified for AemuCold, 2026-10-23: CDMA modem option.
+ * Modified for AemuCold, 2026-10-28: Android 14+ system_server watchdog option.
+ * Modified for AemuCold, 2026-11-25: Xperia Play input method (slider and gamepad) setting.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
@@ -105,11 +105,11 @@ data class VmSettings(
     val legacyEngine: Boolean = false,
     /** guest RAM budget in MB, 0 = automatic */
     val ramMb: Int = 0,
-    /** Added for AEmulator Plus (2026-11-19): size of the disk the guest reports, in GB (one of [StorageSpoof.PRESETS_GB]); 0 = the phone's own disk. */
+    /** Added for AemuCold (2026-11-19): size of the disk the guest reports, in GB (one of [StorageSpoof.PRESETS_GB]); 0 = the phone's own disk. */
     val storageGb: Int = 0,
     /** Flash type the guest reports ([StorageType.id]); blank = the guest's default. */
     val storageType: String = "",
-    /** Added for AEmulator Plus (2026-11-21): memory type the guest reports ([RamType.id]); blank = nothing reported. */
+    /** Added for AemuCold (2026-11-21): memory type the guest reports ([RamType.id]); blank = nothing reported. */
     val ramType: String = "",
     /** emulate the radio (RIL); off = tablet-like firmware without telephony */
     val radio: Boolean = true,
@@ -161,7 +161,7 @@ data class VmSettings(
     /** ro.hardware given to the guest at launch; blank = whatever the firmware defines */
     val hardware: String = "",
     /**
-     * Added for AEmulator Plus (2026-11-19). The chip the guest reports (see [SocProfiles]): in /proc/cpuinfo, in
+     * Added for AemuCold (2026-11-19). The chip the guest reports (see [SocProfiles]): in /proc/cpuinfo, in
      * /sys/devices/soc0, ro.board.platform and (Android 12+) ro.soc.model / ro.soc.manufacturer. Blank = the image's default
      * (Yellowstone on a Project Tango image, the phone's own chip on any other), a preset id, "host" or "custom".
      * Applies at the next full VM boot.
@@ -215,7 +215,7 @@ data class VmSettings(
      */
     val skipPermissionWait: Boolean = false,
     /**
-     * Added for AEmulator Plus (2026-11-01). Android 14+ only, off by default. On: the engine prepares an ART boot image
+     * Added for AemuCold (2026-11-01). Android 14+ only, off by default. On: the engine prepares an ART boot image
      * the guest can load in place ([CcBootImage]: the firmware's image rebuilt for this runtime, or one built from
      * scratch for a firmware that ships none, as a GSI does). Off: nothing is built or patched and zygote is told to run
      * without a boot image (imageless: slower start-up, but nothing of the image can fail). Applies at the next full VM boot.
@@ -226,7 +226,7 @@ data class VmSettings(
      * Optional and risky (crashes, glitches, firmware that needs a boot image cannot start). Applies at the next full VM boot.
      */
     val disableDex2oat: Boolean = false,
-    /** Added for AEmulator Plus (2026-12-03): spoofed battery ([BatteryTech.id], blank = the firmware's own). */
+    /** Added for AemuCold (2026-12-03): spoofed battery ([BatteryTech.id], blank = the firmware's own). */
     val batteryTech: String = "",
     /** Battery temperature in tenths of a degree C; [BatterySpoof.AUTO_TEMP] = not spoofed. */
     val batteryTempC10: Int = BatterySpoof.AUTO_TEMP,
@@ -389,7 +389,7 @@ data class VmSettings(
             v.split(',', ' ', '\t', ';', '\n').map { n -> n.substringBefore(':').filter { it.isLetterOrDigit() && it.code < 128 || it == '_' || it == '-' || it == '.' } }
                 .filter { it.isNotEmpty() && it != "." && it != ".." }.toCollection(LinkedHashSet())
 
-        /** Modified for AEmulator Plus (2026-11-29): the names of that list written with ":all" ("zygote:all"): the native runner then traces
+        /** Modified for AemuCold (2026-11-29): the names of that list written with ":all" ("zygote:all"): the native runner then traces
          *  EVERY system call of the service and of what it forks (apps, for zygote), not only the ones it intercepts itself (paths, ids ...). */
         fun straceAllNames(v: String): Set<String> =
             v.split(',', ' ', '\t', ';', '\n').filter { it.substringAfter(':', "").equals("all", ignoreCase = true) }
@@ -657,7 +657,7 @@ data class GuestImage(
     fun effective(binder64: Boolean = false): GuestImage = copy(engine = when {
         // x86-32 up to 7.x: the universal engine has a translator for it (libqemu_kk_i386.so); no 2.x fallback
         arch == GuestArch.X86 && api < GuestArch.X86.n64MinApi -> Engine.KK
-        // Added for AEmulator Plus (2026-11-04): x86-32 from 8.0 and x86-64 (5.0+) run on the native engine, whose runner starts
+        // Added for AemuCold (2026-11-04): x86-32 from 8.0 and x86-64 (5.0+) run on the native engine, whose runner starts
         // libqemu_i386.so / libqemu_x86_64.so for the firmware's programs the way it starts libqemu_arm.so for a 32-bit ARM one
         arch.foreign -> Engine.N64
         abi == "arm64-v8a" -> Engine.N64

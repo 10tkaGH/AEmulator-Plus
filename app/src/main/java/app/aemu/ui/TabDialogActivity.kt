@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-10: the tab bar's dialogs, shown over the whole screen. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-10: the tab bar's dialogs, shown over the whole screen. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import android.content.BroadcastReceiver

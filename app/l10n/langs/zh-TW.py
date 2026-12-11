@@ -13,7 +13,7 @@ S = {
     "name": "名稱",
     "save": "儲存",
     "storage_title": "系統共用資料夾",
-    "storage_text": "允許存取所有檔案：每個系統的記憶卡都會放在內部儲存空間的 AEmulator 資料夾中，方便存放 APK、音樂和照片。",
+    "storage_text": "允許存取所有檔案：每個系統的記憶卡都會放在內部儲存空間的 AemuCold資料夾中，方便存放 APK、音樂和照片。",
     "allow": "允許",
     "empty_title": "尚無系統",
     "empty_text": "新增適用於 Android 2.2–6.0 的 ARM 韌體：Recovery ZIP、Odin 壓縮檔（.tar.md5）、system.img 或原廠映像檔。",
@@ -90,5 +90,5 @@ S = {
     "as_orig_sub": "Desire HD 與 One M7 模擬器的作者，本專案即由此發展而來",
     "as_github": "GitHub 上的原始碼",
     "as_version": "版本 %1$s",
-    "as_about": "AEmulator Plus 可在現代手機上執行經典 Android 韌體。免費且開放原始碼。",
+    "as_about": "AemuCold 可在現代手機上執行經典 Android 韌體。免費且開放原始碼。",
 }

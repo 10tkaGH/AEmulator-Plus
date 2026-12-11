@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-21. GPL-3.0; see LICENSE. */
+/* AemuCold addition, 2026-11-21. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import android.content.Context

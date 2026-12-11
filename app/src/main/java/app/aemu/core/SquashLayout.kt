@@ -1,4 +1,4 @@
-/* AEmulator Plus addition: SquashFS system layout, the counterpart of SystemLayout for ext4. GPL-3.0; see LICENSE. */
+/* AemuCold addition: SquashFS system layout, the counterpart of SystemLayout for ext4. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import app.aemu.importer.tools.FirmwareToolset

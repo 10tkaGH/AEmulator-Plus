@@ -43,7 +43,7 @@ object GuestLog {
                 }
             }
         }
-        // Modified for AEmulator Plus (2026-10-30): the parser above drops every record it cannot read (a tag over 48
+        // Modified for AemuCold (2026-10-30): the parser above drops every record it cannot read (a tag over 48
         // bytes, a control byte in the tag, a priority outside 2..8) and exports only three buffers, so the message a
         // dying zygote writes last can be missing from the export. The raw tail of every buffer file, printable runs only.
         val logDir = File(root, "dev/log")

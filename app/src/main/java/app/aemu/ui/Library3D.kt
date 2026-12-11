@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-11: 3D firmware library. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-11: 3D firmware library. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import app.aemu.core.ImportWarnings

@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-04. GPL-3.0; see LICENSE. */
+/* AemuCold addition, 2026-10-04. GPL-3.0; see LICENSE. */
 package app.aemu.ui
 
 import android.os.Build

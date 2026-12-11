@@ -1,6 +1,6 @@
-/* Modified for AEmulator Sunset through 2026-10-03: host display options, fork links, catalog,
+/* Modified for AemuCold through 2026-10-03: host display options, fork links, catalog,
  * experimental unlock and local license/notices.
- * Modified for AEmulator Plus, 2026-10-12: VM screen themes (replace the navigation bar style; merged from Super Plus). GPL-3.0; see NOTICE.md. */
+ * Modified for AemuCold, 2026-10-12: VM screen themes (replace the navigation bar style; merged from Super Plus). GPL-3.0; see NOTICE.md. */
 package app.aemu.ui
 
 import app.aemu.core.userMessageOrNull
@@ -89,8 +89,8 @@ import app.aemu.AppPrefs
 import app.aemu.BuildConfig
 import app.aemu.R
 
-/** Modified for AEmulator Sunset on 2026-09-30: fork links and attribution.
- * Modified for AEmulator Plus on 2026-10-04: Plus links; Sunset and original credited as upstream. */
+/** Modified for AemuCold on 2026-09-30: fork links and attribution.
+ * Modified for AemuCold on 2026-10-04: Plus links; Sunset and original credited as upstream. */
 object Links {
     const val GITHUB = "https://github.com/10tkaGH/AemuCold"
     const val AUTHOR = "https://github.com/10tkaGH"

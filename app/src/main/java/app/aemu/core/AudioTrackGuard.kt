@@ -1,7 +1,7 @@
 package app.aemu.core
 
 /**
- * Added for AEmulator Plus (2026-11-28): sound that works at first and then dies for good (TouchWiz ICS, Doodle Jump).
+ * Added for AemuCold (2026-11-28): sound that works at first and then dies for good (TouchWiz ICS, Doodle Jump).
  *
  * The guest log of such a run shows the same thing every time: a few dozen AudioTracks are created (UI click sounds,
  * a game's SoundPool) and then every new one fails with

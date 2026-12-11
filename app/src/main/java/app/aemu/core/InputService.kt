@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-11-25: Xperia Play input method (slider switch and gamepad keys); input writer started once. */
+/* Modified for AemuCold, 2026-11-25: Xperia Play input method (slider switch and gamepad keys); input writer started once. */
 package app.aemu.core
 
 import android.os.Process
@@ -170,7 +170,7 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
     private val padServer = deviceServer("dev/aemu_touchpad", "touchpad", padClients)
 
     /**
-     * Added for AEmulator Plus, 2026-11-30. Windows 10 Mobile "Project A": the guest has no evdev touch screen. Windows sends every
+     * Added for AemuCold, 2026-11-30. Windows 10 Mobile "Project A": the guest has no evdev touch screen. Windows sends every
      * app's input over its "UserInput" ADSS channel as 28-byte records (seven native-endian int32: type KEY 0 / TOUCH 1 / FOCUS 2 /
      * SCROLL 3 / HOVER 4, state, id or scancode, absX, absY, relX, relY; touch state 0 = up, 2 = down or move). The guest shim
      * (adss.h) connects to dev/aemu_adssinput and copies the records into the UserInput channels, so touch and keys go there.
@@ -720,7 +720,7 @@ class InputService(private val paths: VmPaths, private val log: (String) -> Unit
     }
 
     /**
-     * Added for AEmulator Plus (2026-11-08). Pre-1.0 keypad: the app's keys use the codes of 1.5+ layouts (Menu 139, * 522, # 523),
+     * Added for AemuCold (2026-11-08). Pre-1.0 keypad: the app's keys use the codes of 1.5+ layouts (Menu 139, * 522, # 523),
      * which the 0.9 qwerty.kl does not list: it names the same keys SOFT_LEFT (229/59), STAR (227) and POUND (228). EventHub drops a
      * scancode its layout does not know, so Menu and the star and pound keys of the keypad did nothing. The codes are translated to
      * the ones the firmware's own layout has (see [detectHome]); empty for every other image.

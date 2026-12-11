@@ -45,7 +45,7 @@ private fun parsePmList(out: String): List<LaunchPkg> = out.lineSequence().map {
 }.distinctBy { it.name }.sortedBy { it.name.lowercase() }.toList()
 
 /**
- * Added for AEmulator Plus (2026-11-18): the guest's root is a plain folder on the phone, so when `pm` gives nothing (it is slow
+ * Added for AemuCold (2026-11-18): the guest's root is a plain folder on the phone, so when `pm` gives nothing (it is slow
  * under qemu, or the guest is not answering) the packages are read from the APK files themselves: system/app, data/app and the like.
  */
 @Suppress("DEPRECATION")

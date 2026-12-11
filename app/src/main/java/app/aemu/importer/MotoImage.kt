@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-10-14: Motorola signed images with a "MOT_PIV\0" header and a sparse image behind it
+/* Modified for AemuCold, 2026-10-14: Motorola signed images with a "MOT_PIV\0" header and a sparse image behind it
  * (SCORPION_MINI / RAZR HD-M `system_signed`). GPL-3.0; see NOTICE.md. */
 package app.aemu.importer
 

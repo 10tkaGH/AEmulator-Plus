@@ -1,6 +1,6 @@
 /*
  * Host microphone bridge: the phone's microphone for the emulated guest. GPL-3.0; see LICENSE and NOTICE.md.
- * Modified for AEmulator Plus through 2026-10-11: guest microphone input.
+ * Modified for AemuCold through 2026-10-11: guest microphone input.
  */
 package app.aemu.core
 

@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-10-28. GPL-3.0; see LICENSE. */
+/* AemuCold addition, 2026-10-28. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import java.io.File

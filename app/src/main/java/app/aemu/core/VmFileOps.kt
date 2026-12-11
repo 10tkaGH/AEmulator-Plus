@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-15: file operations behind "Browse VM files". GPL-3.0; see NOTICE.md. */
+/* AemuCold addition, 2026-11-15: file operations behind "Browse VM files". GPL-3.0; see NOTICE.md. */
 package app.aemu.core
 
 import android.content.Context

@@ -1,4 +1,4 @@
-/* AEmulator Plus addition: A/B (payload.bin) incremental OTA support. GPL-3.0; see LICENSE. */
+/* AemuCold addition: A/B (payload.bin) incremental OTA support. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import app.aemu.archive.ArcStreams

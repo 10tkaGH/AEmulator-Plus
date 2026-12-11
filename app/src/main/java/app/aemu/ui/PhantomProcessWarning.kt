@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-08: startup warning for the Android 12+ phantom process killer. GPL-3.0; see NOTICE.md. */
+/* AemuCold addition, 2026-11-08: startup warning for the Android 12+ phantom process killer. GPL-3.0; see NOTICE.md. */
 package app.aemu.ui
 
 import android.app.Activity

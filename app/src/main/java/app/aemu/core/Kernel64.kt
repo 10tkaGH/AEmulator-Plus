@@ -290,7 +290,7 @@ enum class Kernel64(
         // state and system_server dies with "cannot interact with a closed instance", zygote 137 - seen on Android
         // Things 8.1. An empty table (only the header line the reader skips) means "no wakelocks" and no WTF.)
         procFiles = mapOf("tp_lockdown_info" to "4636320131320200\n",
-            // Modified for AEmulator Plus (2026-11-08): an EMPTY table is not "no wakelocks". Android Things / Glass
+            // Modified for AemuCold (2026-11-08): an EMPTY table is not "no wakelocks". Android Things / Glass
             // 8.1 counts the rows with a non-zero total time and, with none, posts Slog.wtf "All kernel wakelocks had
             // time of zero" from the ActivityManager thread; the WTF goes to the dropbox, which reads Settings.Global
             // while SettingsProvider is being installed a second time, and system_server dies ("cannot interact with a
@@ -308,7 +308,7 @@ enum class Kernel64(
         // five minutes on the boot screen. They are only unpacked; ART verifies at run time.
         props = mapOf("ro.treble.enabled" to "false", "ro.property_service.version" to "2",
             "pm.dexopt.first-boot" to "extract", "pm.dexopt.boot" to "extract"),
-        // Modified for AEmulator Plus (2026-11-08): a Qualcomm 8.1 firmware (Glass Enterprise Edition 2, sdm710) names its
+        // Modified for AemuCold (2026-11-08): a Qualcomm 8.1 firmware (Glass Enterprise Edition 2, sdm710) names its
         // keymaster and gatekeeper passthrough "-impl-qti", which the HIDL loader tries before the plain -impl.so of the
         // engine; it talks to the secure world (\"Failed to open /dev/qseecom device\"), the keymaster HAL never registers,
         // keystore waits for IKeymasterDevice for ever and system_server dies at USER_STARTED (KeyStore.contains on a
@@ -411,7 +411,7 @@ enum class Kernel64(
         // (the passthrough lookup takes any "-impl*.so": Qualcomm's ones wait for the secure world forever)
         firmwareAside = listOf("vendor#lib64#hw#android.hardware.keymaster@3.0-impl-qti.so", "vendor#lib64#hw#android.hardware.gatekeeper@1.0-impl-qti.so")),
     // Android 12: starts as kernel 30
-    // Added for AEmulator Plus (2026-11-19): odmManifestFragmentsAside for 12: ColorOS 11.3 (Android 12) declares the Oplus HALs
+    // Added for AemuCold (2026-11-19): odmManifestFragmentsAside for 12: ColorOS 11.3 (Android 12) declares the Oplus HALs
     // (performance, misc, charger, ...) in /odm/etc/vintf/manifest and none of their services run here, so every client blocks in
     // getService() ("Waited one second for vendor.oplus.hardware.performance@1.0::IPerformance/default", "...misc@1.0::IOplusMisc/default")
     // and the boot never gets past waiting for HALs. The odm fragments go aside as on 14+.
@@ -429,7 +429,7 @@ enum class Kernel64(
         procFiles = mapOf("tp_lockdown_info" to "4636320131320200\n"),
         propDefaults = mapOf("ro.vndk.version" to "32", "ro.vendor.build.security_patch" to "2022-07-05"), ownVendorUnderGsi = true,
         sysFiles = mapOf("android_lcd/lcd_name" to "aemu\n"),
-        // Added for AEmulator Plus (2026-11-09): the audio HAL of 12 is the 7.0 one. A vendor's 12 (Huawei GLA-AL00 and others) ships
+        // Added for AemuCold (2026-11-09): the audio HAL of 12 is the 7.0 one. A vendor's 12 (Huawei GLA-AL00 and others) ships
         // libaudiohal.so with wrappers for 7.0, 6.0 and 5.0 only (no libaudiohal@4.0.so) and no check for "no HAL found": with the 4.0
         // HAL of before, audioserver died in createPreferredImpl (strlen(NULL)) at every start. The service's libraries are the engine's
         // over the firmware's own libhidlbase: not vendor/lib64/aemu-vndk, whose libhidlbase is the VNDK 28 one.
@@ -437,7 +437,7 @@ enum class Kernel64(
         ownVndkDir = "vendor/lib64/aemu-vndk", manifestFragmentsAside = true, trebleLinkerConfig = true, propAreaSize = 512 * 1024, cgroup2Root = true, oneFingerprint = true, vendorHeapProps = true,
         firmwareOwn = listOf("vendor#bin#hw#android.hardware.media.omx@1.0-service", "vendor#etc#init#android.hardware.media.omx@1.0-service.rc",
             "vendor#lib#libavservices_minijail_vendor.so", "vendor#lib#libmediacodecservice.so", "vendor#lib#libminijail_vendor.so",
-            // Added for AEmulator Plus (2026-11-02): the empty libhidltransport and libhwbinder of 10+. A stock vendor side built for
+            // Added for AemuCold (2026-11-02): the empty libhidltransport and libhwbinder of 10+. A stock vendor side built for
             // 9 - 11 names them as dependencies of its HAL programs and libraries, and over the system of 12 / 13 they live only inside
             // the VNDK package, where the vendor namespace does not look ("library libhidltransport.so not found: needed by main
             // executable": fingerprint, gatekeeper, keymaster, light... exit code 1, restarted 12 times). As on 14+.
@@ -461,7 +461,7 @@ enum class Kernel64(
         ownVndkDir = "vendor/lib64/aemu-vndk", manifestFragmentsAside = true, trebleLinkerConfig = true, propAreaSize = 512 * 1024, cgroup2Root = true, partitionsAtRoot = true, bpfMapNotes = true, oneFingerprint = true, vendorHeapProps = true,
         firmwareOwn = listOf("vendor#bin#hw#android.hardware.media.omx@1.0-service", "vendor#etc#init#android.hardware.media.omx@1.0-service.rc",
             "vendor#lib#libavservices_minijail_vendor.so", "vendor#lib#libmediacodecservice.so", "vendor#lib#libminijail_vendor.so",
-            // Added for AEmulator Plus (2026-11-02): the empty libhidltransport and libhwbinder of 10+. A stock vendor side built for
+            // Added for AemuCold (2026-11-02): the empty libhidltransport and libhwbinder of 10+. A stock vendor side built for
             // 9 - 11 names them as dependencies of its HAL programs and libraries, and over the system of 12 / 13 they live only inside
             // the VNDK package, where the vendor namespace does not look ("library libhidltransport.so not found: needed by main
             // executable": fingerprint, gatekeeper, keymaster, light... exit code 1, restarted 12 times). As on 14+.
@@ -479,7 +479,7 @@ enum class Kernel64(
             // SurfaceFlinger of 12 composes with Skia by default, which draws nothing over SwiftShader: the GLES
             // composer of the releases before is still in it
             "debug.renderengine.backend" to "gles",
-            // Modified for AEmulator Plus (2026-10-28): 14's SurfaceFlinger is Skia only too ("gles" above is ignored), and the
+            // Modified for AemuCold (2026-10-28): 14's SurfaceFlinger is Skia only too ("gles" above is ignored), and the
             // drawings its RenderEngine thread makes at start to fill the shader cache include a RGBA_FP16 buffer, which
             // SwiftShader cannot make an EGL image of ("Unsupported EGL image format 22", "CreateImage badness unsupported HAL
             // format=16"): AutoBackendTexture then dereferences the null image, surfaceflinger aborts (code 134) right after
@@ -529,7 +529,7 @@ enum class Kernel64(
             "debug.renderengine.backend" to "gles",
             // (15 has the Skia one only; the drawings it makes at start to fill its shader cache crash SwiftShader)
             "service.sf.prime_shader_cache" to "0",
-            // Added for AEmulator Plus (2026-10-31). A Wear image has no vendor build.prop, so nothing sets the vendor API level
+            // Added for AemuCold (2026-10-31). A Wear image has no vendor build.prop, so nothing sets the vendor API level
             // and HintManagerService of system_server gets no SupportInfo ("NullPointerException ... SupportInfo.headroom",
             // "Failed to create service HintManagerService", system_server dies, zygote is restarted): as on 17, the engine's
             // vendor side is the one of 8.1.
@@ -616,7 +616,7 @@ enum class Kernel64(
             "persist.zygote.app_data_isolation" to "false",
             // (a vendor's firmware: as on 11)
             "pm.dexopt.first-boot" to "extract", "pm.dexopt.boot" to "extract", "ro.hardware.egl" to "swiftshader", "ro.frp.pst" to "",
-            // Modified for AEmulator Plus (2026-10-31): 17 has no "gles" backend any more (the value is ignored) and takes
+            // Modified for AemuCold (2026-10-31): 17 has no "gles" backend any more (the value is ignored) and takes
             // Graphite over Vulkan by default. That one loads the board's Adreno Vulkan driver, which asks the mapper for
             // Qualcomm's own metadata ("Failed to get Metadata - IS_CACHED", "GetGrallocHandleFormat ... failed! (error 7)")
             // that the engine's gralloc does not have; the AHardwareBuffer then maps to VkFormat 0 and SurfaceFlinger aborts
@@ -656,7 +656,7 @@ enum class Kernel64(
     val binderd: String get() = "libbinderd64_$tag.so"
     /** the engine's libEGL implementation, under the image root */
     /**
-     * Added for AEmulator Plus (2026-11-02): where the 32-bit side of this release keeps its EGL drivers (the engine puts the
+     * Added for AemuCold (2026-11-02): where the 32-bit side of this release keeps its EGL drivers (the engine puts the
      * 32-bit SwiftShader of a 32-bit-only firmware next to the 64-bit one: /vendor/lib/egl on a Treble release) and where the
      * 32-bit libEGL looks for the "emulation" driver. The GPU bridge of a 32-bit-only firmware stands in these.
      */
@@ -676,7 +676,7 @@ enum class Kernel64(
     /** Guest files only a generic system image gets (it has no vendor side: no health HAL, which BatteryService of
      *  14 waits for). A kernel may have none. */
     val gsiAssets: String get() = "engines/n64-$tag-gsi"
-    /** Modified for AEmulator Plus (2026-11-15). Guest files for a build whose libui takes a graphics mapper of version 4 or 5 only
+    /** Modified for AemuCold (2026-11-15). Guest files for a build whose libui takes a graphics mapper of version 4 or 5 only
      *  (Gralloc5: the engine's stable-C mapper and AIDL allocator, native/gralloc5), laid over the others by the tree fixer when the
      *  tree's libui is such a one. Android 17 has them in its base layer; for the releases before, a build of the release may need
      *  them or not, so they are a layer of their own. A kernel may have none. */

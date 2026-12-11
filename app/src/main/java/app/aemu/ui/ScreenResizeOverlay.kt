@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-08. GPL-3.0. */
+/* AemuCold addition, 2026-11-08. GPL-3.0. */
 package app.aemu.ui
 
 import android.annotation.SuppressLint

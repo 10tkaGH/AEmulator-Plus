@@ -9,7 +9,7 @@
     <string name="fb_removable">SD karte / USB %1$d</string>
     <string name="fb_downloads">Lejupielādes</string>
     <string name="fb_documents">Dokumenti</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Nosaukums</string>
     <string name="fb_sort_date">Datums</string>
     <string name="fb_sort_size">Izmērs</string>

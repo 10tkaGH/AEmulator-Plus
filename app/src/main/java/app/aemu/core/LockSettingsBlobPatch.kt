@@ -12,7 +12,7 @@ import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 /**
- * Added for AEmulator Plus (2026-10-25). Lets system_server start on firmware whose keystore cannot import an AES key.
+ * Added for AemuCold (2026-10-25). Lets system_server start on firmware whose keystore cannot import an AES key.
  *
  * Google TV Streamer Pro (device "kirkwoodpro", 32-bit, Android 14) has no KeyMint, so keystore2 wraps the engine's
  * software keymaster 3.0, and that one answers every importKey for AES with UNSUPPORTED_ALGORITHM:

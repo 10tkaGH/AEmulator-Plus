@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-03. GPL-3.0. */
+/* AemuCold addition, 2026-10-03. GPL-3.0. */
 package app.aemu.core
 
 /** Angles are display quarter-turns; bottom remains the device's natural bottom. */

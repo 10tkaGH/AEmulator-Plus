@@ -9,7 +9,7 @@
     <string name="fb_documents">დოკუმენტები</string>
     <string name="fb_downloads">ჩამოტვირთვები</string>
     <string name="fb_empty">აქ არაფერია</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_hidden">დამალული</string>
     <string name="fb_import">შემოტანა</string>
     <string name="fb_internal">შიდა მეხსიერება</string>

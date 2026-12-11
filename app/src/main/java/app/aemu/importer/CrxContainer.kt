@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-04: Chrome extension (CRX2/CRX3) containers, e.g. the Google Play Games developer emulator. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-04: Chrome extension (CRX2/CRX3) containers, e.g. the Google Play Games developer emulator. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer
 
 import java.nio.ByteBuffer

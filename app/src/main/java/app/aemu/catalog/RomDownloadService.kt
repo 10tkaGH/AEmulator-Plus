@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-11-16: catalog downloads that keep going in the background. GPL-3.0; see NOTICE.md. */
+/* AemuCold addition, 2026-11-16: catalog downloads that keep going in the background. GPL-3.0; see NOTICE.md. */
 package app.aemu.catalog
 
 import android.app.Notification

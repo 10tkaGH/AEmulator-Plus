@@ -1,26 +1,17 @@
-# AEmulator Plus modification notice
+# AemuCold modification notice
 
-**AEmulator Plus** is a modified fork of
-[drel4/AEmulator-Sunset](https://github.com/drel4/AEmulator-Sunset), which is a modified fork of [uxazu/AEmulator](https://github.com/uxazu/AEmulator). It remains licensed
-under the GNU General Public License, version 3; see [LICENSE](LICENSE).
+**AemuCold** is the current community-maintained fork in this repository. It continues work from **AEmulator Plus**, which was derived from [drel4/AEmulator-Sunset](https://github.com/drel4/AEmulator-Sunset), itself a modified fork of [uxazu/AEmulator](https://github.com/uxazu/AEmulator). AemuCold and the inherited source remain licensed under the GNU General Public License, version 3; see [LICENSE](LICENSE).
 
 The upstream project grew from the HTC Desire HD and HTC One M7 emulators by
 the [original engine author](https://t.me/istratiit_ech). Those credits and the
 upstream Git history are intentionally preserved.
 
-**Modification statement:** AEmulator Plus was derived from AEmulator Sunset
-`0.0.0.3-sunset.30`. Modifications by somerandomusernam2 (GitHub display name
-somerandomusername2) are dated from 2026-10-04; the individual changes are recorded in this
-repository's Git history. Files modified for Plus carry a dated
-"Modified for AEmulator Plus" notice.
+**Modification statement:** the historical AEmulator Plus base was derived from AEmulator Sunset
+`0.0.0.3-sunset.30`. AemuCold-specific changes are maintained in this repository by 10tkaGH
+and contributors. Historical modification notices are retained where they document the origin of
+inherited code; new AemuCold changes use the AemuCold project name.
 
-This work has been
-modified by somerandomusernam2 and contributors to AEmulator Sunset. Original copyright,
-license notices, credits and Git history are retained; no upstream authorship
-is claimed for Plus's additions.
-
-Source code for AEmulator Plus releases, including the exact tagged revision
-used to build each APK, is published at:
+Earlier AEmulator Plus source releases, including their tagged revisions, remain available at:
 
 <https://github.com/somerandomusernam2/AEmulator-Plus>
 

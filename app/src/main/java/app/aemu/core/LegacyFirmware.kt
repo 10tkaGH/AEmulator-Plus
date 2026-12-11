@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-10-23: pre-1.0 firmware (HTC "Sooner" 2007 builds, SDK-emulator packages).
+/* Modified for AemuCold, 2026-10-23: pre-1.0 firmware (HTC "Sooner" 2007 builds, SDK-emulator packages).
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
@@ -312,7 +312,7 @@ object LegacyFirmware {
 
     // ------------------------------------------------------------------------------------------------------ JamVM
 
-    /** Added for AEmulator Plus (2026-11-15). The values of `runtime.vm` that the runtime of these builds knows. */
+    /** Added for AemuCold (2026-11-15). The values of `runtime.vm` that the runtime of these builds knows. */
     const val VM_JAM = "jam"
     const val VM_DALVIK = "dalvik"
 

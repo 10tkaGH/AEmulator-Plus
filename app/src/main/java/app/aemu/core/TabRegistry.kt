@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-09: the tabs of the one-window multi-VM interface; a tab may hold two machines
+/* Added for AemuCold, 2026-11-09: the tabs of the one-window multi-VM interface; a tab may hold two machines
  * (split screen). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 

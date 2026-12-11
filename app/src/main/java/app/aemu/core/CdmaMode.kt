@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-23: CDMA modem emulation. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-23: CDMA modem emulation. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.io.File

@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-19. GPL-3.0; see LICENSE and NOTICE.md. Samsung Exynos rows added 2026-11-21; Spreadtrum / Unisoc and NVIDIA Tegra rows added 2026-11-22; Google Tensor, more HiSilicon / Samsung and Xiaomi Surge rows added 2026-11-25. */
+/* Added for AemuCold, 2026-11-19. GPL-3.0; see LICENSE and NOTICE.md. Samsung Exynos rows added 2026-11-21; Spreadtrum / Unisoc and NVIDIA Tegra rows added 2026-11-22; Google Tensor, more HiSilicon / Samsung and Xiaomi Surge rows added 2026-11-25. */
 package app.aemu.core
 
 /*

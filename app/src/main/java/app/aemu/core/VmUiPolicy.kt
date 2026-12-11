@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-02. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold addition, 2026-10-02. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 internal object VmUiPolicy {
@@ -11,7 +11,7 @@ internal object VmUiPolicy {
     fun active(state: String) = state in setOf("PREPARING", "BOOTING", "RUNNING")
 
     /**
-     * Modified for AEmulator Plus (2026-11-15). Shell and adb need the guest's adbd, not a finished boot: offered from the moment adbd has initialized, through BOOTING
+     * Modified for AemuCold (2026-11-15). Shell and adb need the guest's adbd, not a finished boot: offered from the moment adbd has initialized, through BOOTING
      * (a boot that hangs is when a shell is wanted) and RUNNING. Never in recovery, which has no Android behind am/pm/settings.
      */
     fun adbAvailable(state: String, adbdUp: Boolean, recovery: Boolean) =

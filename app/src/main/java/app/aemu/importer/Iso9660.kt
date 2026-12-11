@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-10-23: ISO 9660 images (Android-x86 live CDs). GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-10-23: ISO 9660 images (Android-x86 live CDs). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer
 
 import java.io.IOException

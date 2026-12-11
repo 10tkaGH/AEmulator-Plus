@@ -18,7 +18,7 @@ fun isPure32Tree(root: java.io.File): Boolean =
     !java.io.File(root, "system/lib64/libc.so").isFile && !java.io.File(root, "system/bin/app_process64").isFile
 
 /**
- * Added for AEmulator Plus (2026-11-01): a firmware that has a 32-bit side next to its 64-bit one (zygote_secondary,
+ * Added for AemuCold (2026-11-01): a firmware that has a 32-bit side next to its 64-bit one (zygote_secondary,
  * app_process32, the 32-bit libc). A pure 32-bit tree has one too; [isPure32Tree] only tells the two apart.
  * The bundled libqemu_arm.so answers every extended-attribute call with ENOSYS, so the 32-bit programs of such a
  * tree need libaemuxattr.so as well (webview_zygote: "Unable to getfilecon on /data/user: Function not implemented").

@@ -3,7 +3,7 @@ package app.aemu.core
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-11-10): SystemUI and the launcher of Xiaomi MIUI / HyperOS firmware.
+ * Added for AemuCold (2026-11-10): SystemUI and the launcher of Xiaomi MIUI / HyperOS firmware.
  *
  * Two things stop the home screen of such a tree on the 64-bit engine, both seen in a HyperOS 3 (Android 17) log:
  *

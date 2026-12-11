@@ -1,6 +1,6 @@
-/* Modified for AEmulator Sunset through 2026-10-02: catalog, experimental
+/* Modified for AemuCold through 2026-10-02: catalog, experimental
  * unlock, active-guest Open and temporary long-press LPM boot.
- * Modified for AEmulator Plus, 2026-11-01: press-and-hold reordering and folders in the library. GPL-3.0; see NOTICE.md. */
+ * Modified for AemuCold, 2026-11-01: press-and-hold reordering and folders in the library. GPL-3.0; see NOTICE.md. */
 package app.aemu.ui
 
 import app.aemu.core.userMessageOrNull
@@ -423,7 +423,7 @@ fun Library(model: LibraryModel) {
                         LibraryDragController(drag, listState.dragHost(), arranger, keepForCard)
                     }
                     LibraryDragAutoScroll(controller)
-                    // Modified for AEmulator Plus (2026-11-04): the list could be pulled down past its first row, away from
+                    // Modified for AemuCold (2026-11-04): the list could be pulled down past its first row, away from
                     // the top bar, and the stretch of the platform overscroll left a black screen behind it. No overscroll
                     // effect here, and the list is clipped to its own area; the top bar still collapses and expands with it.
                     // A hard throw used to carry the list far further than the finger meant: the fling is bounded in speed and distance.
@@ -590,7 +590,7 @@ fun Library(model: LibraryModel) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AddSheet(images: List<GuestImage>, onDismiss: () -> Unit, onImport: () -> Unit, onCatalog: () -> Unit, onContainer: (GuestImage) -> Unit, onNewFolder: (() -> Unit)? = null) {
-    // Modified for AEmulator Plus (2026-11-04): "New container" always took images.first(), so a container of any
+    // Modified for AemuCold (2026-11-04): "New container" always took images.first(), so a container of any
     // other VM could not be made from this menu. With more than one VM the menu now asks which one to copy.
     var choosing by remember { mutableStateOf(false) }
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -773,7 +773,7 @@ private fun ContainerDialog(
     )
 }
 
-/** Доступ ко всем файлам: общая папка гостя в «Внутренний накопитель/AEmulator». */
+/** Доступ ко всем файлам: общая папка гостя в «Внутренний накопитель/AemuCold». */
 @Composable
 private fun StorageAccessCard() {
     if (Build.VERSION.SDK_INT < 30) return
@@ -944,7 +944,7 @@ private fun ImageCard(img: GuestImage, onStart: () -> Unit, onSettings: () -> Un
     }
 }
 
-/** Firmware found in Internal storage/aemulator/firmware, rescanned whenever the screen comes back. */
+/** Firmware found in Internal storage/AemuCold/firmware, rescanned whenever the screen comes back. */
 @Composable
 private fun FirmwareFolderCard(onImport: (java.io.File) -> Unit) {
     val ctx = LocalContext.current
@@ -961,7 +961,7 @@ private fun FirmwareFolderCard(onImport: (java.io.File) -> Unit) {
     Card(modifier = Modifier.padding(bottom = 12.dp), shape = MaterialTheme.shapes.large, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
         Column(Modifier.padding(20.dp)) {
             Text(stringResource(R.string.fw_folder_title), style = MaterialTheme.typography.titleMedium)
-            Text("aemulator/firmware", style = MaterialTheme.typography.bodySmall)
+            Text("AemuCold/firmware", style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(8.dp))
             for (f in files.take(8)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

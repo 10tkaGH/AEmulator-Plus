@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-06: choosing between several images of the same partition in one import.
+/* Added for AemuCold, 2026-11-06: choosing between several images of the same partition in one import.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer
 

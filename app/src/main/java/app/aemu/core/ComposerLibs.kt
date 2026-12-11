@@ -3,7 +3,7 @@ package app.aemu.core
 import java.io.File
 
 /**
- * Added for AEmulator Plus (2026-10-30). The HIDL libraries of the engine's 32-bit composer@2.1 service.
+ * Added for AemuCold (2026-10-30). The HIDL libraries of the engine's 32-bit composer@2.1 service.
  *
  * The service (native/composer32) dlopen()s android.hardware.graphics.composer@2.1.so by name, and its passthrough impl and
  * android.hardware.graphics.composer@2.1-resources.so name the mapper@2.0/3.0/4.0 and graphics.common libraries. A modern

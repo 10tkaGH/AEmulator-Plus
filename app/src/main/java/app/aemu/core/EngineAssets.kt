@@ -54,7 +54,7 @@ object EngineAssets {
      * the other architecture's subdirectory, then the plain files of the directory, then the guest's own subdirectory.
      * The guest's own architecture therefore always wins (arm32/ over arm64/ on a 32-bit guest, arm64/ over arm32/ on a
      * 64-bit one), and the plain files, which are the 64-bit programs of a layer with no arm64/ directory, are not
-     * covered by the other architecture's files of the same name (modified for AEmulator Plus, 2026-11-01: the arm32
+     * covered by the other architecture's files of the same name (modified for AemuCold, 2026-11-01: the arm32
      * allocator and keymaster services of engines/n64-30 were laid over the plain 64-bit ones on a 64-bit tree and
      * could not link).
      */
@@ -84,11 +84,11 @@ object EngineAssets {
 
     fun exists(ctx: Context, path: String): Boolean = load(ctx).containsKey(path)
 
-    /** Added for AEmulator Plus (2026-11-14): the x86-64 build of the GPU bridge (native/glbridge/build64-x86_64.sh); installed with the other common-x86_64 files */
+    /** Added for AemuCold (2026-11-14): the x86-64 build of the GPU bridge (native/glbridge/build64-x86_64.sh); installed with the other common-x86_64 files */
     const val X86_64_GPU_BRIDGE = "engines/common-x86_64/system#lib64#egl#libGLES_aemu.so"
 
     /**
-     * Added for AEmulator Plus (2026-11-20): the i386 build of the same bridge (native/glbridge/build32-x86.sh, "solo" mode: no software
+     * Added for AemuCold (2026-11-20): the i386 build of the same bridge (native/glbridge/build32-x86.sh, "solo" mode: no software
      * renderer behind it). The KK engine's own guest-side GL library (engines/kk/libGLES.so) is an ARM-only prebuilt without source, so an
      * x86-32 firmware on the KK engine (Android 1-7) uses this open bridge, served by GlHost, instead of looking for engines/kk-x86/libGLES.so.
      */
@@ -99,7 +99,7 @@ object EngineAssets {
         engine == Engine.KK && arch == GuestArch.X86 && exists(ctx, X86_I386_GPU_BRIDGE)
 
     /**
-     * The engine's own x86-64 builds, split like the native engine's layers (modified for AEmulator Plus, 2026-11-14; they
+     * The engine's own x86-64 builds, split like the native engine's layers (modified for AemuCold, 2026-11-14; they
      * all used to sit in engines/n64-x86_64): engines/common-x86_64 holds what does not depend on the Android release, and
      * engines/n64-<api>/x86_64 what is built for one release only (n64-30/x86_64: the audio HAL stack of android11-release),
      * in analogy to engines/n64-<api>/arm32. Later wins. The audio stack is also what an Android 10 guest (API 29) gets, so

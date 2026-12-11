@@ -8,7 +8,7 @@ import java.io.RandomAccessFile
  * is a runner and a set of daemons, and the translator it starts is the only architecture-specific host binary. An
  * x86-32 firmware runs on the same engine with libqemu_kk_i386.so instead of libqemu_kk.so.
  *
- * Added for AEmulator Plus (2026-11-04): the native arm64 engine ([Engine.N64], Android 8.0+ for x86, 5.0+ for x86-64) has
+ * Added for AemuCold (2026-11-04): the native arm64 engine ([Engine.N64], Android 8.0+ for x86, 5.0+ for x86-64) has
  * its own translators in analogy to libqemu_arm.so: the runner (libaemu64_<api>.so) starts [n64Lib32] for the firmware's
  * 32-bit programs and [n64Lib64] for its 64-bit ones, both stock QEMU user-mode builds (tools/qemu-zig).
  *

@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-10-04: GitHub link now points to the Plus repository. GPL-3.0; see NOTICE.md. */
+/* Modified for AemuCold, 2026-10-04: GitHub link now points to the Plus repository. GPL-3.0; see NOTICE.md. */
 package app.aemu.ui
 
 import androidx.compose.foundation.layout.Column

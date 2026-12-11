@@ -189,7 +189,7 @@ object DiagExport {
             val comm = runCatching { File(d, "comm").readText().trim() }.getOrDefault("?")
             val legacyMatch = cmd.contains(marker) && cmd.contains("/system/bin/app_process") && !cmd.contains("aemu-stubs.jar") &&
                 !cmd.contains("aemu-bt.jar") && !cmd.contains(WifiEmu.JAR_NAME) && !cmd.contains("aemu-sensorhub.jar")
-            // Added for AEmulator Plus (2026-11-06). The native arm64 engine's command line is "<runner> <guest path> <argv...>" with no
+            // Added for AemuCold (2026-11-06). The native arm64 engine's command line is "<runner> <guest path> <argv...>" with no
             // image root in it, and once zygote has renamed itself (and system_server, forked from it) it is just "zygote64": the filter
             // above matched nothing there, so a stalled boot reported "SIGQUIT sent to 0 processes" and no ART stack dump of system_server
             // ever reached the logs. Found by name instead (every process of this app's uid that is not the app itself is a guest process).
@@ -441,7 +441,7 @@ object DiagExport {
             appendLine("system/framework/$jar: " + (if (f.isFile) "${f.length()} bytes, classes.dex inside=$hasDex" else "missing"))
         }
         appendLine()
-        // Modified for AEmulator Plus (2026-11-06): a Dalvik app_process that dies in libdvm (SIGSEGV addr 0x2c) is a class that the
+        // Modified for AemuCold (2026-11-06): a Dalvik app_process that dies in libdvm (SIGSEGV addr 0x2c) is a class that the
         // runtime registers but no boot jar defines; the list the VM gets and the jars it could have got are what tells which.
         appendLine("-- boot class path (Dalvik) --")
         runCatching {

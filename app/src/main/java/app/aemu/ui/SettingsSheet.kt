@@ -1,7 +1,7 @@
-/* Modified for AEmulator Sunset, 2026-10-03: VM export, motion and host resolution.
- * Modified for AEmulator Super Plus, 2026-10-11: fake SIM card section, Wi-Fi signal and neighbours.
- * Modified for AEmulator Plus, 2026-10-28: Android 14+ watchdog toggle.
- * Modified for AEmulator Plus, 2026-11-02: Wi-Fi is offered for Android 8 - 17 (engine of the running VM, not the stored one).
+/* Modified for AemuCold, 2026-10-03: VM export, motion and host resolution.
+ * Modified for AemuCold, 2026-10-11: fake SIM card section, Wi-Fi signal and neighbours.
+ * Modified for AemuCold, 2026-10-28: Android 14+ watchdog toggle.
+ * Modified for AemuCold, 2026-11-02: Wi-Fi is offered for Android 8 - 17 (engine of the running VM, not the stored one).
  * GPL-3.0; upstream attribution retained in NOTICE.md. */
 package app.aemu.ui
 
@@ -105,12 +105,12 @@ import kotlinx.coroutines.withContext
 // "The skin's resolution" first, then the fixed sizes and Host (see ResolutionPreset)
 private val RESOLUTIONS = listOf(ResolutionPreset.SKIN) + ResolutionPreset.entries
 
-// Modified for AEmulator Plus (2026-11-04): automatic, the presets, host / max, then "custom" (a box for an MB amount).
+// Modified for AemuCold (2026-11-04): automatic, the presets, host / max, then "custom" (a box for an MB amount).
 // RAM_CUSTOM only marks the last slider position; it is never stored.
 private const val RAM_CUSTOM = -2
 private val RAM_STEPS = listOf(RamChoice.AUTO) + RamChoice.PRESETS_MB + RamChoice.HOST + RAM_CUSTOM
 
-// Added for AEmulator Plus (2026-11-20): the refresh rate slider is the same shape: the presets, host, then "custom" (a box for a Hz amount).
+// Added for AemuCold (2026-11-20): the refresh rate slider is the same shape: the presets, host, then "custom" (a box for a Hz amount).
 private const val HZ_CUSTOM = -2
 private val HZ_STEPS = RefreshRate.PRESETS_HZ + RefreshRate.HOST + HZ_CUSTOM
 
@@ -705,7 +705,7 @@ private fun WifiFields(s: VmSettings, api: Int, set: (VmSettings) -> Unit) {
 }
 
 /**
- * Added for AEmulator Plus (2026-11-20). The refresh rate the guest's screen reports and draws at: a slider over the presets, the
+ * Added for AemuCold (2026-11-20). The refresh rate the guest's screen reports and draws at: a slider over the presets, the
  * phone's own maximum and a custom amount. Above what the phone's display can show the guest still reports the chosen rate and
  * renders at the phone's maximum (see [RefreshRate]); a short warning says so. Without the GPU bridge (SwiftShader) it is fixed at 60.
  */
@@ -773,7 +773,7 @@ private fun RefreshRatePicker(s: VmSettings, set: (VmSettings) -> Unit) {
 
 /** Light / medium / aggressive list for how eagerly the host stops cached guest processes. */
 /**
- * Added for AEmulator Plus (2026-11-19). Storage the guest reports: a size slider (off = the phone's own disk, then the presets)
+ * Added for AemuCold (2026-11-19). Storage the guest reports: a size slider (off = the phone's own disk, then the presets)
  * and the flash type. Free space is always the phone's real free space, see [StorageSpoof].
  */
 @Composable
@@ -812,7 +812,7 @@ private fun StoragePicker(s: VmSettings, set: (VmSettings) -> Unit) {
     )
 }
 
-/** Added for AEmulator Plus (2026-11-21). The memory type the guest reports (LPDDR2 ... LPDDR5X); the amount stays in "Guest RAM". */
+/** Added for AemuCold (2026-11-21). The memory type the guest reports (LPDDR2 ... LPDDR5X); the amount stays in "Guest RAM". */
 @Composable
 private fun RamTypePicker(s: VmSettings, set: (VmSettings) -> Unit) {
     var menu by remember { mutableStateOf(false) }
@@ -915,7 +915,7 @@ private fun NetworkTypePicker(tech: Int, api: Int, cdma: Boolean, lteOnCdma: Boo
 }
 
 /**
- * Added for AEmulator Plus (2026-11-19). The chip the guest reports. A three-item menu: Preset (opens a window with every chip
+ * Added for AemuCold (2026-11-19). The chip the guest reports. A three-item menu: Preset (opens a window with every chip
  * of the image's instruction set, see [SocPresetTable]), Custom (every value editable) and Host (the phone's own chip). Blank
  * (the stored default) is Yellowstone on a Project Tango image and the host's chip on any other. See [SocProfiles].
  */

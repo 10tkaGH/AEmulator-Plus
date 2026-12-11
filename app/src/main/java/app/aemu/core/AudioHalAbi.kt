@@ -6,7 +6,7 @@ object AudioHalAbi {
      * The Thumb-2 sequence in libnbaio's AudioStreamOutSink::getTimestamp that reads get_presentation_position from the
      * stream at +0x68 (the CAF direct-track tail) and returns -ENOSYS when it is NULL:
      * "ldr r3,[r0,#0x68]; cbnz r3,..; mvn.w r0,#37". The AOSP slot 0x60 encodes as 0x6e03, so it never matches.
-     * Modified for AEmulator Plus, 2026-11-23: this used to include the function prologue as well (push {r0,r1,r4,lr};
+     * Modified for AemuCold, 2026-11-23: this used to include the function prologue as well (push {r0,r1,r4,lr};
      * mov r4,r1; ldr r0,[r0,#0x18]), verified on the Sony ZR build only. The LG-D722 5.0.1 libnbaio has the identical +0x68
      * reader (mediaserver crash bytes at the call site: 83 6e 13 b9 6f f0 25 00) but the prologue test missed it, so the
      * AOSP-layout HAL was installed and AudioOut_2 called `device` (=2) as get_presentation_position (SIGSEGV pc=2).
@@ -18,7 +18,7 @@ object AudioHalAbi {
     )
 
     /**
-     * Added for AEmulator Plus, 2026-10-30. The stand-in HAL (engines/kk/audio.primary.default.so) carries a hw_device_t
+     * Added for AemuCold, 2026-10-30. The stand-in HAL (engines/kk/audio.primary.default.so) carries a hw_device_t
      * template: tag 'HWDT' (54 44 57 48) followed by the device API version, 0x0200 (AUDIO_DEVICE_API_VERSION_2_0).
      * A Jelly Bean 4.1 AudioFlinger takes only the 1.0 devices and refuses the HAL (logcat: "load_audio_interface wrong
      * audio hw device version 0200", "loadHwModule() error -22 loading module primary", "Failed to open primary
@@ -67,7 +67,7 @@ object AudioHalAbi {
     }
 
     /**
-     * Added for AEmulator Plus, 2026-10-30. The hw_device_t version the firmware's own libaudioflinger demands from the
+     * Added for AemuCold, 2026-10-30. The hw_device_t version the firmware's own libaudioflinger demands from the
      * primary HAL, read from the code instead of guessed from the API level. In AudioFlinger::loadHwModule_l (the
      * load_audio_interface helper is inlined into it) the device version is loaded with "ldr rX,[dev,#4]" and compared with
      * "cmp.w rX,#imm" followed by beq/bne, e.g. the Samsung GT-I8260 4.1.2 build: "ldr r7,[r0,#4]; cmp.w r7,#0x100; beq".
@@ -153,7 +153,7 @@ object AudioHalAbi {
     }.getOrNull()
 
     /**
-     * Added for AEmulator Plus, 2026-11-20. API levels on which the firmware's libnbaio may carry the CAF direct-track stream
+     * Added for AemuCold, 2026-11-20. API levels on which the firmware's libnbaio may carry the CAF direct-track stream
      * tail (see [usesDirectTrackTail]). This was 19..20, so an LG 5.0.1 (API 21) build with the very same libnbaio got the
      * AOSP-layout HAL: its audio_stream_out is calloc'ed 8 bytes short of the +0x68 slot libnbaio reads
      * get_presentation_position from, the read returns heap garbage (2) and AudioOut_2 calls it ("SIGSEGV pc=0x00000002, lr in

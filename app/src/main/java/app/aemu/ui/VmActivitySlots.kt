@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-09: one activity class per VM process (a manifest process is fixed per class). GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-09: one activity class per VM process (a manifest process is fixed per class). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 class VmActivity1 : VmActivity()

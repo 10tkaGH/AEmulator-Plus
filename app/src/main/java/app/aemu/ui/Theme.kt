@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// Modified for AEmulator Sunset on 2026-09-30: sunset-orange Material 3 palette.
+// Modified for AemuCold on 2026-09-30: sunset-orange Material 3 palette.
 private val Light = lightColorScheme(
     primary = Color(0xFFF4511E), onPrimary = Color.White,
     primaryContainer = Color(0xFFFFDBCF), onPrimaryContainer = Color(0xFF3B0900),

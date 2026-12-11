@@ -19,7 +19,7 @@ class PropService(private val paths: VmPaths, private val log: (String) -> Unit)
         private set
     /**
      * ctl.start / ctl.stop / ctl.restart от гостя. start is true for ctl.start and ctl.restart; restart tells the two apart
-     * (AEmulator Plus 2026-11-23: init ignores a ctl.start of a running service, a ctl.restart stops it and starts it again).
+     * (AemuCold 2026-11-23: init ignores a ctl.start of a running service, a ctl.restart stops it and starts it again).
      */
     var onCtl: ((start: Boolean, service: String, restart: Boolean) -> Unit)? = null
     /** наблюдатель за изменением свойств (например sys.boot_completed) */
@@ -27,7 +27,7 @@ class PropService(private val paths: VmPaths, private val log: (String) -> Unit)
 
     private val server = UnixServer(paths.socket("property_service"), "props") { c ->
         val din = DataInputStream(c.inputStream)
-        // Added for AEmulator Plus (2026-11-20): the legacy setprop message is { u32 cmd; char name[N]; char value[92] }. N is 32 in classic
+        // Added for AemuCold (2026-11-20): the legacy setprop message is { u32 cmd; char name[N]; char value[92] }. N is 32 in classic
         // bionic and 128 in the Android-x86 5.1 libc (224 bytes in all); it is the name field of the property area (LibcPropLayout).
         val nameMax = (area as? PropAreaV1)?.nameMax ?: LibcPropLayout.CLASSIC_NAME_MAX
         val msgSize = 4 + nameMax + 92
@@ -35,7 +35,7 @@ class PropService(private val paths: VmPaths, private val log: (String) -> Unit)
         din.readFully(body, 0, 4)
         val b = ByteBuffer.wrap(body).order(ByteOrder.LITTLE_ENDIAN)
         val cmd = b.getInt()
-        // Added for AEmulator Plus (2026-11-15): the libcutils of pre-1.0 builds has no shared property area; it asks this
+        // Added for AemuCold (2026-11-15): the libcutils of pre-1.0 builds has no shared property area; it asks this
         // socket (cmd 2 = get, 3 = set, 6 = list) and waits for the answer. Without it the runtime could not read
         // runtime.vm (jam / dalvik), and the 12-byte request below was waited on for 128 bytes that never came.
         if (LegacyPropProtocol.isLegacyCmd(cmd)) {
@@ -99,7 +99,7 @@ class PropService(private val paths: VmPaths, private val log: (String) -> Unit)
     }
 
     fun serve(): Boolean {
-        // Added for AEmulator Plus (2026-11-19): the handlers below run on this thread, one at a time and in order, never under
+        // Added for AemuCold (2026-11-19): the handlers below run on this thread, one at a time and in order, never under
         // the property lock: a slow ctl.* / boot observer used to hold every guest setprop (system_server's PowerManagerService
         // included) until the watchdog killed system_server.
         synchronized(eventsLock) {

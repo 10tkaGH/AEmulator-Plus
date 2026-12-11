@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-11: configurable fake SIM cards. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-11: configurable fake SIM cards. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import app.aemu.R

@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-10-02. Modified for AEmulator Plus, 2026-11-09: one lock file per VM slot; 2026-11-24: releaseVm(), overlapping lock reported as busy. GPL-3.0; see LICENSE. */
+/* AemuCold addition, 2026-10-02. Modified for AemuCold, 2026-11-09: one lock file per VM slot; 2026-11-24: releaseVm(), overlapping lock reported as busy. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import app.aemu.R

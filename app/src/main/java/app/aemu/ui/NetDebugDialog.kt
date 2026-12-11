@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-15: the HTTP debugger's screen, opened from the running machine's menu. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-15: the HTTP debugger's screen, opened from the running machine's menu. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import android.content.ClipData

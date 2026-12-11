@@ -9,7 +9,7 @@
     <string name="fb_removable">SD-kártya / USB %1$d</string>
     <string name="fb_downloads">Letöltések</string>
     <string name="fb_documents">Dokumentumok</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Név</string>
     <string name="fb_sort_date">Dátum</string>
     <string name="fb_sort_size">Méret</string>

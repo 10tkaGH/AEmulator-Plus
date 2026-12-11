@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-10-30. GPL-3.0. */
+/* Modified for AemuCold, 2026-10-30. GPL-3.0. */
 package app.aemu.core
 
 import java.security.MessageDigest

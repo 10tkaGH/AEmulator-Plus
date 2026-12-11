@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-10-14: RUU installers that hold rom.nbh instead of rom.zip (HTC Sapphire / Magic). 2026-10-16: RUUs whose images are split over rom.zip + rom1.zip ... GPL-3.0; see NOTICE.md. */
+/* Modified for AemuCold, 2026-10-14: RUU installers that hold rom.nbh instead of rom.zip (HTC Sapphire / Magic). 2026-10-16: RUUs whose images are split over rom.zip + rom1.zip ... GPL-3.0; see NOTICE.md. */
 package app.aemu.importer.tools;
 
 import java.io.BufferedInputStream;

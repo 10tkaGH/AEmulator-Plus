@@ -1,5 +1,5 @@
-/* Modified for AEmulator Sunset, 2026-10-03: optional firmware boot media services.
- * Modified for AEmulator Plus, 2026-11-24: Marvell FileMonitorService.
+/* Modified for AemuCold, 2026-10-03: optional firmware boot media services.
+ * Modified for AemuCold, 2026-11-24: Marvell FileMonitorService.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
@@ -29,7 +29,7 @@ object InitPlan {
         val dirs: List<String>,
         /** setprop из секций init/boot (не из триггеров по свойствам) */
         val setprops: Map<String, String> = emptyMap(),
-        /** Added for AEmulator Plus (2026-11-09): the definitions a later one of the same service name replaced, oldest first (see [withProgramsInTree]) */
+        /** Added for AemuCold (2026-11-09): the definitions a later one of the same service name replaced, oldest first (see [withProgramsInTree]) */
         val shadowed: Map<String, List<RcService>> = emptyMap(),
     )
 
@@ -111,7 +111,7 @@ object InitPlan {
     }
 
     /**
-     * Added for AEmulator Plus (2026-11-09). parse() keeps the LAST definition of a service name (init itself keeps the first and
+     * Added for AemuCold (2026-11-09). parse() keeps the LAST definition of a service name (init itself keeps the first and
      * ignores the rest). On a 32-bit MediaTek board two rc files define "power-hal-1-0": the board's own
      * android.hardware.power@1.0-service-mediatek.rc and the engine's android.hardware.power@1.0-service.rc (an rc is no ELF, so it
      * goes into a 32-bit tree although the engine's 64-bit program does not). The engine's one sorts last and wins, names a program
@@ -202,7 +202,7 @@ object InitPlan {
                 // Samsung's sensorhubservice is a binder service system_server waits for without a timeout (S4/S5 TouchWiz), not a sensor daemon
                 (base == "sensorhubservice" || SKIP_BIN.none { base == it || ((it.endsWith("_") || it.length >= 5) && base.startsWith(it)) }) && !base.endsWith(".sh") &&
                 // (10+: the software codec service is a program of its APEX module)
-                // Modified for AEmulator Plus (2026-11-01): 12+ keeps the HIDL ashmem allocator in system_ext. Nothing started it, so
+                // Modified for AemuCold (2026-11-01): 12+ keeps the HIDL ashmem allocator in system_ext. Nothing started it, so
                 // AudioFlinger waited for android.hidl.allocator@1.0::IAllocator/ashmem inside its effects factory (879 "Waited one
                 // second" lines), audioserver never answered, system_server's main thread hung in AudioSystem.setMasterBalance and
                 // the watchdog killed it after 65 s; zygote leaves with its system_server (exit 137).
@@ -227,7 +227,7 @@ object InitPlan {
         out.addAll(sf + hals.size, mmList.map { it.copy(delayMs = 100) })
         val z = out.indexOfFirst { it.name == "zygote" }.let { if (it < 0) out.size else it }
         out.addAll(z, rest)
-        // Added for AEmulator Plus (2026-11-24): Marvell PXA Samsung firmware (GT-I8250, 2.3.6). Its mediaserver's audio calibration
+        // Added for AemuCold (2026-11-24): Marvell PXA Samsung firmware (GT-I8250, 2.3.6). Its mediaserver's audio calibration
         // thread asks the service manager for com.marvell.FileMonitorService once a second, for ever ("Waiting for service
         // com.marvell.FileMonitorService..." 90+ times in a minute, "Reload audio calibration file failed!"). The daemon that
         // registers it is in the tree, but the rc entry is oneshot/disabled or missing, so the filter above never started it.
@@ -235,7 +235,7 @@ object InitPlan {
             val at = listOf("mediaserver", "zygote").firstNotNullOfOrNull { n -> out.indexOfFirst { it.name == n }.takeIf { it >= 0 } } ?: out.size
             out.add(at, fm)
         }
-        // Added for AEmulator Plus (2026-11-10): HyperOS 3 "Rust runtime". The launcher (com.miui.home) is started through
+        // Added for AemuCold (2026-11-10): HyperOS 3 "Rust runtime". The launcher (com.miui.home) is started through
         // hyos_spawner's socket, not through zygote (its package has no dex of its own); init.hyos_spawner.rc starts the
         // service once zygote runs. Last in the plan, so after zygote. See HyperOsCompat.
         rc.services["hyos_spawner"]?.takeIf { api >= 34 && File(root, it.argv.first().removePrefix("/")).isFile }?.let { sv ->
@@ -431,7 +431,7 @@ object InitPlan {
     }
 
     /**
-     * Added for AEmulator Plus (2026-11-28): a child zygote that system_server starts with ctl.start (Android 17: zygote_next,
+     * Added for AemuCold (2026-11-28): a child zygote that system_server starts with ctl.start (Android 17: zygote_next,
      * the "app zygote" of Chrome's GPU / utility processes, WebView's isolated services and every app with
      * android:useAppZygote). Its rc entry is disabled / oneshot, so [plan] never lists it and the ctl.start found "no such
      * service": NativeZygoteProcess.connectToZygote waited out its timeout ("Timed out to start zygote_next", 20 times in a
@@ -444,7 +444,7 @@ object InitPlan {
         val files = listOf("system/etc/init", "system_ext/etc/init", "system/system_ext/etc/init", "vendor/etc/init", "system/vendor/etc/init")
             .flatMap { d -> File(root, d).listFiles()?.filter { it.isFile && it.name.endsWith(".rc") }?.sortedBy { it.name } ?: emptyList() }
         val sv = runCatching { parse(files).services[name] }.getOrNull()
-        // Modified for AEmulator Plus (2026-11-29): the check below used to demand an app_process binary, but on Android 17 zygote_next
+        // Modified for AemuCold (2026-11-29): the check below used to demand an app_process binary, but on Android 17 zygote_next
         // is its own native executable (/system/bin/zygote_next, init/zygote_next64.rc), so every ctl.start still found "no such
         // service" and system_server kept timing out in NativeZygoteProcess.connectToZygote. A zygote_* service is now taken when its
         // binary is app_process* or a zygote* executable that is in the tree. If the rc entry could not be read at all, the service is
@@ -466,7 +466,7 @@ object InitPlan {
      * its .rc entry): artd of 14+, which system_server waits for at the first boot, or a skin's own daemon.
      */
     fun lazyAidl(iface: String, root: File): GuestService? {
-        // Modified for AEmulator Plus (2026-11-19): the index of every "interface aidl" entry is built once per boot and kept
+        // Modified for AemuCold (2026-11-19): the index of every "interface aidl" entry is built once per boot and kept
         // (misses included). servicemanager asks once a second for each lazy name a client waits on, and this used to read all
         // ~400 .rc files line by line on every question, inside the property service lock: system_server's setprop calls
         // starved, the watchdog killed it and SystemUI went with it.

@@ -9,7 +9,7 @@
     <string name="fb_removable">Karta SD / USB %1$d</string>
     <string name="fb_downloads">Stažené soubory</string>
     <string name="fb_documents">Dokumenty</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Název</string>
     <string name="fb_sort_date">Datum</string>
     <string name="fb_sort_size">Velikost</string>

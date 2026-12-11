@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-19: device specification (SoC) spoofing. GPL-3.0; see LICENSE and NOTICE.md. Samsung Exynos support added 2026-11-21; Spreadtrum / Unisoc and NVIDIA Tegra support added 2026-11-22. */
+/* Added for AemuCold, 2026-11-19: device specification (SoC) spoofing. GPL-3.0; see LICENSE and NOTICE.md. Samsung Exynos support added 2026-11-21; Spreadtrum / Unisoc and NVIDIA Tegra support added 2026-11-22. */
 package app.aemu.core
 
 import org.json.JSONArray
@@ -568,7 +568,7 @@ object SocProfiles {
             return buildString {
                 if (v6) append("Processor\t: ARMv6-compatible processor rev ").append(c.revision).append(" (v6l)\n")
                 else append("Processor\t: ARMv7 Processor rev ").append(c.revision).append(" (v7l)\n")
-                // Changed for AEmulator Plus (2026-11-23): a single core also gets its "processor : 0" block. A real uniprocessor 2.6.3x
+                // Changed for AemuCold (2026-11-23): a single core also gets its "processor : 0" block. A real uniprocessor 2.6.3x
                 // kernel prints only a bare "BogoMIPS" line, but a program of today may count the processors by those lines and find
                 // none (CPU-Z crashed with a null object in its onActivityResult on the one-core SC6820 only; assumed cause, not
                 // confirmed); every SMP layout, and this one for two cores and up, has them.

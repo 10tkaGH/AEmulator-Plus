@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-09: two machines on one tab (split screen). GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-09: two machines on one tab (split screen). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 /** Geometry of a tab that holds two machines. Sides are 'T'op, 'B'ottom, 'L'eft and 'R'ight. */

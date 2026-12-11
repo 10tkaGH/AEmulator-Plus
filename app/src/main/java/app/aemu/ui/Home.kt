@@ -1,5 +1,5 @@
-/* Modified for AEmulator Plus, 2026-11-04: thermal sensor entry moved from the library card menu to the runtime menu (VmActivity). */
-/* Modified for AEmulator Plus, 2026-11-01: folders (move-to-folder menu item, new-folder action). GPL-3.0; see LICENSE and NOTICE.md. */
+/* Modified for AemuCold, 2026-11-04: thermal sensor entry moved from the library card menu to the runtime menu (VmActivity). */
+/* Modified for AemuCold, 2026-11-01: folders (move-to-folder menu item, new-folder action). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import android.text.format.Formatter
@@ -218,7 +218,7 @@ fun HomeFab(expanded: Boolean, onToggle: (Boolean) -> Unit, onImport: () -> Unit
 
 /**
  * The firmware library (VMOS-style): every imported firmware with "new machine", plus firmware files waiting in
- * Internal storage/aemulator/firmware and the import button.
+ * Internal storage/AemuCold/firmware and the import button.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -9,7 +9,7 @@
     <string name="fb_removable">SD card / USB %1$d</string>
     <string name="fb_downloads">Mga Download</string>
     <string name="fb_documents">Mga Dokumento</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Pangalan</string>
     <string name="fb_sort_date">Petsa</string>
     <string name="fb_sort_size">Laki</string>

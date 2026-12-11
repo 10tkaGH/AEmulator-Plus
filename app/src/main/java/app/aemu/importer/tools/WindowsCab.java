@@ -1,4 +1,4 @@
-/* Added for AEmulator Plus, 2026-11-15: Windows servicing cabinets (Microsoft MS_ProjectA mainos packages). GPL-3.0; see LICENSE and NOTICE.md. */
+/* Added for AemuCold, 2026-11-15: Windows servicing cabinets (Microsoft MS_ProjectA mainos packages). GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer.tools;
 
 import java.io.File;

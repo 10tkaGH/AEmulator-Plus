@@ -9,7 +9,7 @@
     <string name="fb_documents">စာရွက်စာတမ်းများ</string>
     <string name="fb_downloads">ဒေါင်းလုဒ်များ</string>
     <string name="fb_empty">ဤနေရာတွင် ဘာမှမရှိပါ</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_hidden">ဖျောက်ထားသည်</string>
     <string name="fb_import">ထည့်သွင်းပါ</string>
     <string name="fb_internal">Internal storage</string>

@@ -1,4 +1,4 @@
-/* AEmulator Plus addition, 2026-10-29. GPL-3.0; see LICENSE. */
+/* AemuCold addition, 2026-10-29. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import java.io.File
@@ -239,7 +239,7 @@ object CcBootImage {
         return null
     }
 
-    // ---- Added for AEmulator Plus (2026-11-01): a boot image for a firmware that ships none ----
+    // ---- Added for AemuCold (2026-11-01): a boot image for a firmware that ships none ----
 
     /** raise when the way the from-scratch image is built changes */
     const val SCRATCH_ALGO = 1

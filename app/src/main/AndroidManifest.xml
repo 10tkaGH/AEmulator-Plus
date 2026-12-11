@@ -87,7 +87,7 @@
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.AEmulator.Vm" />
 
-        <!-- Added for AEmulator Plus, 2026-11-09: process slot 1 (a machine of its own, running next to the others) -->
+        <!-- Added for AemuCold, 2026-11-09: process slot 1 (a machine of its own, running next to the others) -->
         <activity
             android:name=".ui.VmActivity1"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|navigation"
@@ -99,7 +99,7 @@
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.AEmulator.Vm" />
 
-        <!-- Added for AEmulator Plus, 2026-11-09: process slot 2 (a machine of its own, running next to the others) -->
+        <!-- Added for AemuCold, 2026-11-09: process slot 2 (a machine of its own, running next to the others) -->
         <activity
             android:name=".ui.VmActivity2"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|navigation"
@@ -111,7 +111,7 @@
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.AEmulator.Vm" />
 
-        <!-- Added for AEmulator Plus, 2026-11-09: process slot 3 (a machine of its own, running next to the others) -->
+        <!-- Added for AemuCold, 2026-11-09: process slot 3 (a machine of its own, running next to the others) -->
         <activity
             android:name=".ui.VmActivity3"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|navigation"
@@ -123,7 +123,7 @@
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.AEmulator.Vm" />
 
-        <!-- Added for AEmulator Plus, 2026-11-09: the translucent windows of a tab with two machines (the one on top) -->
+        <!-- Added for AemuCold, 2026-11-09: the translucent windows of a tab with two machines (the one on top) -->
         <activity
             android:name=".ui.VmOverlayActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|navigation"
@@ -165,7 +165,7 @@
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.AEmulator.Vm.Overlay" />
 
-        <!-- Added for AEmulator Plus, 2026-11-10: the tab bar's dialogs, in a transparent window over everything (both halves of a split) -->
+        <!-- Added for AemuCold, 2026-11-10: the tab bar's dialogs, in a transparent window over everything (both halves of a split) -->
         <activity
             android:name=".ui.TabDialogActivity"
             android:excludeFromRecents="true"

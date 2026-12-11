@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition, 2026-11-29. GPL-3.0. */
+/* AemuCold addition, 2026-11-29. GPL-3.0. */
 package app.aemu.core
 
 /**

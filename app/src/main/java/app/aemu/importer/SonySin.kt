@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-11: Sony FTF / SIN import. GPL-3.0; see LICENSE and NOTICE.md.
+/* AemuCold, 2026-10-11: Sony FTF / SIN import. GPL-3.0; see LICENSE and NOTICE.md.
  * Layouts follow Androxyde Flashtool's org.flashtool.parsers.sin (GPL-3.0). */
 package app.aemu.importer
 

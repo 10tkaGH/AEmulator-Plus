@@ -34,11 +34,11 @@ class GuestRunner(
     private fun isEnvToken(t: String) = !t.startsWith("-") && Regex("^[A-Z_][A-Z0-9_]*=").containsMatchIn(t)
 
     /**
-     * Added for AEmulator Plus (2026-11-15): a pre-1.0 tree whose runtime is to start JamVM (runtime.vm=jam, class-file jars,
+     * Added for AemuCold (2026-11-15): a pre-1.0 tree whose runtime is to start JamVM (runtime.vm=jam, class-file jars,
      * see LegacyFirmware.runtimeVm). The runtime reads ANDROIDVM before it asks the property service.
      */
     private val jamVm: Boolean by lazy { LegacyFirmware.usesJamVm(paths.root) }
-    // Added for AEmulator Plus (2026-11-26): HTC's Gingerbread libui reads its buffer count from the gralloc's fb0 device (see GrallocProbe.libuiTakesFbCount)
+    // Added for AemuCold (2026-11-26): HTC's Gingerbread libui reads its buffer count from the gralloc's fb0 device (see GrallocProbe.libuiTakesFbCount)
     private val fbCountFromGralloc: Boolean by lazy {
         arch == GuestArch.ARM && GrallocProbe.fbCountWanted(runCatching { File(paths.root, "system/lib/libui.so").readBytes() }.getOrNull(), img.api)
     }
@@ -105,7 +105,7 @@ class GuestRunner(
         e["BOOTCLASSPATH"] = BootClasspathRepair.relocate(paths.root, img.bootclasspath)
         e.putIfAbsent("EMULATED_STORAGE_SOURCE", "/mnt/shell/emulated")
         e.putIfAbsent("EMULATED_STORAGE_TARGET", "/storage/emulated")
-        // Modified for AEmulator Plus (2026-10-30): the APEX roots come from init.environ.rc of the boot ramdisk, which an
+        // Modified for AemuCold (2026-10-30): the APEX roots come from init.environ.rc of the boot ramdisk, which an
         // image without one (Starnix Wear) does not have. ART, libnativeloader and libicu take them from the environment.
         for ((k, apex) in listOf("ANDROID_ART_ROOT" to "com.android.art", "ANDROID_I18N_ROOT" to "com.android.i18n",
             "ANDROID_TZDATA_ROOT" to "com.android.tzdata", "ANDROID_RUNTIME_ROOT" to "com.android.runtime"))
@@ -141,7 +141,7 @@ class GuestRunner(
         // 32-bit firmware whose libbinder insists on protocol 7: the guest runner (libaemu64_26/27) answers BINDER_VERSION
         // with it and translates the 32-bit binder structures for those programs (see BinderProtocol)
         BinderProtocol.saved(paths.bin)?.let { e[BinderProtocol.GUEST_ENV] = it.toString() }
-        // Modified for AEmulator Plus (2026-11-04): the translators come from the firmware's architecture (GuestArch.n64Lib32/64):
+        // Modified for AemuCold (2026-11-04): the translators come from the firmware's architecture (GuestArch.n64Lib32/64):
         // ARM: libqemu_arm.so for its 32-bit programs; x86: libqemu_i386.so; x86-64: libqemu_x86_64.so for the 64-bit programs
         // and libqemu_i386.so for the 32-bit side. The runner (libaemu64_<api>.so) picks by the program's ELF class and machine.
         arch.n64Lib32.takeIf { it.isNotEmpty() }?.let { paths.nativeBin(it) }?.takeIf { it.canExecute() }?.let { e["AEMU64_QEMU"] = it.absolutePath }
@@ -156,9 +156,9 @@ class GuestRunner(
         e["AEMU64_FB"] = "${img.settings.width}x${img.settings.height}"
         if (net.netDbg > 0) e["AEMU64_NETDBG"] = net.netDbg.toString()
         if (net.netDns > 0) e["AEMU64_NETDNS"] = net.netDns.toString()
-        // Added for AEmulator Plus (2026-11-28): the emulated VPN (tund, tunemu.h); only with the hub up and the HTTP debugger off
+        // Added for AemuCold (2026-11-28): the emulated VPN (tund, tunemu.h); only with the hub up and the HTTP debugger off
         paths.tunEnv(net.netDbg > 0 || net.netDns > 0)?.let { e.putAll(it) }
-        // Modified for AEmulator Plus (2026-10-28): uname -r. The native engine never set QEMU_UNAME (only env() did), so the
+        // Modified for AemuCold (2026-10-28): uname -r. The native engine never set QEMU_UNAME (only env() did), so the
         // guest saw the phone's own kernel even with the firmware's version imported from boot.img. A 32-bit-only Android 14
         // firmware's netd refuses a 32-bit userspace on Linux >= 6.2 ("libnetd_updatable_init: Failed: 32 bit userspace with
         // Kernel version >= 6.2.0 is unsupported") and aborts in a loop; with the imported 5.15.x release it starts.
@@ -171,7 +171,7 @@ class GuestRunner(
         // Without it a guest crash gives the normal "F DEBUG" tombstone in logcat (and the runner still reports if the
         // guest has no handler left).
         val sfTombstone = program == "/system/bin/surfaceflinger" && img.settings.sfTombstone
-        // Added for AEmulator Plus (2026-11-21): the audio HAL service and audioserver are C++ only too. A guest crash there left
+        // Added for AemuCold (2026-11-21): the audio HAL service and audioserver are C++ only too. A guest crash there left
         // only "exited, code 139" (the guest's own handler wants tombstoned, which is not running: "failed to connect to
         // tombstoned"), so the cause of an audio HAL death could not be read from the log export. Reported the same way now.
         val audioNative = program != null && (program.startsWith("/vendor/bin/hw/android.hardware.audio") ||
@@ -201,7 +201,7 @@ class GuestRunner(
         // and the apps that use device-protected storage (the contacts provider's calllog_shadow.db, then
         // android.process.acore) failed with "mkdir failed: ENOENT". The libc of the tree is patched instead
         // (TreeFixer.xattrNoop: a get reports one byte, a set succeeds), which marks both directories as default.
-        // Modified for AEmulator Plus (2026-11-01): a tree with both sides gets the preload for its 32-bit ELF programs
+        // Modified for AemuCold (2026-11-01): a tree with both sides gets the preload for its 32-bit ELF programs
         // only. LD_PRELOAD of a 32-bit library into a 64-bit program is a fatal linker error, and QEMU_SET_ENV is only
         // read by qemu-arm anyway. (run64.c do_exec drops it again when a 32-bit program starts a 64-bit one.)
         // (libaemuxattr.so is an ARM library: never for a firmware of another architecture, whose translator forwards the calls itself)
@@ -257,7 +257,7 @@ class GuestRunner(
         if (jamVm) e[LegacyFirmware.VM_ENV] = LegacyFirmware.VM_JAM
         e["ASEC_MOUNTPOINT"] = img.exports["ASEC_MOUNTPOINT"] ?: "/mnt/asec"
         e["LOOP_MOUNTPOINT"] = img.exports["LOOP_MOUNTPOINT"] ?: "/mnt/obb"
-        // Modified for AEmulator Plus (2026-11-06): jars the firmware's own libandroid_runtime registers classes from, but its init.rc leaves out (see BootClasspathRepair)
+        // Modified for AemuCold (2026-11-06): jars the firmware's own libandroid_runtime registers classes from, but its init.rc leaves out (see BootClasspathRepair)
         e["BOOTCLASSPATH"] = BootClasspathRepair.repair(paths.root, img.bootclasspath).bootclasspath
         // 4.2+: зигота монтирует карту для каждого пользователя и без этих переменных роняет приложения
         // 5.0+: Environment.isExternalStorageEmulated() ищет путь /storage/emulated/<user> среди томов MountService (storage_list.xml).
@@ -273,11 +273,11 @@ class GuestRunner(
         e["AEMU_RO_SYSTEM"] = "1"
         // libaemushim serves /proc/meminfo scaled to this budget instead of the phone's own memory
         e["AEMU_RAM_KB"] = (guestRamMb(img.api, s.ramMb) * 1024L).toString()
-        // Added for AEmulator Plus (2026-11-19): size of the disk the guest reports; libaemushim takes the free space from the phone
+        // Added for AemuCold (2026-11-19): size of the disk the guest reports; libaemushim takes the free space from the phone
         if (s.storageGb > 0) e["AEMU_STORAGE_BYTES"] = StorageSpoof.bytes(s.storageGb).toString()
-        // Added for AEmulator Plus (2026-11-26): the fb0 buffer count libui expects from the gralloc (libaemushim's hw_get_module sets it when the gralloc left it 0)
+        // Added for AemuCold (2026-11-26): the fb0 buffer count libui expects from the gralloc (libaemushim's hw_get_module sets it when the gralloc left it 0)
         if (fbCountFromGralloc) e["AEMU_FB_BUFFERS"] = GrallocProbe.FB_BUFFERS.toString()
-        // Added for AEmulator Plus (2026-11-19): libaemushim answers /proc/cpuinfo from the cpuinfo of the chip the VM reports,
+        // Added for AemuCold (2026-11-19): libaemushim answers /proc/cpuinfo from the cpuinfo of the chip the VM reports,
         // which TreeFixer.cpuinfoAlias put in the tree (only for a chosen chip: the host's own keeps the real file)
         if (File(paths.root, "data/.cpuinf").isFile) e["AEMU_CPUINFO"] = "/data/.cpuinf"
         e["HOME"] = "/data"
@@ -394,7 +394,7 @@ class GuestRunner(
 
         /** RAM the guest is told it has: the user's choice, or what phones of that Android version shipped with. */
         fun guestRamMb(api: Int, chosen: Int): Int {
-            // Modified for AEmulator Plus (2026-11-04): "host / max" is a negative setting, resolved to the host's RAM here
+            // Modified for AemuCold (2026-11-04): "host / max" is a negative setting, resolved to the host's RAM here
             val picked = RamChoice.resolve(chosen)
             if (picked > 0) return picked
             val typical = when { api <= 10 -> 512; api <= 15 -> 1024; api <= 19 -> 2048; api <= 23 -> 3072; else -> 4096 }

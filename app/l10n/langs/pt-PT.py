@@ -1,4 +1,4 @@
-# Português europeu (Portugal). AEmulator Super Plus, 2026-10-11. GPL-3.0; see LICENSE and NOTICE.md.
+# Português europeu (Portugal). AemuCold, 2026-10-11. GPL-3.0; see LICENSE and NOTICE.md.
 S = {
     "channel_vm": "Sistema em execução",
     "vm_running": "%1$s em execução",
@@ -14,7 +14,7 @@ S = {
     "name": "Nome",
     "save": "Guardar",
     "storage_title": "Pasta partilhada dos sistemas",
-    "storage_text": "Permita o acesso a todos os ficheiros: o cartão de memória de cada sistema ficará na pasta AEmulator do armazenamento interno, prática para APKs, músicas e fotografias.",
+    "storage_text": "Permita o acesso a todos os ficheiros: o cartão de memória de cada sistema ficará na pasta AemuColddo armazenamento interno, prática para APKs, músicas e fotografias.",
     "allow": "Permitir",
     "empty_title": "Ainda não há sistemas",
     "empty_text": "Adicione um firmware ARM do Android 2.2–6.0: ZIP de recovery, ficheiro do Odin (.tar.md5), system.img ou imagem de fábrica.",
@@ -91,5 +91,5 @@ S = {
     "as_orig_sub": "Criador dos emuladores do Desire HD e do One M7 que deram origem ao projeto",
     "as_github": "Código-fonte no GitHub",
     "as_version": "Versão %1$s",
-    "as_about": "O AEmulator Plus executa firmwares clássicos do Android em telemóveis modernos. Gratuito e de código aberto.",
+    "as_about": "O AemuCold executa firmwares clássicos do Android em telemóveis modernos. Gratuito e de código aberto.",
 }

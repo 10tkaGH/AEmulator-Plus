@@ -1,4 +1,4 @@
-/* AEmulator Plus, 2026-11-14: software-only decoder list for ExoPlayer / MediaCodec clients. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-11-14: software-only decoder list for ExoPlayer / MediaCodec clients. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.core
 
 import java.io.File
@@ -92,7 +92,7 @@ object MediaCodecsPolicy {
     )
 
     /**
-     * Modified for AEmulator Plus, 2026-11-17: a board's media_codecs.xml that lists only its own audio decoders (MediaTek:
+     * Modified for AemuCold, 2026-11-17: a board's media_codecs.xml that lists only its own audio decoders (MediaTek:
      * OMX.MTK.AUDIO.DECODER.*, served by libstagefrighthw.so, which TreeFixer sets aside) leaves the guest with no
      * audio decoder at all: "AwesomePlayer: unsupportted audio detected", MediaPlayer error 262 for every sound, SoundPool
      * "Unable to load sample". The software decoders whose library is in the tree are put at the top of the <Decoders> block.

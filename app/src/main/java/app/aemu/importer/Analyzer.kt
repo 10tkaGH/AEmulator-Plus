@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-10-23: pre-1.0 firmware (LegacyFirmware): old init.rc, sparse build.prop, /sdcard.
+/* Modified for AemuCold, 2026-10-23: pre-1.0 firmware (LegacyFirmware): old init.rc, sparse build.prop, /sdcard.
  * GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.importer
 
@@ -193,7 +193,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
         internal fun formFactorSkin(p: Map<String, String>, api: Int): String? {
             // "oogle/glass" skips the first letter: the fingerprint may say Google or google
             if (p["ro.build.fingerprint"]?.contains("oogle/glass", ignoreCase = true) == true) return "Glass OS"
-            // Modified for AEmulator Plus (2026-10-31): Android desktop builds (Dell/Google "Googlebook" and the like) say so in
+            // Modified for AemuCold (2026-10-31): Android desktop builds (Dell/Google "Googlebook" and the like) say so in
             // ro.product.system.device. Not perfect: a beta build may carry another device name. The taskbar setting is set to yes at import (see VmSettings.guestNavBar).
             if (p["ro.product.system.device"]?.trim()?.equals("desktop", ignoreCase = true) == true) return "Desktop"
             val line = (p["ro.build.characteristics"] ?: return null).lowercase()
@@ -254,7 +254,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
             }
             if (sdk == null) return preview ?: guessApi(release)
             if (preview != null && sdk < preview) return preview
-            // Added for AEmulator Plus (2026-11-19): ColorOS 11.3 for the Reno7 (CPH2381, qti holi) ships an Android 12 system
+            // Added for AemuCold (2026-11-19): ColorOS 11.3 for the Reno7 (CPH2381, qti holi) ships an Android 12 system
             // (release "12", libaudiohal asking for audio 7.0, framework-connectivity / -appsearch / -scheduling modules,
             // android.hardware.audio 7.0) whose ro.build.version.sdk still says 30. Run as API 30 it got the Android 11 engine:
             // derive_classpath refused to run ("must only be run on Android 12 or above"), the zygote's class path was the one of
@@ -463,7 +463,7 @@ class Analyzer(private val ctx: Context, private val paths: VmPaths, private val
         base["persist.sys.usb.config"] = "none"
         base["DEVICE_PROVISIONED"] = "1"
         if (!base.containsKey("dalvik.vm.heapsize")) base["dalvik.vm.heapsize"] = if (api >= 14) "256m" else "64m"
-        // Added for AEmulator Plus (2026-11-20), x86 only: the guest libc's legacy property reader decides the record layout. The Android-x86
+        // Added for AemuCold (2026-11-20), x86 only: the guest libc's legacy property reader decides the record layout. The Android-x86
         // 5.1 libc reads the serial at 0x80 instead of 32; an area in the classic layout made zygote's property_get("ro.kernel.qemu")
         // read a 107-byte "length" into its 92-byte buffer and the stack protector aborted it. The layout is read from the libc's code.
         val nameMax = if (arch == GuestArch.X86 && api < 26) LibcPropLayout.nameMaxFor(root) else LibcPropLayout.CLASSIC_NAME_MAX

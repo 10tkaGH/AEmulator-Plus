@@ -7,7 +7,7 @@ import java.io.File
 import java.nio.file.Files
 
 /**
- * Общая папка «карты памяти»: лежит в памяти телефона (Внутренний накопитель/AEmulator/<образ>),
+ * Общая папка «карты памяти»: лежит в памяти телефона (Внутренний накопитель/AemuCold/<образ>),
  * гость видит её по своим путям (/mnt/sdcard, /sdcard, /storage/…) — их подменяет qemu (DHD_SDCARD).
  */
 object Sdcard {
@@ -19,7 +19,7 @@ object Sdcard {
 
     fun setup(ctx: Context, paths: VmPaths, img: GuestImage, log: (String) -> Unit): File? {
         val d = choose(ctx, img, log) ?: return null
-        val readme = contained(d, File(d, "README-AEmulator.txt"))
+        val readme = contained(d, File(d, "README-AemuCold.txt"))
         val all = (GUEST_PATHS + img.sdcardPath.trimStart('/')).distinct()
 
         LAYOUT.forEach { contained(d, File(d, it))?.mkdirs() }
@@ -61,7 +61,16 @@ object Sdcard {
         val tries = ArrayList<File>()
         runCatching {
             if (Environment.getExternalStorageState() == Environment.MEDIA_MOUNTED) {
-                tries.add(File(File(Environment.getExternalStorageDirectory(), "AEmulator"), "$safe (${img.id})"))
+                val storage = Environment.getExternalStorageDirectory()
+                val brandedRoot = File(storage, "AemuCold")
+                val legacyRoot = File(storage, "AEmulator")
+                val branded = File(brandedRoot, "$safe (${img.id})")
+                val legacy = File(legacyRoot, "$safe (${img.id})")
+                brandedRoot.mkdirs()
+                if (legacy.isDirectory) runCatching { mergeLegacyFolder(legacy, branded) }
+                    .onFailure { log("sdcard: preserving existing legacy folder ${legacy.absolutePath}") }
+                tries.add(branded)
+                if (legacy.isDirectory) tries.add(legacy)
             }
         }
         ctx.getExternalFilesDir(null)?.let { tries.add(File(it, "sdcard-${img.id}")) }
@@ -79,6 +88,24 @@ object Sdcard {
         }
         log("sdcard: no writable location")
         return null
+    }
+
+    private fun mergeLegacyFolder(old: File, current: File) {
+        if (!old.isDirectory) return
+        if (!current.exists()) {
+            current.parentFile?.mkdirs()
+            Files.move(old.toPath(), current.toPath())
+            return
+        }
+        if (!current.isDirectory) return
+        old.listFiles().orEmpty().forEach { source ->
+            val destination = File(current, source.name)
+            when {
+                source.isDirectory && destination.isDirectory -> mergeLegacyFolder(source, destination)
+                !destination.exists() -> Files.move(source.toPath(), destination.toPath())
+            }
+        }
+        if (old.listFiles().isNullOrEmpty()) old.delete()
     }
 
     private fun contained(root: File, file: File): File? = runCatching {

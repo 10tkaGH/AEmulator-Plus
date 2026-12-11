@@ -9,7 +9,7 @@
     <string name="fb_removable">SD کارڈ / USB %1$d</string>
     <string name="fb_downloads">ڈاؤن لوڈز</string>
     <string name="fb_documents">دستاویزات</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">نام</string>
     <string name="fb_sort_date">تاریخ</string>
     <string name="fb_sort_size">سائز</string>

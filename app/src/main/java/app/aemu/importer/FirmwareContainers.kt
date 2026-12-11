@@ -1,5 +1,5 @@
-/* Adapted from AEmulator Sunset FirmwareContainers.kt (2026-10-07), GPL-3.0; see LICENSE and NOTICE.md.
- * Only the signature and path-safety helpers are used by AEmulator Plus. */
+/* Adapted from AemuCold FirmwareContainers.kt (2026-10-07), GPL-3.0; see LICENSE and NOTICE.md.
+ * Only the signature and path-safety helpers are used by AemuCold. */
 package app.aemu.importer
 
 /** Compression signatures take precedence over misleading download suffixes (e.g. .tgz.tar). */

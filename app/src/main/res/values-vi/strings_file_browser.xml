@@ -9,7 +9,7 @@
     <string name="fb_removable">Thẻ SD / USB %1$d</string>
     <string name="fb_downloads">Tải xuống</string>
     <string name="fb_documents">Tài liệu</string>
-    <string name="fb_firmware">aemulator/firmware</string>
+    <string name="fb_firmware">AemuCold/firmware</string>
     <string name="fb_sort_name">Tên</string>
     <string name="fb_sort_date">Ngày</string>
     <string name="fb_sort_size">Kích thước</string>

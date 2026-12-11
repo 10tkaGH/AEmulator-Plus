@@ -1,6 +1,6 @@
-/* Modified for AEmulator Sunset, 2026-10-03: cross-process display options.
- * Modified for AEmulator Plus, 2026-10-12: Holo navigation bar flag for VM themes (merged from Super Plus).
- * Modified for AEmulator Plus, 2026-11-01: stored library arrangement. GPL-3.0. */
+/* Modified for AemuCold, 2026-10-03: cross-process display options.
+ * Modified for AemuCold, 2026-10-12: Holo navigation bar flag for VM themes (merged from Super Plus).
+ * Modified for AemuCold, 2026-11-01: stored library arrangement. GPL-3.0. */
 package app.aemu
 
 import android.content.Context
@@ -119,7 +119,7 @@ object AppPrefs {
     }
 
     /**
-     * Added for AEmulator Plus, 2026-11-12: the machine windows' tab bar is hidden (full screen, under the camera cut-out).
+     * Added for AemuCold, 2026-11-12: the machine windows' tab bar is hidden (full screen, under the camera cut-out).
      * Each machine runs in a process of its own, so this is an atomic file read on resume, like [hostUiOptions].
      */
     fun tabBarHidden(ctx: Context): Boolean = runCatching {

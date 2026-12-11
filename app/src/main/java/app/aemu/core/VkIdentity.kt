@@ -1,7 +1,7 @@
 package app.aemu.core
 
 /**
- * Added for AEmulator Plus (2026-12-01): who the Vulkan bridge says the GPU is. The OpenGL bridge already shows the guest the GL_VENDOR / GL_RENDERER of the chip the VM
+ * Added for AemuCold (2026-12-01): who the Vulkan bridge says the GPU is. The OpenGL bridge already shows the guest the GL_VENDOR / GL_RENDERER of the chip the VM
  * reports ([SocSpec.gpuVendor] / [SocSpec.gpuRenderer]); this does the same for Vulkan: deviceName, vendorID, deviceID, driverVersion and deviceType of
  * VkPhysicalDeviceProperties come from the chip, not from the phone. Only the identity changes (limits, features, memory and the API version stay the phone's: its GPU
  * does the work).

@@ -1,4 +1,4 @@
-/* Modified for AEmulator Plus, 2026-11-04: opened from the running machine's menu; stays open and applies live. GPL-3.0; see LICENSE and NOTICE.md. */
+/* Modified for AemuCold, 2026-11-04: opened from the running machine's menu; stays open and applies live. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import androidx.compose.foundation.layout.Column

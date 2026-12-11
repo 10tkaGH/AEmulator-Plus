@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-23: CDMA modem option. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-23: CDMA modem option. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import androidx.compose.runtime.Composable

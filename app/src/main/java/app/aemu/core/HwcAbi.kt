@@ -5,7 +5,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
- * Added for AEmulator Plus, 2026-11-17. Does this firmware's SurfaceFlinger speak the composer ABI of the engine's stand-in
+ * Added for AemuCold, 2026-11-17. Does this firmware's SurfaceFlinger speak the composer ABI of the engine's stand-in
  * hwcomposer (native/hwc1fb, TreeFixer.framebufferComposer)?
  *
  * The stand-in is a plain AOSP HWC 1.1 module: it reads and writes the layer array of hwc_display_contents_1_t with the

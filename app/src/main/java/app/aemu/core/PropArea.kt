@@ -53,7 +53,7 @@ abstract class PropArea(protected val b: ByteBuffer, protected val chan: FileCha
                 m.putInt(4, 0)
                 m.putInt(8, MAGIC)
                 m.putInt(12, VERSION_V1)
-                // Added for AEmulator Plus (2026-11-20): a guest libc whose legacy reader keeps the name in a longer field (Android-x86
+                // Added for AemuCold (2026-11-20): a guest libc whose legacy reader keeps the name in a longer field (Android-x86
                 // 5.1: serial at 0x80) needs records of that size; the header spare bytes (libc never reads them) remember it, so
                 // open() builds the same layout again.
                 if (nameMax != LibcPropLayout.CLASSIC_NAME_MAX) {

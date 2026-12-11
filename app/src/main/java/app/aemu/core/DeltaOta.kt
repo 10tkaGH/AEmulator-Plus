@@ -1,4 +1,4 @@
-/* AEmulator Sunset addition: delta OTA support. GPL-3.0; see LICENSE. */
+/* AemuCold addition: delta OTA support. GPL-3.0; see LICENSE. */
 package app.aemu.core
 
 import app.aemu.R
@@ -921,7 +921,7 @@ object DeltaOta {
         return out
     }
 
-    private const val KL_TAIL = "\n# AEmulator navigation recents keys\nkey 580 APP_SWITCH\nkey 187 APP_SWITCH\nkey 254 APP_SWITCH\n"
+    private const val KL_TAIL = "\n# AemuCold navigation recents keys\nkey 580 APP_SWITCH\nkey 187 APP_SWITCH\nkey 254 APP_SWITCH\n"
     private val EXEC_WRITTEN = listOf("/system/bin/app_process", "/system/bin/app_process32")
 
     private fun fixes(b: ByteArray): Sequence<Fix> = sequence {

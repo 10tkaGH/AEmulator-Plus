@@ -1,4 +1,4 @@
-/* AEmulator Super Plus, 2026-10-12: VM screen theme picker and editor; 2026-10-13: editor moved to SkinEditor.kt (device skins, merged from Super Plus); 2026-11-02: three collapsible theme lists. GPL-3.0; see LICENSE and NOTICE.md. */
+/* AemuCold, 2026-10-12: VM screen theme picker and editor; 2026-10-13: editor moved to SkinEditor.kt (device skins, merged from Super Plus); 2026-11-02: three collapsible theme lists. GPL-3.0; see LICENSE and NOTICE.md. */
 package app.aemu.ui
 
 import android.graphics.BitmapFactory
